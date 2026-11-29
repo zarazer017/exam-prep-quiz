@@ -39,6 +39,23 @@ g++ -std=c++11 -Wall -o quiz src/*.cpp
 
 Run the program **from the project folder** so it can find `data/`.
 
+### Windows (PowerShell)
+
+1. Install a compiler once: download MSYS2 from https://www.msys2.org, then in the
+   "MSYS2 UCRT64" window run `pacman -S mingw-w64-ucrt-x86_64-gcc`, and add
+   `C:\msys64\ucrt64\bin` to the Windows PATH.
+2. In PowerShell:
+
+```powershell
+cd $HOME\Documents
+git clone https://github.com/zarazer017/exam-prep-quiz
+cd exam-prep-quiz
+g++ -std=c++11 -o quiz.exe (Get-ChildItem src\*.cpp).FullName
+.\quiz.exe
+```
+
+No git? Download the ZIP from the green **Code** button on GitHub and unzip it instead.
+
 In Code::Blocks or Visual Studio, add all files from `src/` to one project and set
 the working directory to the project folder.
 
