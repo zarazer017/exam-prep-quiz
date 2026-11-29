@@ -1,0 +1,62 @@
+MAGNETIC FIELDS AND INDUCTION  (source: Week 8 lecture slides)
+
+Lorentz force: F = q*(E + v x B).  Magnitude F_B = |q|*v*B*sin(theta).
+Unit of B: tesla, T = N/(A*m).
+ - Force is perpendicular to velocity: B alone changes the DIRECTION
+   of motion, not the kinetic energy.
+ - Charge moving parallel to B: force = 0.
+Circular motion (v perpendicular to B): r = m*v/(|q|*B).
+
+Force on a current: F = I*L x B.
+Loop with magnetic moment mu = N*I*A: torque = mu x B.
+---
+SOURCES OF MAGNETIC FIELD
+
+Biot-Savart law gives B from any steady current (mu0 = 4*pi*1e-7 H/m).
+Ampere's law: integral of B.dl around a loop = mu0 * I_enclosed.
+
+Long straight wire:  B = mu0*I / (2*pi*r)
+  Example: I = 2.0 A, r = 5.0 mm -> B = 80 uT.
+Long solenoid (n = N/l turns per metre): B = mu0*n*I inside,
+  nearly uniform, small outside.
+
+Magnetic flux: Phi = B*A*cos(theta)  (weber, Wb).
+Closed surfaces have zero net magnetic flux.
+---
+FARADAY AND LENZ
+
+Faraday's law: emf = -dPhi/dt   (coil: emf = -N*dPhi/dt)
+No change in flux -> no emf (a static loop in a constant field has none).
+
+Lenz's law: the induced current OPPOSES the change in flux.
+
+Example: N = 200, A = 4.0 cm^2, B from 0.10 to 0.30 T in 20 ms
+  -> |emf| = 0.80 V.
+Moving rod on rails: |emf| = B*l*u,  I = B*l*u/R.
+Example B = 0.50 T, l = 0.20 m, u = 3.0 m/s, R = 2.0 ohm
+  -> emf 0.30 V, I = 0.15 A.
+---
+INDUCTANCE
+
+Self-inductance: lambda = L*i,  v_L = L*di/dt  (henry, H).
+Long solenoid: L = mu*N^2*A / l  -> doubling turns makes L 4x bigger.
+Energy: U = (1/2)*L*I^2.  Example: 10 mH, 0.20 A -> 0.20 mJ.
+Inductor current cannot jump under a finite voltage.
+At steady DC, ideal inductor voltage is zero.
+
+RL step: i(t) = (V/R)*(1 - e^(-t/tau)),  tau = L/R.
+  Example: 5 V, 100 ohm, 10 mH -> tau = 100 us, I_final = 50 mA.
+Doubling L (same R) doubles tau.
+---
+COUPLING AND PARASITICS
+
+Mutual inductance: |M| = k*sqrt(L1*L2), 0 <= k <= 1.
+Open secondary: v2 = M*di1/dt.
+Ideal transformer: |v2|/|v1| = N2/N1.
+  Example: N1 = 100, N2 = 20, 10 V -> 2 V.
+
+Parasitic loop inductance: v_error ~ L*di/dt.
+Crosstalk: v ~ M*di/dt. Example 0.50 nH, 0.10 A in 2 ns -> 25 mV.
+Series R, L with shunt C rings: omega0 = 1/sqrt(L*C).
+To reduce distortion: keep signal and return paths close, use
+decoupling, add damping, give inductive loads an energy path.

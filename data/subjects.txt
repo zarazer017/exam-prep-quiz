@@ -1,0 +1,4 @@
+# name|folder inside data/
+# To add a new subject: create data/<folder>/ with topics.txt and questions.txt,
+# then add one line here.
+Engineering Physics|physics

@@ -1,0 +1,111 @@
+# id|topicId|question|A|B|C|D|correct option (1-4)
+# All questions are based on the Engineering Physics lecture slides (Fall 2026).
+1|1|Linear momentum of a particle of mass m and velocity v is:|p = m*a|p = m*v|p = (1/2)*m*v^2|p = F*t|2
+2|1|Newton's second law (constant mass) says that the net force equals:|m*v|(1/2)*m*v^2|m*a|m*g*h|3
+3|1|The work-energy theorem says that the net work equals:|the change in kinetic energy|the change in momentum|the potential energy|zero for every motion|1
+4|1|Total mechanical energy E = K + U stays constant when:|friction acts on the body|only conservative forces do work|an external force pushes the body|the body moves in a circle|2
+5|1|In a perfectly inelastic collision of an isolated system:|momentum and kinetic energy are both conserved|neither momentum nor kinetic energy is conserved|kinetic energy is conserved, momentum is not|momentum is conserved, kinetic energy is not, objects move together|4
+6|1|For explicit Euler, the global error over a fixed time interval is proportional to:|dt|dt^2|dt^3|it does not depend on dt|1
+7|1|For an ideal mass-spring oscillator, explicit Euler tends to draw in phase space:|a closed loop|an inward spiral|a growing outward spiral (energy is added)|a straight line|3
+8|1|Why is velocity-Verlet preferred over explicit Euler for conservative mechanics?|It is second-order with much better long-term energy behaviour|It never needs the acceleration|It is exact for any time step|It is a first-order method|1
+9|1|A block slides down an incline (angle theta) with kinetic friction mu_k. Its acceleration is:|a = g*(sin(theta) + mu_k*cos(theta))|a = g*(cos(theta) - mu_k*sin(theta))|a = g*(sin(theta) - mu_k*cos(theta))|a = g*sin(theta)|3
+10|1|What is the first step of the workflow for force problems?|Write F = m*a|Choose the system|Choose axes and signs|Integrate numerically|2
+11|2|A body is in equilibrium when:|the net force on it is zero|its speed is always zero|only gravity acts on it|the normal force equals its weight in every case|1
+12|2|Two boxes are lowered down a ramp at a constant speed of 15 cm/s. The net force on them is:|directed down the ramp|directed up the ramp|zero, because the velocity is constant|equal to their weight|3
+13|2|A block rests on a ramp of angle alpha (no other forces perpendicular to the ramp). The normal force is:|N = m*g*sin(alpha)|N = m*g*cos(alpha)|N = m*g|N = m*g*tan(alpha)|2
+14|2|The component of the weight m*g along a ramp of angle alpha is:|m*g*cos(alpha)|m*g*tan(alpha)|m*g|m*g*sin(alpha)|4
+15|2|The kinetic friction force on a sliding box is:|f = mu_k * N|f = mu_k * m * v|f = N / mu_k|f = mu_k * m * a|1
+16|2|A wrecking ball (mass m) hangs from cable A (horizontal) and cable B (40 degrees from the vertical). The vertical balance is:|T_A = m*g|T_B * sin(40) = m*g|T_B * cos(40) = m*g|T_A * cos(40) = m*g|3
+17|2|For the same wrecking ball, the tension in the horizontal cable A is:|T_A = m*g*cos(40)|T_A = m*g*tan(40)|T_A = m*g|T_A = m*g / sin(40)|2
+21|3|Simple harmonic motion is motion where the acceleration is:|constant|proportional to displacement and directed toward equilibrium|proportional to velocity|zero at the turning points|2
+22|3|The natural angular frequency of a mass m on a spring of stiffness k is:|omega0 = k/m|omega0 = sqrt(m/k)|omega0 = sqrt(k/m)|omega0 = 2*pi*k*m|3
+23|3|The mass on a spring becomes 4 times larger and k stays the same. The period:|doubles|becomes 4 times larger|halves|does not change|1
+24|3|An oscillator has f = 5 Hz. Its period T is:|5 s|0.50 s|0.20 s|31.4 s|3
+25|3|A damped oscillator with damping ratio zeta > 1 is:|underdamped and oscillates|overdamped and returns without oscillating|critically damped|undamped|2
+26|3|To sample a signal with highest frequency f_max without aliasing, the sampling rate must be:|fs > 2*f_max|fs = f_max|fs > f_max / 2|fs = 2*f_max exactly|1
+27|3|At fs = 100 samples/s, a 70 Hz cosine looks (in the samples) like a cosine of:|70 Hz|170 Hz|50 Hz|30 Hz|4
+28|3|With fs = 100 samples/s and N = 500 samples, the DFT bin spacing is:|0.20 Hz|5 Hz|2 Hz|500 Hz|1
+29|3|In ideal SHM, when the mass passes through equilibrium its speed is:|zero|largest|half of the maximum|equal to the amplitude|2
+31|4|A wave has wavelength 0.80 m and frequency 5.0 Hz. Its speed is:|0.16 m/s|6.25 m/s|4.0 m/s|5.8 m/s|3
+32|4|The wave speed on a string with tension F and mass per unit length mu is:|v = F*mu|v = sqrt(F/mu)|v = sqrt(mu/F)|v = F/mu|2
+33|4|Two equal waves arrive 180 degrees (pi) out of phase. The result is:|twice the amplitude|the same amplitude|zero (they cancel)|a wave with double frequency|3
+34|4|Two in-phase sources, wavelength 0.40 m, path difference 1.0 m. At the detector the interference is:|constructive|destructive|partly constructive|impossible to predict|2
+35|4|A pulse reflects from a FIXED end of a string. The reflected displacement pulse is:|inverted|upright|absorbed completely|twice as large|1
+36|4|A wave passes into a medium where it moves slower. Then:|frequency changes, wavelength stays|frequency and wavelength both stay the same|frequency stays the same, wavelength becomes shorter|frequency increases|3
+37|4|The allowed frequencies of a string fixed at both ends (length L, wave speed v) are:|f_n = n*v/L|f_n = v/(n*L)|f_n = 2*L*n/v|f_n = n*v/(2*L)|4
+38|4|For the explicit finite-difference wave simulation to be stable, the Courant number C = v*dt/dx must be:|C <= 1|C > 1|exactly 2|any value|1
+41|5|The electric field of a point charge Q at distance r (vacuum) has magnitude:|Q/(4*pi*eps0*r)|Q/(4*pi*eps0*r^2)|Q*r/(4*pi*eps0)|Q/(eps0*r^3)|2
+42|5|The potential of a point charge Q (with V = 0 at infinity) is:|V = Q/(4*pi*eps0*r)|V = Q/(4*pi*eps0*r^2)|V = Q*r/eps0|V = 0 everywhere|1
+43|5|Because E = -grad(V), the electric field points toward:|higher potential|the test charge|the fastest decrease of potential|nowhere, it is a scalar|3
+44|5|The capacitance of a parallel-plate capacitor in vacuum is:|C = eps0*d/A|C = A/(eps0*d)|C = eps0*A*d|C = eps0*A/d|4
+45|5|The energy stored in a capacitor C at voltage V is:|U = (1/2)*C*V^2|U = C*V|U = C^2*V/2|U = Q*V^2|1
+46|5|A capacitor stays connected to a voltage source and its gap d doubles. Then C, Q and U:|all double|all halve|stay the same|C halves, Q and U double|2
+47|5|At the midpoint between equal and opposite charges:|V = 0 and E = 0|V = 0 but E is not zero|V is not zero but E = 0|both V and E are maximum|2
+48|5|For Laplace's equation on a square grid, each interior node value equals:|zero|the largest neighbour|the average of its four neighbours|the sum of its four neighbours|3
+51|6|12 V is applied across a 6 ohm resistor. The current and power are:|I = 2 A, P = 24 W|I = 72 A, P = 864 W|I = 0.5 A, P = 6 W|I = 2 A, P = 12 W|1
+52|6|Resistors of 2 kOhm and 3 kOhm are in series across 10 V. The current is:|5 mA|2 mA|8.33 mA|0.5 mA|2
+53|6|The same 2 kOhm and 3 kOhm resistors in parallel have an equivalent resistance of:|5 kOhm|1 kOhm|1.2 kOhm|6 kOhm|3
+54|6|Kirchhoff's current law (KCL) is a statement of:|conservation of charge|conservation of momentum|Ohm's law|energy loss in resistors|1
+55|6|The time constant of an RC circuit is:|tau = R/C|tau = C/R|tau = 1/(R*C)|tau = R*C|4
+56|6|An uncharged capacitor charges through R. At t = tau its voltage is about:|36.8% of Vs|63.2% of Vs|50% of Vs|100% of Vs|2
+57|6|After about how many time constants is an RC transient within 1% of its final value?|1|2|5|100|3
+58|6|In steady DC, an ideal capacitor behaves like:|a short circuit|an open circuit|a resistor R|a battery|2
+59|6|The time for an RC circuit to charge to 50% of the supply voltage is:|t50 = R*C*ln(2), about 0.693*R*C|t50 = R*C|t50 = R*C/2|t50 = 5*R*C|1
+61|7|A positive charge moves parallel to a magnetic field. The magnetic force on it is:|maximum|zero|equal to q*v*B|along the velocity|2
+62|7|A magnetic field acting alone on a moving charge changes its:|kinetic energy|speed|direction of motion, not its kinetic energy|mass|3
+63|7|The magnetic field at distance r from a long straight wire with current I is:|B = mu0*I/(2*pi*r)|B = mu0*I*r|B = mu0*I/(4*pi*r^2)|B = mu0*n*I|1
+64|7|The field inside a long solenoid with n turns per metre and current I is about:|B = mu0*I/(2*pi*r)|B = 0|B = mu0*I/n|B = mu0*n*I|4
+65|7|A static loop sits in a constant uniform magnetic field. The induced emf is:|zero, because the flux does not change|maximum|equal to B*A|negative|1
+66|7|Lenz's law says that the induced current:|always flows clockwise|opposes the change in magnetic flux|doubles the external field|has no direction|2
+67|7|In an RL circuit, L doubles while R stays the same. The time constant tau = L/R:|halves|stays the same|doubles|becomes four times larger|3
+68|7|The energy stored in an inductor L with current I is:|U = L*I|U = (1/2)*L*I^2|U = L^2*I/2|U = I^2/L|2
+69|7|For an ideal long solenoid, doubling the number of turns makes its inductance:|twice as large|half as large|four times larger|unchanged|3
+71|8|What explains the magnetic circulation around the gap of a charging capacitor?|The changing electric flux (displacement current)|Electrons jumping across the gap|A permanent magnet|The resistance of the wire|1
+72|8|The speed of light in vacuum follows from Maxwell's equations as:|c = mu0*eps0|c = 1/sqrt(mu0*eps0)|c = sqrt(mu0/eps0)|c = 1/(mu0*eps0)|2
+73|8|The characteristic impedance of a lossless line with L' and C' per metre is:|Z0 = L'*C'|Z0 = sqrt(C'/L')|Z0 = sqrt(L'/C')|Z0 = 1/sqrt(L'*C')|3
+74|8|The voltage reflection coefficient at a load Z_L on a line of impedance Z0 is:|(Z_L - Z0)/(Z_L + Z0)|(Z_L + Z0)/(Z_L - Z0)|Z_L/Z0|(Z0 - Z_L)/Z0|1
+75|8|A line ends in a matched load (Z_L = Z0). The reflection coefficient is:|+1|-1|0, no reflection|2|3
+76|8|A positive pulse comes back from a resistive load as a negative pulse. The load is:|above Z0|below Z0|exactly Z0|an open circuit|2
+77|8|A reflectometer sees an echo 12.0 ns after launch, with u = 3.00e8 m/s. The fault is at:|3.60 m|1.80 m|0.90 m|36 m|2
+78|8|u = 3.0e8 m/s, dx = 0.075 m and dt = 0.300 ns give S = u*dt/dx = 1.2. The FDTD simulation is:|stable|unstable, because S > 1|exact|independent of S|2
+79|8|For an open-circuit end of a transmission line, the reflection coefficient is:|-1|0|+1|infinite|3
+81|9|A copper wire becomes half as thick (half the cross-section area). Its resistance:|halves|doubles|stays the same|becomes four times larger|2
+82|9|Filling a capacitor gap with an insulator of eps_r = 4 makes its capacitance:|4 times larger|4 times smaller|unchanged|2 times larger|1
+83|9|In an insulator, an electric field slightly shifts positive and negative charges. This is called:|doping|hysteresis|polarization|diffusion|3
+84|9|Which materials are ferromagnetic (can be strongly magnetized and stay magnetized)?|Copper and water|Aluminum|Glass and plastic|Iron and nickel|4
+85|9|Iron keeps some magnetism after the field is removed; its state depends on its history. This is:|hysteresis|polarization|drift|the band gap|1
+86|9|In n-type silicon, the main current carriers are:|holes|electrons|protons|ions|2
+87|9|Diffusion means that charges move:|because of an electric field|from high concentration to low concentration|only in metals|from low concentration to high concentration|2
+88|9|A semiconductor has sigma = q*n*mu_n. If n doubles and mobility stays the same, conductivity:|halves|stays the same|doubles|becomes four times larger|3
+89|9|The band gap is:|the distance between two atoms|the energy needed for an electron to reach the conduction band|the gap between capacitor plates|the number of holes|2
+91|14|Which expression for position is dimensionally consistent?|x = x0 + v0*t + (1/2)*a*t|x = x0 + v0*t + (1/2)*a*t^2|x = x0 + v0 + a*t|x = x0*t + v0*t^2|2
+92|14|The dimension of acceleration is:|L*T^-1|M*L*T^-2|L*T^-2|L*T|3
+93|14|Vector A has magnitude A at angle theta from the x-axis. Its x-component is:|A*sin(theta)|A*tan(theta)|A*cos(theta)|A/cos(theta)|3
+94|14|A = (3, 4) m and B = (-1, 2) m. The sum A + B is:|(2, 6) m|(4, 2) m|(-3, 8) m|(2, 2) m|1
+95|14|Constant acceleration: x0 = 2 m, v0 = 3 m/s, a = -1 m/s^2. At t = 2 s the position is:|8 m|4 m|6 m|10 m|3
+96|14|Which finite difference is typically second-order accurate for velocity?|(x_(n+1) - x_n)/dt|(x_(n+1) - x_(n-1))/(2*dt)|(x_n - x_(n-1))/dt|x_n/dt|2
+97|14|Neglecting air resistance in a model is an example of:|round-off error|discretisation error|model error|relative error|3
+98|14|If the velocity of an object is zero at some moment, its acceleration:|must be zero|must be negative|can be nonzero|must be constant|3
+99|14|Why avoid exact checks like x == 0.3 for computed real numbers?|Floating-point numbers have finite precision|Computers cannot compare decimals|0.3 is not a real number|It is slower than using <|1
+100|14|"Reducing dt always reduces the total numerical error." This statement is:|always true|false: for very small dt round-off and noise can grow|true only in 2-D|true only for velocity|2
+101|15|The inductive reactance of an inductor L at angular frequency omega is:|X_L = omega*L|X_L = 1/(omega*L)|X_L = L/omega|X_L = omega/L|1
+102|15|The capacitive reactance of a capacitor C at angular frequency omega is:|X_C = omega*C|X_C = 1/(omega*C)|X_C = C/omega|X_C = omega^2*C|2
+103|15|The impedance of a series R, L, C circuit is:|Z = R + X_L + X_C|Z = sqrt(R^2 + (X_L - X_C)^2)|Z = R*(X_L - X_C)|Z = sqrt(R^2 - X_L^2)|2
+104|15|The current amplitude in an AC circuit with impedance Z is:|I_m = V_m*Z|I_m = Z/V_m|I_m = V_m/Z|I_m = V_m*R|3
+105|15|The average power in an AC circuit with phase shift dphi is:|(1/2)*I_m*V_m*cos(dphi)|(1/2)*I_m*V_m*sin(dphi)|I_m*V_m|always zero|1
+106|15|The effective (rms) value of a sinusoidal current with amplitude I_m is:|I_m/2|I_m*sqrt(2)|I_m/sqrt(2)|I_m|3
+107|15|In an ideal transformer, the voltage ratio V2/V1 equals:|N1/N2|N2/N1|(N2/N1)^2|1|2
+108|15|Transformer efficiency is defined as:|eta = P1/P2|eta = P2/P1|eta = P1 - P2|eta = V2/V1|2
+109|15|The self-induced emf in a coil with inductance L is:|-L*dI/dt|L*I|-(dI/dt)/L|L/I|1
+110|15|For two coupled coils, the mutual inductances satisfy:|M12 = 2*M21|M12 = -M21|M12 = M21|M12 = M21^2|3
+111|16|x(t) = (0.080 m)*cos(5.0*t + pi/3). The amplitude and period are:|0.080 m and 1.26 s|0.080 m and 5.0 s|0.16 m and 1.26 s|0.080 m and 0.80 s|1
+112|16|A piston oscillates between -2.0 cm and 8.0 cm. Its equilibrium coordinate and amplitude are:|3.0 cm and 5.0 cm|0 cm and 8.0 cm|3.0 cm and 10 cm|5.0 cm and 5.0 cm|1
+113|16|A 0.45 kg block is attached to a 180 N/m spring. Its angular frequency is:|400 rad/s|20 rad/s|0.05 rad/s|81 rad/s|2
+114|16|The amplitude of an ideal spring oscillator doubles. Its period:|doubles|halves|stays the same|becomes 4 times larger|3
+115|16|A 0.60 kg block on a 150 N/m spring has amplitude 0.090 m. Its total energy is about:|0.61 J|0.0068 J|1.22 J|6.75 J|1
+116|16|A sinusoidal wave has wavelength 0.75 m and frequency 4.0 Hz. Its speed is:|3.0 m/s|0.19 m/s|5.3 m/s|4.75 m/s|1
+117|16|y(x,t) = 0.024*cos(8.0*x - 20*t). The wave travels:|to the left at 2.5 m/s|to the right at 2.5 m/s|to the right at 160 m/s|to the right at 0.4 m/s|2
+118|16|Tuning forks of 440 Hz and 446 Hz sound together. The beat frequency is:|886 Hz|443 Hz|6 Hz|3 Hz|3
+119|16|A 1.2 m string fixed at both ends has wave speed 48 m/s. Its fundamental frequency is:|40 Hz|20 Hz|57.6 Hz|10 Hz|2
+120|16|An ideal pipe closed at one end and open at the other resonates at:|only odd harmonics of its fundamental|all harmonics|only even harmonics|no frequencies at all|1
+121|16|A small-angle pendulum of length L has period:|T = 2*pi*sqrt(L*g)|T = 2*pi*sqrt(g/L)|T = 2*pi*sqrt(L/g)|T = 2*pi*L/g|3

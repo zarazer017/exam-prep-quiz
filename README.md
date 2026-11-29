@@ -1,0 +1,107 @@
+# Exam Prep Quiz
+
+A console C++ program that helps students prepare for exams.
+It **explains a topic**, **tests** the student on it, **remembers wrong answers**
+and shows which topic is the **weakest**.
+
+Each subject is a separate module with its own list of topics. A topic is marked
+as *covered* or *not covered yet*, so the quiz only asks about what has already been
+taught. During the semester an instructor or group leader opens Admin mode, marks new
+topics as covered and adds questions. No recompiling is needed.
+
+The first module is **Engineering Physics** (Fall 2026): 12 covered topics
+(Weeks 1 to 11), 109 questions, and a short explanation for every topic.
+All of this is based on the course lecture slides.
+
+## Features
+
+| Menu item | What it does |
+|---|---|
+| 1. Learn a topic | Shows a short explanation of a chosen topic page by page, then offers a test on that topic |
+| 2. Take a quiz | Random questions from all covered topics, 4 options each, score at the end |
+| 3. Mistake review | Wrong answers come back until you answer them right **2 times in a row** |
+| 4. Topic statistics | Percentage of correct answers per topic and the weakest topic |
+| 5. Admin mode | Password `admin123`. Mark topics as covered, add topics, add, edit or delete questions, reset progress |
+| 6. Change subject | Switch to another module listed in `data/subjects.txt` |
+| 0. Save and exit | Saves statistics and mistakes to files |
+
+Invalid input (letters, empty lines, numbers out of range, the `|` symbol in admin
+text) is rejected with a message, and the program asks again.
+
+## How to compile and run
+
+You need a C++11 compiler (g++, MinGW, Clang or Visual Studio).
+
+```bash
+g++ -std=c++11 -Wall -o quiz src/*.cpp
+./quiz          # Windows: quiz.exe
+```
+
+Run the program **from the project folder** so it can find `data/`.
+
+In Code::Blocks or Visual Studio, add all files from `src/` to one project and set
+the working directory to the project folder.
+
+## Project structure
+
+```
+src/
+  main.cpp          main menu, choosing a subject
+  models.h          structures: Subject, Topic, Question, Module
+  input.h/.cpp      safe keyboard input (validation)
+  file_io.h/.cpp    loading and saving the .txt files
+  module_utils.*    helpers: find topic/question, choose a topic, record an answer
+  features.h        declarations of the features below
+  learn.cpp         Learn a topic
+  quiz.cpp          Take a quiz
+  review.cpp        Mistake review
+  stats.cpp         Topic statistics
+  admin.cpp         Admin mode
+data/
+  subjects.txt                  list of subjects (modules)
+  physics/topics.txt            id|week|title|covered
+  physics/questions.txt         id|topicId|question|A|B|C|D|correct
+  physics/explanations/topic_<id>.txt   text for Learn mode, pages split by ---
+  physics/stats.txt, mistakes.txt       created by the program
+docs/
+  test-cases.md     test table for the report
+```
+
+## Adding a new subject
+
+1. Create `data/<folder>/topics.txt` and `data/<folder>/questions.txt` in the formats above.
+2. Optionally add `data/<folder>/explanations/topic_<id>.txt`.
+3. Add a line `Subject Name|<folder>` to `data/subjects.txt`.
+
+## Sample session
+
+```
+MAIN MENU: Engineering Physics
+1. Learn a topic (explanation + test)
+...
+Choose: 2
+109 questions available.
+How many questions do you want? abc
+  Invalid input: please type a whole number.
+How many questions do you want? 3
+
+Question 1 of 3
+A copper wire becomes half as thick (half the cross-section area). Its resistance:
+  1) halves
+  2) doubles
+  3) stays the same
+  4) becomes four times larger
+Your answer (1-4): 2
+  Correct!
+```
+
+## Screenshots
+
+_Add screenshots of the main menu, Learn mode, a quiz, statistics and Admin mode here._
+
+## Acknowledgement
+
+Parts of this code and the question bank were written with help from an AI
+assistant (Claude, by Anthropic), as allowed by the course rules if acknowledged.
+Physics content is based on the Engineering Physics lecture slides by
+Dr. Pulat Tadjimuratov (Central Asian University, Fall 2026).

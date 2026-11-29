@@ -1,0 +1,64 @@
+OSCILLATIONS, SAMPLING AND THE DFT  (source: Week 4 file, titled "Week 3")
+
+Mass on a spring: restoring force F = -k*x, so a = -(k/m)*x.
+SIMPLE HARMONIC MOTION (SHM): acceleration is proportional to
+displacement and directed toward equilibrium.
+
+At equilibrium the force is zero, but the mass already has velocity,
+so it passes through. Zero force does NOT mean zero velocity.
+
+Amplitude A: max displacement.  Period T: time of one cycle.
+Frequency f = 1/T (Hz).          Angular frequency omega = 2*pi*f.
+Position: x(t) = A*cos(omega*t + phi)
+---
+THE SPRING SETS THE FREQUENCY
+
+  omega0 = sqrt(k/m),   f0 = omega0/(2*pi),   T0 = 2*pi*sqrt(m/k)
+
+ - m and k set the frequency; initial conditions set A and phi.
+ - 4 times the mass (same k) -> period doubles.
+ - In the ideal model, amplitude does NOT change the period.
+
+Turning point: v = 0, |a| largest.  Equilibrium: a = 0, speed largest.
+Energy: E = (1/2)*m*v^2 + (1/2)*k*x^2 = (1/2)*k*A^2 (constant)
+
+Example: m = 0.50 kg, k = 8.0 N/m -> omega0 = 4.0 rad/s,
+f0 = 0.637 Hz, T0 = 1.57 s.
+---
+DAMPING AND RESONANCE
+
+Damping force -b*v removes energy: m*x'' + b*x' + k*x = 0
+Decay rate gamma = b/(2m), damping ratio zeta = gamma/omega0.
+  0 < zeta < 1 : underdamped (oscillating decay)
+  zeta = 1     : critical
+  zeta > 1     : overdamped (returns without oscillating)
+
+Driven oscillator: F0*cos(Omega*t). After the transient decays, the
+steady response is at the DRIVING frequency Omega.
+Resonance: large response when Omega is near omega0.
+Less damping -> higher, narrower peak.
+---
+SAMPLING AND ALIASING
+
+Sampling: x_n = x(n*dt), sampling rate fs = 1/dt.
+Aliasing: different frequencies give identical samples.
+  At fs = 10 samples/s an 8 Hz cosine looks like 2 Hz.
+  A cosine at f looks like fs - f (70 Hz at fs = 100 looks like 30 Hz).
+
+Nyquist: for a signal with no frequencies above f_max you need
+  fs > 2*f_max.   Nyquist frequency f_N = fs/2.
+Use an anti-alias (low-pass) filter before sampling.
+Equality fs = 2*f_max is unsafe.
+---
+THE DISCRETE FOURIER TRANSFORM (DFT)
+
+The DFT finds which frequencies are in N samples:
+  X_k = sum over n of x_n * e^(-i*2*pi*k*n/N)
+Bin frequency f_k = k*fs/N, bin spacing df = fs/N = 1/T_rec.
+  Example: fs = 100, N = 500 -> df = 0.20 Hz (record of 5 s).
+X_0 / N is the mean (DC). Amplitude of bin k: 2*|X_k|/N.
+
+FFT = fast algorithm for the DFT: O(N log N) instead of O(N^2).
+Spectral leakage: if a sinusoid does not fit a whole number of cycles
+in the record, its energy spreads over several bins.
+A window (e.g. Hann) reduces leakage but broadens peaks.

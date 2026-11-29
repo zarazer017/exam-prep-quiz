@@ -1,0 +1,62 @@
+ELECTROSTATICS AND CAPACITANCE  (source: Week 6 lecture slides)
+
+Charge q (coulomb, C): like signs repel, charge is conserved.
+Electrostatics = charges at rest, fields do not change in time.
+
+Coulomb's law and the electric field of a point charge Q:
+  F = Q*q / (4*pi*eps0*r^2),    E = F/q = Q / (4*pi*eps0*r^2)
+  eps0 = 8.854e-12 F/m.  E points away from Q > 0, toward Q < 0.
+Fields add as vectors (superposition).
+
+Gauss's law: flux through a closed surface = Q_enclosed / eps0.
+Large charged sheet: E = sigma/(2*eps0) on each side.
+---
+POTENTIAL
+
+V(B) - V(A) = -integral of E.dl from A to B.  Unit: 1 V = 1 J/C.
+Change in potential energy: dU = q*dV.
+Point charge (V = 0 at infinity):  V = Q/(4*pi*eps0*r)
+Potential is a scalar; potentials of several charges simply add.
+
+E = -grad(V): the field points toward the FASTEST DECREASE of V.
+In 1-D: E_x = -dV/dx.
+Example: V(x) = 12 - 3x + 2x^2  ->  E_x = 3 - 4x  (V/m).
+
+Careful: at the midpoint of equal and opposite charges V = 0
+but E is NOT zero.
+---
+CAPACITANCE AND ENERGY
+
+C = Q / dV   (farad, F = C/V)
+Parallel plates in vacuum:  E = Q/(eps0*A),  C = eps0*A/d
+  bigger area -> bigger C;  bigger gap -> smaller C.
+
+Stored energy: U = Q^2/(2C) = (1/2)*Q*dV = (1/2)*C*dV^2
+Energy density in vacuum: u = (1/2)*eps0*E^2
+
+Example sensor: A = 1.0 cm^2, d = 0.10 mm, 5.0 V
+  -> C = 8.85 pF, Q = 44.3 pC, U = 111 pJ.
+Connected to a source, gap doubled -> C, Q and U all HALVE.
+Isolated (Q fixed), gap doubled -> C halves, dV and U double.
+---
+POISSON AND LAPLACE EQUATIONS
+
+Local Gauss's law: div(E) = rho/eps0.
+With E = -grad(V):  laplacian(V) = -rho/eps0   (Poisson)
+Charge-free region (rho = 0): laplacian(V) = 0  (Laplace)
+Charge-free does NOT mean zero field or V = 0.
+
+Boundary conditions:
+  Dirichlet: V given on the boundary.
+  Neumann:   dV/dn given (fixes the normal field).
+---
+SOLVING ON A GRID
+
+1-D finite difference: V'' ~ (V_(i-1) - 2*V_i + V_(i+1)) / h^2
+  -> 2*V_i - V_(i-1) - V_(i+1) = h^2 * s_i,  s = rho/eps0.
+2-D five-point stencil, Laplace case: each interior value equals the
+AVERAGE of its four neighbours.
+Example square cavity (top 100 V, other sides 0 V, 4 unknowns):
+  a = b = 37.5 V,  c = d = 12.5 V.
+Jacobi iteration repeats the averaging until it settles.
+Checks: residual, grid refinement (h, h/2, h/4), symmetry, units.

@@ -1,0 +1,43 @@
+EQUILIBRIUM: TENSION AND FRICTION  (source: CS4 Week 3 problem solutions)
+
+A body is in EQUILIBRIUM when the net force on it is zero:
+   sum F_x = 0   and   sum F_y = 0
+
+This also holds when the body moves at CONSTANT velocity
+(Newton's first law). For example, boxes lowered down a ramp
+at a constant 15 cm/s have zero net force.
+
+Method used in the class problems:
+ 1. Draw a free-body diagram for each body.
+ 2. Split every force into x and y components.
+ 3. Write the balance equations and solve for the unknowns.
+---
+EXAMPLE 1: WRECKING BALL (problem 5.6)
+
+A ball of mass m = 3620 kg hangs from two cables:
+  cable A is horizontal, cable B makes 40 degrees with the vertical.
+
+Vertical balance:     T_B * cos(40) = m*g   ->  T_B = m*g / cos(40)
+Horizontal balance:   T_A = T_B * sin(40)   ->  T_A = m*g * tan(40)
+
+Useful values: cos(40) ~ 0.77,  sin(40) ~ 0.64.
+
+EXAMPLE 2: LAMP ON TWO CORDS (problem 5.7)
+Two cords at different angles hold weight w.
+Write x-balance (horizontal parts equal) and y-balance
+(vertical parts add up to w), then solve two equations.
+---
+EXAMPLE 3: TWO BOXES ON A RAMP (problem 5.33)
+
+On a ramp of angle alpha, for a box of mass m:
+  normal force          N = m*g*cos(alpha)
+  weight along ramp     m*g*sin(alpha)
+  kinetic friction      f = mu_k * N
+  static friction       f_s <= mu_s * N
+
+Steps from the solution:
+ 1. Use the balance perpendicular to the ramp to find N.
+ 2. Use f = mu*N for the friction.
+ 3. Write the balance along the ramp for the two boxes together
+    to find the pulling force F.
+ 4. Then look at the upper box alone to find the friction on it.

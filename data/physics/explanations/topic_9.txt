@@ -1,0 +1,56 @@
+MATERIALS USED IN ELECTRONICS  (source: Week 11 lecture slides)
+
+CONDUCTORS (copper, aluminum): electrons move freely; a field makes
+them drift in one direction -> current.
+  R = rho*L/A : longer wire -> more R; thicker wire -> less R.
+  Half the area -> double the resistance.
+  Heating: P = I^2*R.
+Example copper wire: L = 0.10 m, A = 1.0 mm^2, rho = 1.7e-8 ohm*m
+  -> R = 0.0017 ohm.
+---
+INSULATORS (DIELECTRICS)
+
+Glass, plastic, ceramics: charges cannot move freely, but a field
+shifts them slightly. This shift is POLARIZATION.
+At fixed free charge, the field inside is E_vacuum/eps_r.
+
+An insulator in a capacitor: C_insulator = eps_r * C_vacuum.
+  Example: 8.85 pF with eps_r = 4 -> 35.4 pF (stores 4x the charge
+  at the same voltage).
+Very high voltage can cause breakdown.
+---
+MAGNETIC MATERIALS
+
+Simple relation B = mu*H (only an approximation for iron).
+  Diamagnetic: pushes back very weakly (copper, water)
+  Paramagnetic: weak response along the field (aluminum)
+  Ferromagnetic: strongly magnetized, can stay magnetized (iron, nickel)
+
+HYSTERESIS: iron can keep magnetism after the field is removed; its
+state depends on its history. Repeated magnetizing costs energy (heat).
+Uses: inductor and transformer cores, sensors, data storage.
+---
+SEMICONDUCTORS
+
+Silicon: we control its current by doping and by electric fields.
+Bands: valence band (bound electrons), conduction band (mobile).
+BAND GAP = energy needed to reach the conduction band.
+Electron leaving -> a HOLE, which acts like a positive charge.
+Pure silicon: n = p.
+
+Doping:  n-type -> extra electrons are the main carriers.
+         p-type -> extra holes are the main carriers.
+Drift: charges pushed by a field.
+Diffusion: charges spread from HIGH to LOW concentration.
+---
+CONDUCTIVITY AND DEVICES
+
+sigma = q*(n*mu_n + p*mu_p)
+Example: n = 1e21 m^-3, mu_n = 0.10 m^2/(V*s)
+  -> sigma ~ 16 S/m, rho = 1/sigma = 0.0625 ohm*m.
+Double n (same mobility) -> double sigma.
+
+Diode: p-type + n-type junction, current flows much more easily
+in one direction.
+Transistor: a gate field controls whether a current path exists ->
+basis of digital switching.

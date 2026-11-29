@@ -1,0 +1,79 @@
+FORCES, ENERGY AND MOMENTUM  (source: Week 2 lecture slides)
+
+Core question: how do we turn a force model into a trustworthy trajectory?
+
+Momentum:  p = m*v   (same direction as v, unit kg*m/s)
+
+Newton's laws
+ 1) If the net force is 0, velocity is constant (inertial frame).
+ 2) Net force = rate of change of momentum: sum F = dp/dt.
+    For constant mass: sum F = m*a.
+ 3) Forces come in equal and opposite pairs acting on DIFFERENT bodies.
+
+Only forces acting on the chosen system go into its equation of motion.
+---
+WORKFLOW FOR FORCE PROBLEMS
+
+ 1. Choose the system
+ 2. Draw a free-body diagram
+ 3. Choose axes and signs
+ 4. Write sum F = m*a
+ 5. Solve or integrate
+
+Most mistakes happen BEFORE the algebra: wrong system,
+a missing force, or inconsistent signs.
+
+Example: block on an incline (angle theta), axis x along the slope:
+  N - m*g*cos(theta) = 0
+  m*a = m*g*sin(theta) - f,   with kinetic friction f = mu_k * N
+  =>  a = g*(sin(theta) - mu_k*cos(theta))
+
+Common force models: gravity m*g, spring -k*x, friction mu_k*N,
+linear drag -b*v, quadratic drag -c*|v|*v.
+---
+WORK AND ENERGY
+
+Work of a constant force:  W = F * dr * cos(phi)
+Work-energy theorem:       W_net = change in K,   K = (1/2)*m*v^2
+(It is Newton's 2nd law written in energy form, not a new law.)
+
+Conservative force: its work does not depend on the path.
+  W = -change in U.   Examples: U = m*g*y,  U = (1/2)*k*x^2
+Mechanical energy E = K + U is constant if only conservative forces do work.
+
+Impulse-momentum:  J = integral of F_ext dt = change in P
+If the external impulse is negligible, total momentum is conserved.
+
+Collisions:
+  elastic            -> momentum AND kinetic energy conserved
+  inelastic          -> momentum conserved, KE not conserved
+  perfectly inelastic-> objects move together:
+                        v_f = (m1*u1 + m2*u2) / (m1 + m2)
+---
+NUMERICAL INTEGRATION
+
+Write m*x'' = F as a first-order system: x' = v,  v' = F/m.
+
+Explicit Euler:
+  x_new = x + v*dt
+  v_new = v + a*dt
+  - global error is proportional to dt (first order)
+  - for an oscillator it tends to ADD energy: growing spiral in phase space
+
+Velocity-Verlet:
+  x_new = x + v*dt + (1/2)*a*dt^2
+  a_new = a(x_new)
+  v_new = v + (1/2)*(a + a_new)*dt
+  - second order, error ~ dt^2
+  - much better long-term energy behaviour for conservative systems
+---
+VALIDATING A SIMULATION
+
+A plot that "looks right" is not enough. Check:
+ 1. Units: every term has consistent dimensions.
+ 2. Limiting cases: correct result when a parameter goes to zero.
+ 3. Conservation: energy / momentum errors are reasonable.
+ 4. Convergence: result settles as dt gets smaller (dt, dt/2, dt/4).
+ 5. Benchmark: compare with an analytic solution,
+    e.g. mass-spring: x(t) = A*cos(omega*t + phi), omega = sqrt(k/m),
+    T = 2*pi*sqrt(m/k).

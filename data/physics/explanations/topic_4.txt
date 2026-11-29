@@ -1,0 +1,63 @@
+WAVES  (source: Week 5 lecture slides)
+
+A wave is a pattern of oscillation whose phase travels through space.
+Energy and information move, the medium does not travel with them.
+
+Transverse: displacement perpendicular to propagation (string).
+Longitudinal: displacement parallel to propagation (sound).
+
+Sinusoidal wave: y(x,t) = A*sin(k*x - omega*t + phi)
+  k = 2*pi/lambda,  omega = 2*pi*f,  speed v = omega/k = lambda*f
+  f(x - v*t) moves right, f(x + v*t) moves left.
+Example: lambda = 0.80 m, f = 5.0 Hz -> v = 4.0 m/s.
+
+Wave speed (phase) is NOT the particle velocity of the string.
+---
+THE WAVE EQUATION
+
+  d2y/dt2 = v^2 * d2y/dx2
+Curvature of the string creates transverse acceleration.
+For a string with tension F and mass per length mu:
+  v = sqrt(F/mu)
+General solution: y = f(x - v*t) + g(x + v*t).
+
+SUPERPOSITION: if y1 and y2 are solutions, y1 + y2 is too.
+Pulses pass through each other and keep their shapes.
+---
+INTERFERENCE AND STANDING WAVES
+
+Two equal waves with phase offset dphi: amplitude = 2A*|cos(dphi/2)|
+  dphi = 2*pi*m       -> constructive (2A)
+  dphi = (2m+1)*pi    -> destructive (0)
+Path difference dr:  constructive dr = m*lambda,
+                     destructive  dr = (m + 1/2)*lambda
+Example: lambda = 0.40 m, dr = 1.0 m -> dr/lambda = 2.5 -> destructive.
+
+Standing wave: y = 2A*sin(kx)*cos(omega*t). Nodes never move.
+String fixed at both ends: lambda_n = 2L/n,  f_n = n*v/(2L).
+Example: L = 1.20 m, v = 60 m/s -> f1 = 25 Hz, f3 = 75 Hz.
+---
+BOUNDARIES: REFLECTION, REFRACTION, DIFFRACTION
+
+Fixed end: reflected pulse is INVERTED. Free end: NOT inverted.
+Change of medium: impedance Z = sqrt(F*mu),
+  r = (Z1 - Z2)/(Z1 + Z2),  t = 1 + r.
+
+Refraction: frequency stays the same, wavelength changes (v = f*lambda).
+Snell: sin(theta1)/v1 = sin(theta2)/v2. Slower -> bends toward normal.
+
+Diffraction: waves spread around obstacles, strong when the opening a
+is comparable to lambda. Single-slit minima: a*sin(theta) = m*lambda.
+---
+SIMULATING A WAVE
+
+Finite differences on a grid:
+  y_i(new) = 2*y_i - y_i(old) + C^2*(y_(i+1) - 2*y_i + y_(i-1))
+Courant number C = v*dt/dx.  Stability needs C <= 1.
+
+Validation checks: pulse speed close to v, inverted reflection at a fixed
+end, mode frequencies f_n = n*v/(2L), convergence when the grid is
+refined, energy approximately conserved.
+
+Link to electronics: voltage on a cable obeys the same wave equation,
+v = 1/sqrt(L'*C').

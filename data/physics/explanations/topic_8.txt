@@ -1,0 +1,55 @@
+MAXWELL'S EQUATIONS AND TRANSMISSION LINES  (source: Week 10 slides)
+
+Displacement current: when a capacitor charges, the growing electric
+field in the gap acts like a current:  I_d = eps0*dPhi_E/dt = I.
+It explains the magnetic field around the capacitor gap.
+
+Maxwell's equations (integral form):
+  Gauss (E):  closed flux of E = Q_enc/eps0
+  Gauss (B):  closed flux of B = 0
+  Faraday:    loop integral of E = -d(flux of B)/dt
+  Ampere-Maxwell: loop integral of B = mu0*I_enc + mu0*eps0*d(flux of E)/dt
+---
+ELECTROMAGNETIC WAVES
+
+In empty space the equations give a wave equation with speed
+  c = 1/sqrt(mu0*eps0) ~ 3.00e8 m/s.
+E and B are both transverse, B = E/c.
+Poynting vector S = (E x B)/mu0 gives energy flow (W/m^2).
+
+Next to a perfect conductor: tangential E = 0, the field outside
+is perpendicular to the surface.
+---
+TRANSMISSION LINES
+
+When delay matters: t_d = length / speed.
+  Example: 0.30 m at 3.0e8 m/s -> 1.0 ns.
+A line has L' (H/m) and C' (F/m). Telegrapher equations give waves with
+  speed u = 1/sqrt(L'*C')
+  characteristic impedance Z0 = sqrt(L'/C')
+Example 50 ohm line in vacuum: L' = 166.7 nH/m, C' = 66.7 pF/m.
+A 1.00 V wave on it carries 20.0 mA.
+---
+REFLECTIONS
+
+Reflection coefficient at load Z_L:  Gamma = (Z_L - Z0)/(Z_L + Z0)
+  short:   Gamma = -1
+  matched: Gamma =  0  (no reflection)
+  open:    Gamma = +1
+Load voltage: V_L = (1 + Gamma)*V+.
+Positive return -> impedance increase. Negative return -> decrease.
+
+Source launches V_launch = V_s*Z0/(R_s + Z0). If R_s = Z0 the
+returning wave is absorbed.
+
+Reflectometer (TDR): distance d = u*dt/2.
+  Echo after 12.0 ns at 3.00e8 m/s -> 1.80 m away.
+---
+FDTD SIMULATION
+
+Voltages on nodes, currents between nodes (staggered grid),
+updated in turns (leapfrog).
+Stability (Courant): S = u*dt/dx <= 1.
+  dx = 0.075 m, dt = 0.300 ns -> S = 1.2 -> UNSTABLE.
+Validation: open end returns a positive pulse, short a negative one;
+check timing; repeat with half the time step.
