@@ -3,3 +3,4 @@ quiz.exe
 *.o
 data/*/stats.txt
 data/*/mistakes.txt
+quiz-gui

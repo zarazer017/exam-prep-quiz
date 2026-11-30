@@ -13,6 +13,13 @@ The first module is **Engineering Physics** (Fall 2026): 12 covered topics
 (Weeks 1 to 11), 109 questions, and a short explanation for every topic.
 All of this is based on the course lecture slides.
 
+There are two versions that share the same data files and logic:
+
+- **Window version** (`quiz-gui`): buttons, green/red answers, built with the FLTK library.
+- **Console version** (`quiz`): standard C++ only, works in any terminal.
+
+![Main screen](docs/screenshots/home.png)
+
 ## Features
 
 | Menu item | What it does |
@@ -30,12 +37,20 @@ text) is rejected with a message, and the program asks again.
 
 ## How to compile and run
 
-You need a C++11 compiler (g++, MinGW, Clang or Visual Studio).
+### Linux (Arch)
 
 ```bash
-g++ -std=c++11 -Wall -o quiz src/*.cpp
-./quiz          # Windows: quiz.exe
+sudo pacman -S gcc make fltk git      # once
+git clone https://github.com/zarazer017/exam-prep-quiz
+cd exam-prep-quiz
+make                                  # builds ./quiz-gui and ./quiz
+./quiz-gui                            # window version
+./quiz                                # console version
 ```
+
+Ubuntu/Debian: `sudo apt install g++ make libfltk1.3-dev`.
+Without FLTK you can still build the console version: `make console`
+(or `g++ -std=c++11 -o quiz src/*.cpp`).
 
 Run the program **from the project folder** so it can find `data/`.
 
@@ -74,6 +89,8 @@ src/
   review.cpp        Mistake review
   stats.cpp         Topic statistics
   admin.cpp         Admin mode
+  gui/gui_main.cpp  window version (FLTK): class QuizApp with all screens
+Makefile            make / make console / make gui
 data/
   subjects.txt                  list of subjects (modules)
   physics/topics.txt            id|week|title|covered
@@ -114,11 +131,16 @@ Your answer (1-4): 2
 
 ## Screenshots
 
-_Add screenshots of the main menu, Learn mode, a quiz, statistics and Admin mode here._
+| Learn mode | Quiz |
+|---|---|
+| ![Learn](docs/screenshots/learn.png) | ![Quiz](docs/screenshots/quiz.png) |
+| **Statistics** | **Admin mode** |
+| ![Statistics](docs/screenshots/stats.png) | ![Admin](docs/screenshots/admin.png) |
 
 ## Acknowledgement
 
 Parts of this code and the question bank were written with help from an AI
 assistant (Claude, by Anthropic), as allowed by the course rules if acknowledged.
+The window version uses the FLTK library (https://www.fltk.org, LGPL).
 Physics content is based on the Engineering Physics lecture slides by
 Dr. Pulat Tadjimuratov (Central Asian University, Fall 2026).
