@@ -8,3 +8,6 @@ quiz-gui
 # never commit an API key
 api_key
 .env
+
+# Final exam practice progress
+data/*/final/progress.txt

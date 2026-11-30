@@ -1,0 +1,356 @@
+# Final exam problem set: DC and AC Circuits (source: course problem set PDF)
+# AC values are RMS unless stated. Solutions written with help from an AI assistant (Claude); numbers checked by a script.
+### T1
+--- question
+Explain conventional current and electron drift in a metal wire.
+--- hint
+Which way do electrons really move, and which way do we draw the current?
+--- solution
+Conventional current is the direction in which POSITIVE charge would move:
+from + to − outside the source, along the electric field.
+
+In a metal the moving charges are electrons (negative). They move randomly
+and fast, but an electric field gives them a small average drift velocity
+opposite to the field (typically less than a mm/s). Their net drift opposite to
+the field is equivalent to a current along the field, which is the
+conventional current direction. I = nqAv_d.
+--- answer
+Current is drawn in the direction + charge would move; electrons actually drift slowly the opposite way.
+### T2
+--- question
+State Ohm's law and explain the conditions under which a resistor is ohmic.
+--- hint
+V = IR with R constant.
+--- solution
+Ohm's law: V = IR, the current is proportional to the voltage.
+A resistor is ohmic when R stays constant, so the V–I graph is a straight line
+through the origin. This holds for metals and ordinary resistors as long as the
+temperature (and other conditions) stay the same. If the component heats up
+a lot (a lamp filament) or is a diode, R changes and it is not ohmic.
+--- answer
+V = IR; ohmic means R is constant (straight V–I line through 0), e.g. a resistor at constant temperature.
+### P1
+--- question
+A wire carries 2.4 A for 3.0 min. Find the charge passing a cross section.
+--- hint
+Q = It, with t in seconds.
+--- solution
+t = 3.0 min = 180 s
+Q = It = 2.4·180 = 432 C
+--- answer
+Q ≈ 4.3·10² C.
+### P2
+--- question
+A 150 Ω resistor is connected across 12 V. Find its current and power.
+--- hint
+I = V/R, P = VI.
+--- solution
+I = V/R = 12/150 = 0.080 A
+P = VI = 12·0.080 = 0.96 W
+--- answer
+I = 80 mA, P = 0.96 W.
+### P3
+--- question
+A heater draws 4.0 A from 230 V. Find its resistance and energy consumption in 20 min.
+--- hint
+R = V/I, E = VIt.
+--- solution
+R = V/I = 230/4.0 = 57.5 Ω
+P = VI = 920 W, t = 20 min = 1200 s
+E = Pt = 920·1200 ≈ 1.10·10⁶ J (≈ 0.31 kWh)
+--- answer
+R = 57.5 Ω, E ≈ 1.1 MJ (0.31 kWh).
+### P4
+--- question
+A copper wire is 12 m long and has diameter 0.80 mm. Find its resistance for resistivity 1.68 × 10⁻⁸ Ω·m.
+--- hint
+R = ρL/A, A = πd²/4 (use the radius 0.40 mm).
+--- solution
+A = π(0.40·10⁻³)² ≈ 5.03·10⁻⁷ m²
+R = ρL/A = 1.68·10⁻⁸·12 / 5.03·10⁻⁷ ≈ 0.40 Ω
+--- answer
+R ≈ 0.40 Ω.
+### T3
+--- question
+Explain the conservation principles underlying Kirchhoff's junction and loop rules.
+--- hint
+Charge and energy.
+--- solution
+Junction rule (ΣI_in = ΣI_out): conservation of CHARGE. Charge cannot pile up
+or disappear at a node, so what flows in must flow out.
+
+Loop rule (ΣΔV = 0 around a loop): conservation of ENERGY. A charge going round
+a closed loop returns to the same potential, so the energy gained in sources
+equals the energy lost in resistors and other elements.
+--- answer
+Junction rule = conservation of charge; loop rule = conservation of energy.
+### T4
+--- question
+Explain how ideal ammeters and voltmeters are connected and why their resistances differ.
+--- hint
+Which one must let the current through, which one must not take any?
+--- solution
+Ammeter: connected in SERIES, so the same current flows through it. An ideal
+ammeter has zero resistance so that it does not change the current or take
+any voltage.
+
+Voltmeter: connected in PARALLEL across the element. An ideal voltmeter has
+infinite resistance so that no current goes through it and the circuit is not
+changed.
+--- answer
+Ammeter in series, R ≈ 0; voltmeter in parallel, R ≈ ∞ — so that neither disturbs the circuit.
+### P9
+--- question
+Resistors of 4.0, 6.0, and 10 Ω are in series across 20 V. Find the current and each voltage drop.
+--- hint
+R_eq = sum; then V = IR for each.
+--- solution
+R_eq = 4.0 + 6.0 + 10 = 20 Ω ⇒ I = 20/20 = 1.0 A
+V₁ = 4.0 V, V₂ = 6.0 V, V₃ = 10 V (sum = 20 V ✓)
+--- answer
+I = 1.0 A; drops 4.0 V, 6.0 V, 10 V.
+### P10
+--- question
+Resistors of 12 and 18 Ω are in parallel across 9.0 V. Find each branch current and equivalent resistance.
+--- hint
+Each branch has the full 9.0 V.
+--- solution
+I₁ = 9.0/12 = 0.75 A, I₂ = 9.0/18 = 0.50 A
+R_eq = 12·18/(12 + 18) = 7.2 Ω (check: 9.0/1.25 = 7.2 Ω ✓)
+--- answer
+0.75 A and 0.50 A; R_eq = 7.2 Ω.
+### P11
+--- question
+A 5.0 Ω resistor is in series with a parallel pair of 10 and 15 Ω, across 22 V. Find the supply current and each branch current.
+--- hint
+First combine the parallel pair, then add 5.0 Ω.
+--- solution
+R_p = 10·15/25 = 6.0 Ω, R_eq = 5.0 + 6.0 = 11 Ω
+I = 22/11 = 2.0 A
+V_p = I·R_p = 12 V ⇒ I₁₀ = 12/10 = 1.2 A, I₁₅ = 12/15 = 0.80 A (sum 2.0 A ✓)
+--- answer
+I = 2.0 A; 1.2 A through 10 Ω, 0.80 A through 15 Ω.
+### P12
+--- question
+A battery of emf 12 V and internal resistance 0.50 Ω supplies a 5.5 Ω load. Find current, terminal voltage, and internal power loss.
+--- hint
+I = E/(R + r), V = E − Ir.
+--- solution
+I = E/(R + r) = 12/6.0 = 2.0 A
+V = E − Ir = 12 − 2.0·0.50 = 11 V
+P_loss = I²r = 4.0·0.50 = 2.0 W
+--- answer
+I = 2.0 A, V = 11 V, P_loss = 2.0 W.
+### T5
+--- question
+Explain why a capacitor carries current during charging but acts as an open circuit in steady DC operation.
+--- hint
+I = C·dV_C/dt.
+--- solution
+No charge crosses the gap, but while the capacitor charges, charge flows onto
+one plate and off the other, so a current flows in the wires: I = C·dV_C/dt.
+
+When the capacitor voltage reaches the source voltage, V_C stops changing,
+dV_C/dt = 0 and I = 0. In steady DC the capacitor carries no current, like an
+open switch.
+--- answer
+I = C·dV_C/dt: current flows while V_C changes; in steady DC V_C is constant, so I = 0 (open circuit).
+### T6
+--- question
+Explain the physical meaning of the RC time constant and how it affects charging and discharging.
+--- hint
+τ = RC; what happens after t = τ?
+--- solution
+τ = RC is the time scale of the change. After one τ the capacitor has
+covered 63% of the change (charging: V_C = 63% of final; discharging: 37% is
+left). After about 5τ it is practically finished (> 99%).
+
+Bigger R (smaller current) or bigger C (more charge to move) ⇒ larger τ ⇒
+slower charging and discharging.
+--- answer
+τ = RC: after τ, 63% of the change is done; after ≈5τ it is complete. Larger RC ⇒ slower.
+### P17
+--- question
+Capacitors of 6.0 and 3.0 µF are connected in series across 18 V. Find equivalent capacitance, charge, and each capacitor voltage.
+--- hint
+Series: 1/C = 1/C₁ + 1/C₂, same charge on each.
+--- solution
+C_eq = 6.0·3.0/(6.0 + 3.0) = 2.0 µF
+Q = C_eq·V = 2.0 µF·18 V = 36 µC (same on both)
+V₆ = 36/6.0 = 6.0 V, V₃ = 36/3.0 = 12 V (sum 18 V ✓)
+--- answer
+C_eq = 2.0 µF, Q = 36 µC, V = 6.0 V and 12 V.
+### P18
+--- question
+Capacitors of 4.0 and 8.0 µF are in parallel across 12 V. Find total charge and stored energy.
+--- hint
+Parallel: capacitances add.
+--- solution
+C_eq = 4.0 + 8.0 = 12 µF
+Q = C_eq·V = 12 µF·12 V = 144 µC
+U = ½C_eq·V² = ½·12·10⁻⁶·144 ≈ 8.6·10⁻⁴ J
+--- answer
+Q = 144 µC, U ≈ 0.86 mJ.
+### P19
+--- question
+An initially uncharged 100 µF capacitor charges through 20 kΩ from 12 V. Find the time constant, initial current, and voltage after 3.0 s.
+--- hint
+τ = RC, I₀ = V/R, V_C = V(1 − e^(−t/τ)).
+--- solution
+τ = RC = 20·10³·100·10⁻⁶ = 2.0 s
+I₀ = V/R = 12/20000 = 0.60 mA
+V_C(3.0 s) = 12(1 − e^(−1.5)) = 12(1 − 0.223) ≈ 9.3 V
+--- answer
+τ = 2.0 s, I₀ = 0.60 mA, V_C ≈ 9.3 V.
+### P20
+--- question
+For an initially uncharged capacitor charging from an ideal DC source through a resistor, find the time to reach 90% of its final voltage in units of RC.
+--- hint
+0.90 = 1 − e^(−t/RC).
+--- solution
+0.90 = 1 − e^(−t/RC) ⇒ e^(−t/RC) = 0.10
+t = RC·ln10 ≈ 2.30 RC
+--- answer
+t ≈ 2.3 RC.
+### T7
+--- question
+Define RMS voltage and explain why it determines average heating in a resistor.
+--- hint
+Power in a resistor is V²/R.
+--- solution
+V_rms = √(average of v²) over one period. For a sinusoid V_rms = V_peak/√2.
+
+Heating power in a resistor is p = v²/R, so the average power is
+P = (average of v²)/R = V_rms²/R. An AC voltage with a given V_rms heats the
+resistor exactly like a DC voltage of the same value.
+--- answer
+V_rms = √(mean of v²) (= V₀/√2 for a sine); P = V_rms²/R, same heating as DC of that value.
+### T8
+--- question
+Explain the phase relationships between current and voltage for ideal resistors, inductors, and capacitors.
+--- hint
+Remember "ELI the ICE man".
+--- solution
+Resistor: v and i are in phase (Δφ = 0).
+Inductor: v = L·di/dt ⇒ the voltage LEADS the current by 90° (current lags).
+Capacitor: i = C·dv/dt ⇒ the current LEADS the voltage by 90°.
+Memory aid "ELI the ICE man": in L, E (voltage) before I; in C, I before E.
+--- answer
+R: in phase; L: voltage leads current by 90°; C: current leads voltage by 90°.
+### P25
+--- question
+A source has v(t) = (170 V) sin[(100π rad/s)t]. Find frequency, period, and RMS voltage.
+--- hint
+ω = 2πf, V_rms = V₀/√2.
+--- solution
+f = ω/(2π) = 100π/(2π) = 50 Hz, T = 1/f = 0.020 s
+V_rms = 170/√2 ≈ 120 V
+--- answer
+f = 50 Hz, T = 20 ms, V_rms ≈ 120 V.
+### P26
+--- question
+A 60 Ω resistor is connected to 120 V RMS AC. Find RMS current, peak current, and average power.
+--- hint
+I_rms = V_rms/R, I₀ = √2·I_rms, P = V_rms·I_rms.
+--- solution
+I_rms = 120/60 = 2.0 A
+I₀ = √2·2.0 ≈ 2.83 A
+P = V_rms·I_rms = 120·2.0 = 240 W
+--- answer
+I_rms = 2.0 A, I₀ ≈ 2.8 A, P = 240 W.
+### P27
+--- question
+A 0.20 H ideal inductor is connected to 24 V RMS at 50 Hz. Find reactance and RMS current.
+--- hint
+X_L = 2πfL.
+--- solution
+X_L = 2πfL = 2π·50·0.20 ≈ 62.8 Ω
+I_rms = 24/62.8 ≈ 0.38 A
+--- answer
+X_L ≈ 63 Ω, I ≈ 0.38 A.
+### P28
+--- question
+A 10 µF ideal capacitor is connected to 120 V RMS at 60 Hz. Find reactance and RMS current.
+--- hint
+X_C = 1/(2πfC).
+--- solution
+X_C = 1/(2π·60·10·10⁻⁶) ≈ 265 Ω
+I_rms = 120/265 ≈ 0.45 A
+--- answer
+X_C ≈ 265 Ω, I ≈ 0.45 A.
+### T9
+--- question
+Explain series resonance and describe the impedance and phase at resonance.
+--- hint
+When is X_L = X_C?
+--- solution
+In a series RLC circuit X_L = ωL grows with frequency and X_C = 1/(ωC) falls.
+At resonance they are equal: X_L = X_C ⇒ ω₀ = 1/√(LC), f₀ = 1/(2π√(LC)).
+
+Then the reactances cancel: Z = R, its smallest value, so the current is
+largest (I = V/R). The phase angle is zero: current and voltage are in phase,
+power factor = 1. The voltages across L and C can be much larger than the
+source voltage, but they cancel each other.
+--- answer
+At f₀ = 1/(2π√(LC)): X_L = X_C, Z = R (minimum), current maximum, phase 0.
+### T10
+--- question
+Define real power, apparent power, and power factor for a sinusoidal AC load.
+--- hint
+P = V_rms·I_rms·cosφ.
+--- solution
+Real (average) power: P = V_rms·I_rms·cosφ, in watts. This is the energy per
+second actually used (heat, work); only the resistance takes it.
+Apparent power: S = V_rms·I_rms, in volt-amperes (VA).
+Power factor: cosφ = P/S = R/|Z|, where φ is the phase between voltage and
+current. It is 1 for a pure resistor and 0 for a pure L or C.
+--- answer
+P = V_rms·I_rms·cosφ (W), S = V_rms·I_rms (VA), power factor = cosφ = P/S = R/|Z|.
+### P33
+--- question
+A series RLC circuit has R = 40 Ω, L = 0.20 H, and C = 50 µF. At 50 Hz and 120 V RMS, find net reactance, impedance magnitude, and RMS current.
+--- hint
+X = X_L − X_C, |Z| = √(R² + X²).
+--- solution
+X_L = 2π·50·0.20 ≈ 62.8 Ω
+X_C = 1/(2π·50·50·10⁻⁶) ≈ 63.7 Ω
+X = X_L − X_C ≈ −0.83 Ω (slightly capacitive)
+|Z| = √(40² + 0.83²) ≈ 40.0 Ω
+I = 120/40.0 ≈ 3.0 A
+(The circuit is almost at resonance.)
+--- answer
+X ≈ −0.83 Ω, |Z| ≈ 40 Ω, I ≈ 3.0 A.
+### P34
+--- question
+For the circuit in Problem 33, find the power factor, average power, and whether current leads or lags voltage.
+--- hint
+cosφ = R/|Z|, P = I²R. Sign of X decides lead or lag.
+--- solution
+cosφ = R/|Z| = 40/40.009 ≈ 0.9998 (practically 1)
+P = I²R = 3.0²·40 ≈ 360 W
+X < 0 (capacitive) ⇒ the current LEADS the voltage, by only ≈ 1.2°.
+--- answer
+Power factor ≈ 1.00, P ≈ 360 W, current leads slightly (≈ 1.2°).
+### P35
+--- question
+A series RLC circuit has L = 0.10 H, C = 10 µF, and R = 20 Ω. Find its resonance frequency and current at resonance for 12 V RMS.
+--- hint
+f₀ = 1/(2π√(LC)); at resonance Z = R.
+--- solution
+f₀ = 1/(2π√(0.10·10·10⁻⁶)) = 1/(2π·10⁻³) ≈ 159 Hz
+At resonance Z = R ⇒ I = 12/20 = 0.60 A
+--- answer
+f₀ ≈ 159 Hz, I = 0.60 A.
+### P36
+--- question
+At resonance a series RLC circuit has R = 10 Ω, inductive reactance 80 Ω, and source voltage 20 V RMS. Find RMS current and the RMS voltage across each component.
+--- hint
+At resonance X_C = X_L and Z = R.
+--- solution
+Z = R = 10 Ω ⇒ I = 20/10 = 2.0 A
+V_R = IR = 20 V
+V_L = I·X_L = 2.0·80 = 160 V
+V_C = I·X_C = 2.0·80 = 160 V (X_C = X_L at resonance)
+V_L and V_C are opposite in phase and cancel, so the source only "sees" V_R.
+--- answer
+I = 2.0 A; V_R = 20 V, V_L = V_C = 160 V.

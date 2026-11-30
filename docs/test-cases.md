@@ -34,3 +34,6 @@ Re-run them on your own laptop before the demo and update the "Actual" column if
 | 27 | Learn (window) | open any covered topic | Formulas like x₀, ½at², √(L/g); picture with key formula on the right | Same | Yes |
 | 28 | Learn (window) | picture file deleted | Page shows text only, full width, no crash | Same | Yes |
 | 29 | Learn (console) | read a page | Formulas shown, no "@image" line printed | Same | Yes |
+| 30 | Final exam (console) | menu `7`, set `1`, problem `17`, then 1/2/3/4 | Shows question, hint, solution, answer; "Marked as solved", counter becomes 1 of 30 | Same | Yes |
+| 31 | Final exam (window) | press "Final Exam" banner, then Hint / Solution / Answer | Parts appear under the question; Got it / Not yet saves and opens the next random problem | Same | Yes |
+| 32 | Final exam (window) | press "Formulas" | Separate window with the 2-page formula sheet, scrollable | Same | Yes |

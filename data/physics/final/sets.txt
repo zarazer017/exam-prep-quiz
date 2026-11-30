@@ -1,0 +1,4 @@
+# file|title   (problem sets for the Final Exam tab)
+forces.txt|Forces, Work, Energy and Power
+shm.txt|Simple Harmonic Motion and Waves
+circuits.txt|DC and AC Circuits

@@ -32,6 +32,7 @@ There are two versions that share the same data files and logic:
 | 4. Topic statistics | Percentage of correct answers per topic and the weakest topic |
 | 5. Admin mode | Password `admin123`. Mark topics as covered, add topics, add, edit or delete questions, reset progress |
 | 6. Change subject | Switch to another module listed in `data/subjects.txt` |
+| 7. Final exam practice | Problem sets from the final exam: question, hint, step-by-step solution and answer. Random mode, "Got it" / "Not yet" marks, formula sheet |
 | 0. Save and exit | Saves statistics and mistakes to files |
 
 Formulas are written the way they look in a notebook (x₀, ½at², √(L/g), π, Δφ).
@@ -115,6 +116,8 @@ src/
   file_io.h/.cpp    loading and saving the .txt files
   module_utils.*    helpers: find topic/question, choose a topic, record an answer
   features.h        declarations of the features below
+  final.h/.cpp      Final Exam: load problem sets, progress, random choice
+  final_menu.cpp    Final Exam practice (console)
   learn.cpp         Learn a topic
   quiz.cpp          Take a quiz
   review.cpp        Mistake review
@@ -133,6 +136,9 @@ data/
 tools/
   make_figures.py   draws the pictures (Python + matplotlib), run once if you change them
   physics/stats.txt, mistakes.txt       created by the program
+  physics/final/sets.txt                problem sets of the Final Exam tab (file|title)
+  physics/final/<set>.txt               problems: ### id, --- question / hint / solution / answer
+  physics/final/images/                 formula sheet and problem pictures
 docs/
   test-cases.md     test table for the report
 ```

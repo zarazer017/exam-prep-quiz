@@ -14,7 +14,7 @@ console:
 	$(CXX) $(CXXFLAGS) -o quiz src/*.cpp
 
 gui:
-	$(CXX) $(CXXFLAGS) -o quiz-gui src/gui/gui_main.cpp src/gui/ai_client.cpp $(CORE) \
+	$(CXX) $(CXXFLAGS) -o quiz-gui src/gui/gui_main.cpp src/gui/ai_client.cpp $(CORE) src/final.cpp \
 		`fltk-config --use-images --cxxflags --ldflags` -lcurl
 
 clean:

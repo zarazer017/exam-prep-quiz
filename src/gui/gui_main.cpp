@@ -30,6 +30,7 @@
 #include <FL/Fl_Input.H>
 #include <FL/fl_ask.H>
 #include <FL/Fl_PNG_Image.H>
+#include <FL/Fl_Scroll.H>
 
 #include <cstdlib>
 #include <ctime>
@@ -40,6 +41,7 @@
 #include "../file_io.h"
 #include "../module_utils.h"
 #include "ai_client.h"
+#include "../final.h"
 
 using namespace std;
 
@@ -66,9 +68,11 @@ const Fl_Color COLOR_INDIGO     = fl_rgb_color(165, 180, 252);
 const Fl_Color COLOR_GOOD       = fl_rgb_color(22, 163, 74);    // green = correct
 const Fl_Color COLOR_BAD        = fl_rgb_color(220, 38, 38);    // red = wrong
 const Fl_Color COLOR_ANSWER     = COLOR_CARD;
+const Fl_Color COLOR_RED_PILL   = fl_rgb_color(252, 165, 165);
 
 // The whole subject is kept here (static = not on the small stack).
 static Module module;
+static FinalExam exam;             // final exam problem sets (final.h)
 
 // ======================================================================
 // QuizApp: one object that owns all screens and the current state.
@@ -85,6 +89,7 @@ private:
     Fl_Group* learnScreen;
     Fl_Group* quizScreen;
     Fl_Group* statsScreen;
+    Fl_Group* finalScreen;
     Fl_Group* adminScreen;
 
     // --- home screen widgets ---
@@ -131,6 +136,19 @@ private:
     string progressText;
     string feedbackText;
 
+    // --- final exam screen ---
+    Fl_Choice* setChoice;          // which problem set
+    Fl_Choice* problemChoice;      // which problem in the set
+    Fl_Text_Display* finalText;
+    Fl_Text_Buffer* finalBuffer;
+    Fl_Box* finalPicture;
+    Fl_PNG_Image* finalImage;
+    Fl_Box* finalStatus;
+    string finalStatusText;
+    int finalSet, finalProblem;    // what is shown now
+    bool showHint, showSolution, showAnswer;
+    Fl_Double_Window* formulaWindow;
+
     // --- statistics screen ---
     Fl_Text_Display* statsText;
     Fl_Text_Buffer* statsBuffer;
@@ -151,6 +169,7 @@ private:
     void buildLearn();
     void buildQuiz();
     void buildStats();
+    void buildFinal();
     void buildAdmin();
     void showScreen(Fl_Group* screen);
 
@@ -165,6 +184,13 @@ private:
     void answer(int option);
     void nextQuestion();
     void showStats();
+    void openFinal();
+    void fillProblemChoice();
+    void showProblem(int setIndex, int problemIndex);
+    void refreshFinalText();
+    void markProblem(bool solved);
+    void randomProblem(bool anySet);
+    void openFormulaSheet();
     void openAdmin();
     void refreshAdminTopics();
     void refreshAdminQuestions();
@@ -176,6 +202,17 @@ private:
     static void cbQuizTopic(Fl_Widget*, void* d);
     static void cbReview(Fl_Widget*, void* d)      { ((QuizApp*)d)->startQuiz(-1, true); }
     static void cbStats(Fl_Widget*, void* d)       { ((QuizApp*)d)->showStats(); }
+    static void cbFinal(Fl_Widget*, void* d)       { ((QuizApp*)d)->openFinal(); }
+    static void cbSetChosen(Fl_Widget*, void* d);
+    static void cbProblemChosen(Fl_Widget*, void* d);
+    static void cbHint(Fl_Widget*, void* d);
+    static void cbSolution(Fl_Widget*, void* d);
+    static void cbAnswerShow(Fl_Widget*, void* d);
+    static void cbGotIt(Fl_Widget*, void* d)       { ((QuizApp*)d)->markProblem(true); }
+    static void cbNotYet(Fl_Widget*, void* d)      { ((QuizApp*)d)->markProblem(false); }
+    static void cbRandomSet(Fl_Widget*, void* d)   { ((QuizApp*)d)->randomProblem(false); }
+    static void cbRandomAll(Fl_Widget*, void* d)   { ((QuizApp*)d)->randomProblem(true); }
+    static void cbFormulas(Fl_Widget*, void* d)    { ((QuizApp*)d)->openFormulaSheet(); }
     static void cbAdmin(Fl_Widget*, void* d)       { ((QuizApp*)d)->openAdmin(); }
     static void cbHome(Fl_Widget*, void* d);
     static void cbExit(Fl_Widget*, void* d);
@@ -203,6 +240,10 @@ QuizApp::QuizApp() {
     learnTopic = -1;
     learnMode = 0;
     pictureImage = NULL;
+    finalImage = NULL;
+    finalSet = finalProblem = 0;
+    showHint = showSolution = showAnswer = false;
+    formulaWindow = NULL;
     poolSize = 0;
     position = 0;
     score = 0;
@@ -217,6 +258,7 @@ QuizApp::QuizApp() {
     buildLearn();
     buildQuiz();
     buildStats();
+    buildFinal();
     buildAdmin();
 
     window->end();
@@ -318,9 +360,9 @@ void QuizApp::buildHome() {
     countSpinner->value(10);
     countSpinner->textsize(15);
 
-    const int cw = 280, ch = 180, gap = 24;
+    const int cw = 280, ch = 160, gap = 16;
     const int x0 = (WIN_W - 3 * cw - 2 * gap) / 2;
-    const int y1 = 210, y2 = y1 + ch + gap;
+    const int y1 = 196, y2 = y1 + ch + gap;
     makeCard(x0, y1, cw, ch, COLOR_GREEN, "Learn", "Learn a Topic",
              "Lecture notes or simple notes, page by page. Ask AI for a summary, then take a test.",
              cbLearn);
@@ -340,7 +382,29 @@ void QuizApp::buildHome() {
              "Mark topics as covered, add or delete questions as the semester goes on.",
              cbAdmin);
 
-    homeInfo = new Fl_Box(0, WIN_H - 40, WIN_W, 30, "");
+    // Wide banner card for the final exam practice.
+    const int y3 = y2 + ch + gap, wide = 3 * cw + 2 * gap;
+    Fl_Button* banner = new Fl_Button(x0, y3, wide, 52);
+    banner->box(FL_RFLAT_BOX);
+    banner->down_box(FL_RFLAT_BOX);
+    banner->color(COLOR_CARD);
+    banner->selection_color(COLOR_CARD_HOVER);
+    banner->clear_visible_focus();
+    banner->callback(cbFinal, this);
+    Fl_Box* pill = new Fl_Box(x0 + 20, y3 + 11, 130, 30, "Final");
+    pill->box(FL_RFLAT_BOX);
+    pill->color(COLOR_RED_PILL);
+    pill->labelcolor(fl_rgb_color(8, 20, 40));
+    pill->labelfont(FL_HELVETICA_BOLD);
+    pill->labelsize(14);
+    Fl_Box* bt = new Fl_Box(x0 + 170, y3, wide - 190, 52,
+        "Final Exam: practise the exam problem sets with hints and solutions");
+    bt->labelcolor(COLOR_TEXT);
+    bt->labelfont(FL_TIMES_BOLD);
+    bt->labelsize(18);
+    bt->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
+
+    homeInfo = new Fl_Box(0, WIN_H - 32, WIN_W, 28, "");
     homeInfo->labelsize(13);
     homeInfo->labelcolor(COLOR_MUTED);
 
@@ -495,6 +559,7 @@ void QuizApp::showScreen(Fl_Group* screen) {
     quizScreen->hide();
     statsScreen->hide();
     adminScreen->hide();
+    finalScreen->hide();
     if (screen == homeScreen) {
         refreshHome();
     }
@@ -1084,6 +1149,214 @@ void QuizApp::cbResetProgress(Fl_Widget*, void* d) {
 // Navigation and exit
 // ----------------------------------------------------------------------
 
+
+// ----------------------------------------------------------------------
+// Final Exam practice
+// ----------------------------------------------------------------------
+
+void QuizApp::buildFinal() {
+    finalScreen = new Fl_Group(0, 0, WIN_W, WIN_H);
+    makeHeading(12, "Final Exam", 30);
+
+    setChoice = new Fl_Choice(40, 66, 330, 34);
+    darkInput(setChoice);
+    setChoice->textcolor(COLOR_TEXT);
+    setChoice->textsize(14);
+    setChoice->callback(cbSetChosen, this);
+    problemChoice = new Fl_Choice(380, 66, 100, 34);
+    darkInput(problemChoice);
+    problemChoice->textcolor(COLOR_TEXT);
+    problemChoice->textsize(14);
+    problemChoice->callback(cbProblemChosen, this);
+    makeButton(490, 66, 140, 34, "Random", cbRandomSet, COLOR_BLUE);
+    makeButton(640, 66, 150, 34, "Random (all)", cbRandomAll, COLOR_BLUE);
+    makeButton(800, 66, 120, 34, "Formulas", cbFormulas, COLOR_SLATE);
+
+    finalBuffer = new Fl_Text_Buffer();
+    finalText = makeTextArea(40, 112, WIN_W - 80, 380, finalBuffer);
+    finalText->wrap_mode(Fl_Text_Display::WRAP_AT_BOUNDS, 0);
+    finalText->textsize(14);
+    finalPicture = new Fl_Box(WIN_W - 40 - 330, 112, 330, 380);
+    finalPicture->box(FL_FLAT_BOX);
+    finalPicture->color(FL_WHITE);
+    finalPicture->hide();
+
+    makeButton(40, 502, 120, 44, "Hint", cbHint, COLOR_SLATE);
+    makeButton(170, 502, 140, 44, "Solution", cbSolution, COLOR_BLUE);
+    makeButton(320, 502, 120, 44, "Answer", cbAnswerShow, COLOR_SLATE);
+    finalStatus = new Fl_Box(450, 502, WIN_W - 490, 44, "");
+    finalStatus->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
+    finalStatus->labelcolor(COLOR_MUTED);
+    finalStatus->labelsize(14);
+
+    makeButton(40, 560, 150, 48, "Got it", cbGotIt, COLOR_GOOD);
+    makeButton(200, 560, 150, 48, "Not yet", cbNotYet, COLOR_BAD);
+    makeButton(780, 560, 140, 48, "Menu", cbHome, COLOR_SLATE);
+    finalScreen->end();
+}
+
+void QuizApp::openFinal() {
+    if (exam.setCount == 0 && !loadFinalExam(module.folder, exam)) {
+        fl_message("There are no final exam problems for this subject yet.");
+        return;
+    }
+    setChoice->clear();
+    for (int i = 0; i < exam.setCount; i++) {
+        // '/' and '&' have special meaning in Fl_Choice labels, so add plain text items.
+        setChoice->add("x");
+        setChoice->replace(i, exam.sets[i].title.c_str());
+    }
+    showScreen(finalScreen);
+    randomProblem(true);
+}
+
+// Fills the problem list of the chosen set.
+void QuizApp::fillProblemChoice() {
+    problemChoice->clear();
+    const FinalSet& s = exam.sets[finalSet];
+    for (int j = 0; j < s.count; j++) {
+        problemChoice->add("x");
+        problemChoice->replace(j, s.problems[j].id.c_str());
+    }
+}
+
+void QuizApp::cbSetChosen(Fl_Widget*, void* d) {
+    QuizApp* app = (QuizApp*)d;
+    if (app->setChoice->value() >= 0) {
+        app->showProblem(app->setChoice->value(), 0);
+    }
+}
+
+void QuizApp::cbProblemChosen(Fl_Widget*, void* d) {
+    QuizApp* app = (QuizApp*)d;
+    if (app->problemChoice->value() >= 0) {
+        app->showProblem(app->finalSet, app->problemChoice->value());
+    }
+}
+
+void QuizApp::showProblem(int setIndex, int problemIndex) {
+    finalSet = setIndex;
+    finalProblem = problemIndex;
+    showHint = showSolution = showAnswer = false;
+    setChoice->value(finalSet);
+    fillProblemChoice();
+    problemChoice->value(finalProblem);
+
+    // Picture of the problem (graph or circuit), if it has one.
+    const FinalProblem& p = exam.sets[finalSet].problems[finalProblem];
+    if (finalImage != NULL) {
+        finalPicture->image(NULL);
+        delete finalImage;
+        finalImage = NULL;
+    }
+    if (!p.image.empty()) {
+        string path = exam.folder + "/images/" + p.image;
+        finalImage = new Fl_PNG_Image(path.c_str());
+        if (finalImage->fail()) {
+            delete finalImage;
+            finalImage = NULL;
+        }
+    }
+    if (finalImage != NULL) {
+        finalPicture->image(finalImage);
+        finalPicture->show();
+        finalText->resize(40, 112, WIN_W - 80 - 340, 380);
+    } else {
+        finalPicture->hide();
+        finalText->resize(40, 112, WIN_W - 80, 380);
+    }
+    refreshFinalText();
+}
+
+// Builds the text: question, then the parts the student opened.
+void QuizApp::refreshFinalText() {
+    const FinalSet& s = exam.sets[finalSet];
+    const FinalProblem& p = s.problems[finalProblem];
+    string t = p.id + (p.id[0] == 'T' ? "  (theory question)" : "") + "\n\n" + p.question + "\n";
+    if (!showHint && !showSolution && !showAnswer) {
+        t += "\nSolve it on paper first, then open the hint, the solution or the answer.\n";
+    }
+    if (showHint) {
+        t += "\n--- HINT ---\n" + p.hint + "\n";
+    }
+    if (showSolution) {
+        t += "\n--- SOLUTION ---\n" + p.solution + "\n";
+    }
+    if (showAnswer) {
+        t += "\n--- ANSWER ---\n" + p.answer + "\n";
+    }
+    finalBuffer->text(t.c_str());
+    if (showSolution || showAnswer) {
+        finalText->scroll(finalText->count_lines(0, finalBuffer->length(), true), 0);
+    }
+
+    char line[160];
+    snprintf(line, sizeof(line), "Solved in this set: %d of %d.   This problem: got it %d, not yet %d",
+             countSolved(s), s.count, p.solved, p.notYet);
+    finalStatusText = line;
+    finalStatus->label(finalStatusText.c_str());
+    finalScreen->redraw();
+}
+
+void QuizApp::cbHint(Fl_Widget*, void* d) {
+    QuizApp* app = (QuizApp*)d;
+    app->showHint = true;
+    app->refreshFinalText();
+}
+
+void QuizApp::cbSolution(Fl_Widget*, void* d) {
+    QuizApp* app = (QuizApp*)d;
+    app->showSolution = true;
+    app->refreshFinalText();
+}
+
+void QuizApp::cbAnswerShow(Fl_Widget*, void* d) {
+    QuizApp* app = (QuizApp*)d;
+    app->showAnswer = true;
+    app->refreshFinalText();
+}
+
+// "Got it" / "Not yet": save the mark, then go to the next random problem of the set.
+void QuizApp::markProblem(bool solved) {
+    FinalProblem& p = exam.sets[finalSet].problems[finalProblem];
+    if (solved) p.solved++; else p.notYet++;
+    saveFinalProgress(exam);
+    randomProblem(false);
+}
+
+void QuizApp::randomProblem(bool anySet) {
+    int si = 0, pi = 0;
+    if (pickRandomProblem(exam, anySet ? -1 : finalSet, si, pi)) {
+        showProblem(si, pi);
+    }
+}
+
+// A separate window with the course formula sheet (two scrollable pages).
+void QuizApp::openFormulaSheet() {
+    if (formulaWindow == NULL) {
+        formulaWindow = new Fl_Double_Window(940, 640, "Formula sheet");
+        Fl_Scroll* scroll = new Fl_Scroll(0, 0, 940, 640);
+        scroll->type(Fl_Scroll::VERTICAL_ALWAYS);
+        int y = 0;
+        for (int page = 1; page <= 2; page++) {
+            char name[64];
+            snprintf(name, sizeof(name), "/images/formula_sheet-%d.png", page);
+            Fl_PNG_Image* img = new Fl_PNG_Image((exam.folder + name).c_str());
+            if (img->fail()) {
+                delete img;
+                continue;
+            }
+            Fl_Box* b = new Fl_Box(10, y + 10, img->w(), img->h());
+            b->image(img);
+            y += img->h() + 10;
+        }
+        scroll->end();
+        formulaWindow->end();
+        formulaWindow->resizable(scroll);
+    }
+    formulaWindow->show();
+}
+
 void QuizApp::cbHome(Fl_Widget*, void* d) {
     QuizApp* app = (QuizApp*)d;
     saveModule(module);
@@ -1093,6 +1366,8 @@ void QuizApp::cbHome(Fl_Widget*, void* d) {
 void QuizApp::cbExit(Fl_Widget*, void* d) {
     QuizApp* app = (QuizApp*)d;
     saveModule(module);
+    if (exam.setCount > 0) saveFinalProgress(exam);
+    if (app->formulaWindow != NULL) app->formulaWindow->hide();
     app->window->hide();          // when the last window is hidden, Fl::run() returns
 }
 

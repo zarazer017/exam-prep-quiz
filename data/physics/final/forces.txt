@@ -1,0 +1,395 @@
+# Final exam problem set: Forces, Work, Energy and Power (source: course problem set PDF)
+# Each problem starts with "### <id>". Parts: question, hint, solution, answer.
+# Solutions written with help from an AI assistant (Claude); numbers checked by a script.
+### T1
+--- question
+State Newton's first law. How can you use it to tell whether a reference frame is inertial?
+--- hint
+Think of a body with zero net force. What does it do in an inertial frame?
+--- solution
+Newton's first law: if the net force on a body is zero, its velocity stays
+constant (it stays at rest or keeps moving in a straight line at constant speed).
+
+Test of a frame: take a body on which the net force is zero (all real forces
+balance). If in this frame the body keeps a constant velocity, the frame is
+inertial. If it seems to accelerate with no force causing it (for example a
+ball rolling backwards in a braking bus), the frame is not inertial.
+--- answer
+ΣF = 0 ⇒ v = const. A frame is inertial if force-free bodies move with constant velocity in it.
+### T3
+--- question
+Can an object move east while its net force points west? Describe what happens to its velocity.
+--- hint
+The net force sets the direction of the ACCELERATION, not of the velocity.
+--- solution
+Yes. The net force gives the direction of the acceleration (ΣF = ma), not of
+the velocity. If the object moves east and the net force points west, the
+acceleration points west, opposite to the velocity.
+
+So the object keeps moving east but slows down. If the force keeps acting,
+its velocity becomes zero and then it starts moving west, speeding up.
+Example: a car braking while moving east.
+--- answer
+Yes. It moves east while slowing down; later it can stop and move west.
+### T5
+--- question
+Explain how the magnitude and direction of static friction are determined and when the maximum value applies.
+--- hint
+Static friction is "as big as needed", up to a limit.
+--- solution
+Static friction is not given by one formula. It takes whatever magnitude and
+direction are needed to keep the surfaces from slipping. We find it from
+Newton's laws (for example from ΣF = 0 when the body stays at rest).
+
+Direction: opposite to the direction in which the body WOULD slip (the
+impending relative motion).
+
+Limit: |fₛ| ≤ μₛN. The maximum value fₛ,max = μₛN applies only at the moment
+slipping is about to start (the threshold). If the needed force is larger,
+the body slides and kinetic friction fₖ = μₖN acts instead.
+--- answer
+fₛ is whatever keeps the body from slipping, opposite to the impending slip, with |fₛ| ≤ μₛN; it equals μₛN only at the threshold.
+### T6
+--- question
+In an ideal pulley system, why do two masses on opposite ends of a taut inextensible cord have equal acceleration magnitudes?
+--- hint
+What happens to the cord length if one mass moves 1 cm?
+--- solution
+The cord does not stretch, so its total length is constant. If one mass moves
+a distance d, the other must move the same distance d (along the cord),
+otherwise the cord would get longer or shorter. Equal displacements at every
+moment mean equal speeds and equal accelerations (in magnitude).
+
+The pulley only changes the direction of the cord; an ideal (massless,
+frictionless) pulley does not change the tension either.
+--- answer
+The cord length is constant, so both ends move the same distance: equal |v| and |a|.
+### P1
+--- question
+A 4.0 kg cart has horizontal forces of 23 N east and 7.0 N west. Calculate the net force and acceleration, including directions.
+--- hint
+Take east as +. Add the forces with signs, then a = ΣF/m.
+--- solution
+East = +.
+ΣF = 23 N − 7.0 N = 16 N (east)
+a = ΣF/m = 16 N / 4.0 kg = 4.0 m/s² (east)
+--- answer
+ΣF = 16 N east, a = 4.0 m/s² east.
+### P2
+--- question
+A 6.0 kg crate accelerates west at 1.5 m/s² while a rope pulls it east with 11 N. Find the magnitude and direction of the other horizontal force.
+--- hint
+Find the net force from ma first. Then the unknown force = ΣF − (rope force).
+--- solution
+West = +.
+Net force: ΣF = ma = 6.0 · 1.5 = 9.0 N (west).
+Rope: −11 N (east).
+ΣF = F − 11 ⇒ 9.0 = F − 11 ⇒ F = 20 N.
+--- answer
+F = 20 N, directed west.
+### P3
+--- question
+A 2.0 kg puck on a horizontal frictionless surface experiences 8.0 N east and 6.0 N north. Find the magnitude and direction of its acceleration.
+--- hint
+The two forces are perpendicular: use Pythagoras, then tan θ = Fy/Fx.
+--- solution
+ΣF = √(8.0² + 6.0²) = 10 N
+a = ΣF/m = 10 / 2.0 = 5.0 m/s²
+Direction: tan θ = 6.0/8.0 ⇒ θ ≈ 36.9° north of east.
+--- answer
+a = 5.0 m/s² at 36.9° north of east.
+### P4
+--- question
+A 12 kg crate is pulled by a 55 N rope at 35° above horizontal across a smooth level floor. Find its horizontal acceleration and the floor's normal force.
+--- hint
+Split the rope force: horizontal T·cos35°, vertical T·sin35°. Vertical forces balance.
+--- solution
+Horizontal (no friction): ma = T·cos35° ⇒ a = 55·cos35° / 12 = 45.05/12 ≈ 3.75 m/s²
+Vertical (no vertical motion): N + T·sin35° − mg = 0
+N = mg − T·sin35° = 12·9.81 − 55·sin35° = 117.7 − 31.5 ≈ 86.2 N
+(The rope lifts a little, so N is less than mg.)
+--- answer
+a ≈ 3.75 m/s² (in the direction of the pull), N ≈ 86 N.
+### P17
+--- question
+A 10 kg box sits on a level surface with μs = 0.40 and μk = 0.30. Determine the friction and acceleration under a horizontal pull of 35 N, then under a pull of 50 N if the box starts from rest in each trial.
+--- hint
+First find the maximum static friction μₛN and compare it with the pull.
+--- solution
+N = mg = 10·9.81 = 98.1 N
+fₛ,max = μₛN = 0.40·98.1 = 39.2 N
+fₖ = μₖN = 0.30·98.1 = 29.4 N
+
+Pull 35 N: 35 < 39.2, so the box does not move.
+Static friction balances the pull: f = 35 N (opposite to the pull), a = 0.
+
+Pull 50 N: 50 > 39.2, so the box slides. Kinetic friction acts:
+a = (50 − 29.4)/10 ≈ 2.06 m/s²
+--- answer
+35 N: f = 35 N (static), a = 0. 50 N: f = 29.4 N (kinetic), a ≈ 2.06 m/s².
+### P18
+--- question
+A 7.0 kg block is already sliding down a 28° incline with μk = 0.20. Find the normal force and the acceleration along the incline.
+--- hint
+N = mg·cosθ. Along the slope: mg·sinθ down, friction μₖN up.
+--- solution
+N = mg·cos28° = 7.0·9.81·0.883 ≈ 60.6 N
+fₖ = μₖN = 0.20·60.6 = 12.1 N (up the slope)
+ma = mg·sin28° − fₖ
+a = g(sin28° − μₖ·cos28°) = 9.81·(0.469 − 0.20·0.883) ≈ 2.87 m/s²
+--- answer
+N ≈ 60.6 N, a ≈ 2.87 m/s² down the incline.
+### P19
+--- question
+A crate at rest on an adjustable ramp first begins to slip at 24°. Find μs. If its acceleration down the ramp at that angle is then 1.65 m/s², find μk.
+--- hint
+At the slipping threshold mg·sinθ = μₛ·mg·cosθ. After it slips, use a = g(sinθ − μₖcosθ).
+--- solution
+Threshold: mg·sinθ = μₛ·mg·cosθ ⇒ μₛ = tan24° ≈ 0.445
+
+Sliding: a = g(sinθ − μₖ·cosθ)
+μₖ = (g·sinθ − a)/(g·cosθ) = (9.81·0.4067 − 1.65)/(9.81·0.9135)
+   = (3.990 − 1.65)/8.962 ≈ 0.261
+--- answer
+μₛ ≈ 0.445, μₖ ≈ 0.26.
+### P20
+--- question
+A 14 kg sled is pulled at constant speed on level snow by a rope at 30° above horizontal. If μk = 0.18, find the rope tension.
+--- hint
+Constant speed ⇒ ΣF = 0. The rope lifts the sled, so N = mg − T·sin30°.
+--- solution
+Vertical:   N = mg − T·sin30°
+Horizontal: T·cos30° = μₖN = μₖ(mg − T·sin30°)
+T(cos30° + μₖ·sin30°) = μₖmg
+T = μₖmg / (cos30° + μₖ·sin30°) = 0.18·14·9.81 / (0.866 + 0.09)
+  = 24.72 / 0.956 ≈ 25.9 N
+--- answer
+T ≈ 25.9 N.
+### T9
+--- question
+Give one example each of positive, negative, and zero work by a force acting on a moving object. Explain the sign in each case.
+--- hint
+W = F·d·cosφ: the sign depends on the angle between the force and the displacement.
+--- solution
+W = F·d·cosφ, where φ is the angle between force and displacement.
+
+Positive (φ < 90°): gravity on a falling ball. Force and motion are both
+downward, so the force adds kinetic energy.
+
+Negative (φ > 90°): kinetic friction on a sliding box. Friction points
+against the motion (φ = 180°), so it takes kinetic energy away.
+
+Zero (φ = 90°): the normal force on a box sliding on a level floor, or the
+string tension in uniform circular motion. The force is perpendicular to the
+motion, so the speed is not changed by it.
+--- answer
++ : gravity on a falling ball; − : friction on a sliding box; 0 : normal force on a box moving horizontally.
+### T10
+--- question
+How do you use a graph of Fx versus x to calculate work when the force changes sign?
+--- hint
+Work is the signed area under the Fx(x) graph.
+--- solution
+W = ∫ Fx dx, so work is the area between the Fx(x) curve and the x axis.
+
+Area ABOVE the axis (Fx > 0) counts as positive work.
+Area BELOW the axis (Fx < 0) counts as negative work.
+
+Split the graph where the force changes sign, find each area (rectangles,
+triangles), give it its sign and add them up. The total is the net work done
+by that force (direction of motion along +x).
+--- answer
+W = signed area under Fx(x): areas above the axis are +, areas below are −, then add.
+### P33
+--- question
+A worker pulls a cart 16 m horizontally with a constant 85 N force directed 32° above horizontal. Find the work done by the pull.
+--- hint
+Only the component along the motion does work: W = F·d·cosφ.
+--- solution
+W = F·d·cos32° = 85·16·0.848 ≈ 1.15·10³ J
+--- answer
+W ≈ 1.15 kJ.
+### P34
+--- question
+A 24 kg crate moves 8.0 m along a level floor under a 95 N horizontal push. Friction is 40 N. Find the work by each force and the net work.
+--- hint
+Push is along the motion (+), friction against it (−). Gravity and normal force are perpendicular (0).
+--- solution
+Push:     W = 95·8.0 = +760 J
+Friction: W = −40·8.0 = −320 J
+Gravity and normal force: W = 0 (perpendicular to the motion)
+Net work: W_net = 760 − 320 = 440 J
+--- answer
+W_push = 760 J, W_friction = −320 J, W_gravity = W_N = 0, W_net = 440 J.
+### P35
+--- question
+A 3.0 kg block slides 5.0 m down a 26° fixed ramp. Find the work done by gravity and the normal force. If friction has magnitude 7.0 N, calculate the net work.
+--- hint
+Gravity: only mg·sinθ is along the motion. The normal force is perpendicular.
+--- solution
+Gravity: W = mg·sin26°·d = 3.0·9.81·0.438·5.0 ≈ 64.5 J
+(same as mg·h with h = d·sin26° = 2.19 m)
+Normal force: W = 0 (perpendicular to the ramp)
+Friction: W = −7.0·5.0 = −35 J
+Net work: W_net = 64.5 − 35 ≈ 29.5 J
+--- answer
+W_g ≈ 64.5 J, W_N = 0, W_net ≈ 29.5 J.
+### P36
+--- question
+A force F = (12î − 5ĵ) N acts while an object moves from (1, 2) m to (5, −1) m. Find its work.
+--- hint
+Constant force: W = F·Δr (dot product). Find Δr first.
+--- solution
+Δr = (5 − 1, −1 − 2) = (4, −3) m
+W = F·Δr = 12·4 + (−5)·(−3) = 48 + 15 = 63 J
+--- answer
+W = 63 J.
+### T13
+--- question
+What system would you choose when using gravitational potential energy to analyze a falling ball, and why does that system choice matter?
+--- hint
+Gravitational potential energy belongs to a pair of objects, not to one.
+--- solution
+Choose the system "ball + Earth". Gravitational potential energy U = mgh is
+energy of the interaction between the ball and the Earth, so it exists only if
+both are inside the system.
+
+Then gravity is an internal force and we write K + U = const (no air
+resistance).
+
+If the system is the ball alone, there is no potential energy. Gravity is an
+external force and we use the work-energy theorem: W_gravity = ΔK. Both ways
+give the same answer, but we must not count gravity twice (both as U and as
+work).
+--- answer
+Ball + Earth, because U = mgh belongs to the pair; with the ball alone, use W_gravity = ΔK instead (never both).
+### T14
+--- question
+Explain how friction can decrease mechanical energy while total energy is conserved. Where can the energy go?
+--- hint
+Mechanical energy is only K + U. What other kinds of energy are there?
+--- solution
+Mechanical energy is K + U. Kinetic friction does negative work, so K + U
+decreases: Δ(K + U) = W_nc < 0.
+
+The energy is not destroyed. It turns into other forms: internal (thermal)
+energy of the surfaces (they get warm), sound, and small deformations or
+wear of the surfaces. If these are included, the total energy of the
+system is constant.
+--- answer
+Friction turns K + U into thermal energy (heat), sound and deformation, so total energy stays the same.
+### P49
+--- question
+A ball is dropped from rest from 14 m above the ground. Use energy conservation to find its speed just before impact and at a height of 6.0 m.
+--- hint
+mgh₁ = ½mv² + mgh₂ ⇒ v = √(2g·Δh).
+--- solution
+Energy conservation: mg·h₀ = ½mv² + mg·h ⇒ v = √(2g(h₀ − h))
+Ground (h = 0): v = √(2·9.81·14) ≈ 16.6 m/s
+At h = 6.0 m: v = √(2·9.81·8.0) ≈ 12.5 m/s
+--- answer
+≈ 16.6 m/s at the ground, ≈ 12.5 m/s at 6.0 m.
+### P50
+--- question
+A bead is launched horizontally at 3.0 m/s along a smooth track that drops 2.5 m. Find its speed at the bottom and its maximum possible rise above the bottom on an uphill continuation.
+--- hint
+Smooth track: K + U is constant. At the highest point of the climb v = 0.
+--- solution
+Top → bottom: ½v² = ½v₀² + gh
+v = √(v₀² + 2gh) = √(3.0² + 2·9.81·2.5) = √58.05 ≈ 7.62 m/s
+
+Bottom → highest point (v = 0): h_max = v²/(2g) = 58.05/19.62 ≈ 2.96 m
+(It rises higher than the 2.5 m drop because it started with speed.)
+--- answer
+v ≈ 7.6 m/s at the bottom; maximum rise ≈ 2.96 m above the bottom.
+### P51
+--- question
+A 0.60 kg cart is launched from rest by a spring with k = 240 N/m compressed by 0.18 m. Find its speed when it separates from the spring at the spring's natural length on a smooth level track.
+--- hint
+½kx² = ½mv².
+--- solution
+½kx² = ½mv² ⇒ v = x·√(k/m) = 0.18·√(240/0.60) = 0.18·20 = 3.6 m/s
+--- answer
+v = 3.6 m/s.
+### P52
+--- question
+A pendulum of length 1.25 m is released from rest with its cord 45° from the vertical. Find its speed at the bottom and the greatest angle it reaches on the opposite side.
+--- hint
+Height drop: h = L(1 − cosθ).
+--- solution
+h = L(1 − cos45°) = 1.25·(1 − 0.707) ≈ 0.366 m
+½mv² = mgh ⇒ v = √(2gh) = √(2·9.81·0.366) ≈ 2.68 m/s
+No friction, so mechanical energy is conserved: it rises to the same height
+on the other side, which means the same angle, 45°.
+--- answer
+v ≈ 2.68 m/s; it reaches 45° on the other side.
+### T17
+--- question
+Distinguish average power from instantaneous power. When do they have the same value over an interval?
+--- hint
+P_avg = W/Δt, P = dW/dt = F·v.
+--- solution
+Average power: total work divided by the time, P_avg = W/Δt.
+Instantaneous power: the rate of doing work at one moment,
+P = dW/dt = F·v.
+
+They are equal over the whole interval when the power is constant, for example
+a constant force acting on an object moving at constant velocity (like a crane
+lifting a load at constant speed).
+--- answer
+P_avg = W/Δt, P = dW/dt = F·v; they are the same when the power is constant during the interval.
+### T19
+--- question
+When does the power delivered by a force to a moving object become negative? What does that sign say about energy transfer?
+--- hint
+P = F·v = F·v·cosφ.
+--- solution
+P = F·v·cosφ. It is negative when the angle between the force and the velocity
+is more than 90°, i.e. the force has a component opposite to the motion
+(friction, braking, air drag, gravity on a ball moving up).
+
+Negative power means the force takes energy away from the object: the object
+transfers energy to whatever exerts the force (or to heat).
+--- answer
+When the force has a component opposite to the velocity (angle > 90°); energy is taken out of the object.
+### P65
+--- question
+A crane lifts a 240 kg load vertically through 9.0 m in 12 s at constant speed. Find its useful mechanical work and average useful power.
+--- hint
+Constant speed: the work goes into potential energy, W = mgh.
+--- solution
+W = mgh = 240·9.81·9.0 ≈ 2.12·10⁴ J
+P = W/t = 21190/12 ≈ 1.77·10³ W
+--- answer
+W ≈ 21.2 kJ, P ≈ 1.77 kW.
+### P66
+--- question
+A 62 kg student runs up stairs with a vertical rise of 5.4 m in 4.8 s. Estimate the average power associated with the increase in gravitational potential energy.
+--- hint
+P = mgh/t.
+--- solution
+ΔU = mgh = 62·9.81·5.4 ≈ 3.28·10³ J
+P = ΔU/t = 3284/4.8 ≈ 684 W
+--- answer
+P ≈ 6.8·10² W (about 0.68 kW).
+### P67
+--- question
+A winch delivers constant useful power of 1.5 kW. How long does it take to raise an 85 kg load 12 m at constant speed?
+--- hint
+t = W/P with W = mgh.
+--- solution
+W = mgh = 85·9.81·12 ≈ 1.00·10⁴ J
+t = W/P = 10006/1500 ≈ 6.7 s
+--- answer
+t ≈ 6.7 s.
+### P68
+--- question
+A motor draws 2.4 kW of electrical power and delivers 1.8 kW of mechanical power. Find its efficiency and the energy dissipated in 90 s.
+--- hint
+η = P_out/P_in. The lost power is P_in − P_out.
+--- solution
+η = 1.8/2.4 = 0.75 = 75%
+Lost power: 2.4 − 1.8 = 0.6 kW
+Energy lost: 600 W · 90 s = 5.4·10⁴ J
+--- answer
+η = 75%, energy dissipated = 54 kJ.

@@ -24,4 +24,8 @@ void showStats(const Module& m);
 // admin.cpp: add/edit/delete questions, add topics, mark topics as covered.
 void runAdmin(Module& m);
 
+// final_menu.cpp: practice the problem sets of the final exam
+// (hint, worked solution and answer for every problem).
+void runFinal(Module& m);
+
 #endif

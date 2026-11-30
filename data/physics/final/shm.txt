@@ -1,0 +1,374 @@
+# Final exam problem set: Simple Harmonic Motion and Waves (source: course problem set PDF)
+# Solutions written with help from an AI assistant (Claude); numbers checked by a script.
+### T1
+--- question
+What relationship between acceleration and displacement defines simple harmonic motion? Explain where the acceleration, speed, and restoring force have their greatest magnitudes.
+--- hint
+a = −ω²x.
+--- solution
+SHM: the acceleration is proportional to the displacement and points the
+opposite way, toward equilibrium:  a = −ω²x  (for a spring F = −kx).
+
+Restoring force and acceleration are largest at the turning points
+(x = ±A), where |a| = Aω².
+Speed is largest at equilibrium (x = 0), where v = Aω; there the force and the
+acceleration are zero.
+--- answer
+a = −ω²x. |F| and |a| are maximum at x = ±A; speed is maximum at x = 0.
+### T2
+--- question
+For the same oscillator, how do the period, maximum speed, and maximum acceleration change when the amplitude doubles?
+--- hint
+T = 2π√(m/k) does not contain A. v_max = Aω, a_max = Aω².
+--- solution
+Period: T = 2π√(m/k) does not depend on A, so it stays the same.
+v_max = Aω: doubles.
+a_max = Aω²: doubles.
+--- answer
+T unchanged; v_max and a_max both double.
+### P1
+--- question
+A slider moves according to x(t) = (0.080 m) cos[(5.0 rad/s)t + π/3]. Find its amplitude, period, and values of x, v, and a at t = 0.
+--- hint
+v = −Aω·sin(ωt + φ), a = −Aω²·cos(ωt + φ).
+--- solution
+A = 0.080 m, ω = 5.0 rad/s ⇒ T = 2π/ω ≈ 1.26 s
+At t = 0 the phase is π/3 (cos = 0.5, sin = 0.866):
+x = 0.080·0.5 = 0.040 m
+v = −Aω·sin(π/3) = −0.080·5.0·0.866 ≈ −0.35 m/s
+a = −Aω²·cos(π/3) = −0.080·25·0.5 = −1.0 m/s²
+--- answer
+A = 0.080 m, T ≈ 1.26 s, x = 0.040 m, v ≈ −0.35 m/s, a = −1.0 m/s².
+### P2
+--- question
+A piston oscillates sinusoidally between coordinates −2.0 cm and 8.0 cm, completing 15 cycles in 6.0 s. Find its equilibrium coordinate, amplitude, frequency, and maximum speed.
+--- hint
+Equilibrium is the middle of the range; amplitude is half the range.
+--- solution
+Equilibrium: (−2.0 + 8.0)/2 = 3.0 cm
+Amplitude: (8.0 − (−2.0))/2 = 5.0 cm
+f = 15/6.0 = 2.5 Hz, ω = 2πf ≈ 15.7 rad/s
+v_max = Aω = 0.050·15.7 ≈ 0.79 m/s
+--- answer
+x_eq = 3.0 cm, A = 5.0 cm, f = 2.5 Hz, v_max ≈ 0.79 m/s.
+### P3
+--- question
+A 0.45 kg block attached to a 180 N/m spring oscillates on a smooth horizontal track. It is released from rest 0.060 m to the right of equilibrium. Write x(t), taking rightward as positive, and find the first time the block reaches x = −0.030 m.
+--- hint
+Released from rest at +A ⇒ x = A·cos(ωt). Then solve cos(ωt) = −0.5.
+--- solution
+ω = √(k/m) = √(180/0.45) = 20 rad/s
+Released from rest at x = +0.060 m ⇒ A = 0.060 m, φ = 0:
+x(t) = (0.060 m)·cos(20t)
+x = −0.030 m ⇒ cos(20t) = −0.5 ⇒ first solution 20t = 2π/3
+t = 2π/60 ≈ 0.105 s
+--- answer
+x(t) = 0.060·cos(20t) m; first time t ≈ 0.105 s.
+### P4
+--- question
+At t = 0 an oscillator of period 1.6 s crosses equilibrium with velocity −0.45 m/s. Find its amplitude and write x(t) = A cos(ωt + ϕ) with 0 ≤ ϕ < 2π.
+--- hint
+At equilibrium the speed is maximum: |v| = Aω. Then use x(0) = 0 and the sign of v(0) to find φ.
+--- solution
+ω = 2π/T = 2π/1.6 ≈ 3.93 rad/s
+At equilibrium |v| = v_max = Aω ⇒ A = 0.45/3.93 ≈ 0.115 m
+x(0) = A·cosφ = 0 ⇒ φ = π/2 or 3π/2
+v(0) = −Aω·sinφ = −0.45 < 0 ⇒ sinφ > 0 ⇒ φ = π/2
+x(t) = (0.115 m)·cos(3.93t + π/2)
+--- answer
+A ≈ 0.115 m; x(t) = 0.115·cos(3.93t + π/2) m.
+### T3
+--- question
+How do kinetic and potential energy vary through one cycle of an ideal spring oscillator? Identify where they are equal in terms of the amplitude.
+--- hint
+E = ½kA² is constant; U = ½kx². Set U = E/2.
+--- solution
+Total energy E = ½kA² stays constant. U = ½kx² is maximum (= E) at the turning
+points and zero at equilibrium; K = E − U does the opposite (maximum at x = 0,
+zero at x = ±A). Each of them goes through two maxima per cycle.
+
+K = U when U = E/2: ½kx² = ¼kA² ⇒ x = ±A/√2 ≈ ±0.71A.
+--- answer
+U is max at ±A, K is max at 0; they are equal at x = ±A/√2.
+### T4
+--- question
+What is resonance in a driven oscillator? Explain qualitatively how increasing damping changes the height and width of the displacement-amplitude peak.
+--- hint
+Look at how the amplitude depends on the driving frequency.
+--- solution
+Resonance: when the driving frequency is close to the natural frequency ω₀,
+the driving force pushes in step with the motion and the steady-state
+amplitude becomes very large.
+
+More damping removes more energy each cycle, so the peak becomes LOWER and
+WIDER (and moves slightly to lower frequency). Less damping gives a tall,
+narrow peak.
+--- answer
+Large amplitude when ω ≈ ω₀; more damping ⇒ lower and wider peak.
+### P9
+--- question
+A 0.60 kg block oscillates on a horizontal 150 N/m spring with amplitude 0.090 m. Find its total energy and its speed at x = 0.050 m.
+--- hint
+E = ½kA², then ½mv² = E − ½kx².
+--- solution
+E = ½kA² = ½·150·0.090² ≈ 0.61 J
+½mv² = ½k(A² − x²) ⇒ v = √(k/m·(A² − x²))
+v = √(150/0.60·(0.0081 − 0.0025)) = √(250·0.0056) ≈ 1.18 m/s
+--- answer
+E ≈ 0.61 J, v ≈ 1.18 m/s.
+### P10
+--- question
+An ideal spring oscillator has total energy 0.24 J and amplitude 0.080 m. Find the spring constant and the displacement magnitudes at which 75% of the total energy is kinetic.
+--- hint
+75% kinetic means U = 25% of E.
+--- solution
+E = ½kA² ⇒ k = 2E/A² = 2·0.24/0.080² = 75 N/m
+U = 0.25E ⇒ ½kx² = 0.25·½kA² ⇒ x = A/2 = 0.040 m
+--- answer
+k = 75 N/m, |x| = 0.040 m.
+### P11
+--- question
+A 0.40 kg block on a smooth horizontal track is attached to a 100 N/m spring. At x = 0.060 m it moves toward equilibrium at 0.80 m/s. Find its amplitude and maximum speed.
+--- hint
+½kA² = ½kx² + ½mv².
+--- solution
+½kA² = ½kx² + ½mv² ⇒ A = √(x² + (m/k)v²)
+A = √(0.060² + 0.0040·0.80²) = √(0.0036 + 0.00256) ≈ 0.0785 m
+ω = √(k/m) = √250 ≈ 15.8 rad/s
+v_max = Aω ≈ 0.0785·15.8 ≈ 1.24 m/s
+--- answer
+A ≈ 0.078 m, v_max ≈ 1.24 m/s.
+### P12
+--- question
+A spring oscillator starts with amplitude 0.12 m. Later, a measured turning point lies 0.070 m from equilibrium. With spring constant 60 N/m, find the mechanical energy dissipated between those turning points and the fraction of the original energy that remains.
+--- hint
+At a turning point all energy is potential: E = ½kA².
+--- solution
+E₀ = ½·60·0.12² = 0.432 J
+E₁ = ½·60·0.070² = 0.147 J
+Dissipated: 0.432 − 0.147 ≈ 0.285 J
+Fraction left: 0.147/0.432 = (0.070/0.12)² ≈ 0.34 (34%)
+--- answer
+≈ 0.29 J dissipated; ≈ 34% of the energy remains.
+### T5
+--- question
+Explain the difference between the propagation speed of a transverse wave on a string and the transverse velocity of a point on the string.
+--- hint
+One is how fast the shape moves along x, the other is how fast one bit of string moves up and down.
+--- solution
+Propagation (wave) speed v: how fast the wave pattern moves along the string.
+It depends only on the string: v = √(T/μ), and it is constant.
+
+Transverse velocity ∂y/∂t: how fast one point of the string moves up and down,
+perpendicular to the string. It changes with time, between 0 (at a crest)
+and its maximum Aω (when the point crosses y = 0). It depends on the amplitude
+and frequency, not only on the string.
+--- answer
+v = √(T/μ) is the speed of the shape along x (constant); ∂y/∂t is the up-down speed of one point (changes, up to Aω).
+### T6
+--- question
+What remains fixed when a sinusoidal wave crosses a stationary boundary into a medium where its propagation speed differs? Explain what happens to its wavelength.
+--- hint
+v = fλ.
+--- solution
+The frequency stays the same: the boundary point moves up and down with one
+frequency, and it drives the second medium at that same frequency.
+
+Since v = fλ and f is fixed, λ = v/f changes in proportion to the speed:
+faster medium ⇒ longer wavelength; slower medium ⇒ shorter wavelength.
+--- answer
+Frequency stays the same; λ = v/f changes in proportion to the new speed.
+### P17
+--- question
+A sinusoidal wave has wavelength 0.75 m and frequency 4.0 Hz. Find its propagation speed, period, and the distance a crest travels in 2.5 s.
+--- hint
+v = λf, T = 1/f, d = vt.
+--- solution
+v = λf = 0.75·4.0 = 3.0 m/s
+T = 1/f = 0.25 s
+d = vt = 3.0·2.5 = 7.5 m
+--- answer
+v = 3.0 m/s, T = 0.25 s, d = 7.5 m.
+### P18
+--- question
+A wave on a string is y(x, t) = (0.024 m) cos[(8.0 rad/m)x − (20 rad/s)t]. Find its direction, wavelength, frequency, and propagation speed.
+--- hint
+kx − ωt ⇒ travels in +x. λ = 2π/k, f = ω/2π, v = ω/k.
+--- solution
+The form kx − ωt means travel in the +x direction.
+λ = 2π/k = 2π/8.0 ≈ 0.785 m
+f = ω/(2π) = 20/(2π) ≈ 3.18 Hz
+v = ω/k = 20/8.0 = 2.5 m/s
+--- answer
++x direction, λ ≈ 0.785 m, f ≈ 3.18 Hz, v = 2.5 m/s.
+### P19
+--- question
+For y(x, t) = (0.030 m) sin[(6.0 rad/m)x + (18 rad/s)t], find the propagation direction and the transverse displacement, velocity, and acceleration at x = 0, t = 0.
+--- hint
+kx + ωt ⇒ travels in −x. Take ∂y/∂t and ∂²y/∂t².
+--- solution
+kx + ωt ⇒ the wave travels in the −x direction (v = ω/k = 3.0 m/s).
+y = A·sin(kx + ωt) ⇒ at (0, 0): y = A·sin0 = 0
+∂y/∂t = Aω·cos(kx + ωt) ⇒ 0.030·18·1 = 0.54 m/s
+∂²y/∂t² = −Aω²·sin(kx + ωt) ⇒ 0
+--- answer
+−x direction; y = 0, v_y = +0.54 m/s, a_y = 0.
+### P20
+--- question
+A wave travels to the right with speed 12 m/s, wavelength 0.80 m, and amplitude 0.015 m. At the origin and at t = 0, the displacement is zero and increasing. Write a sinusoidal wave function satisfying these conditions.
+--- hint
+Right-moving: a function of (kx − ωt). At x = 0 you need y = A·sin(ωt).
+--- solution
+k = 2π/λ = 2π/0.80 ≈ 7.85 rad/m
+ω = vk = 12·7.85 ≈ 94.2 rad/s
+At x = 0 we need y(0, t) = A·sin(ωt) (zero at t = 0 and increasing).
+y(x, t) = A·sin(ωt − kx) = (0.015 m)·sin[(94.2 rad/s)t − (7.85 rad/m)x]
+Check: ωt − kx = −k(x − vt), a function of x − vt ⇒ moves to the right. ✓
+(Equivalent form: y = −0.015·sin(7.85x − 94.2t).)
+--- answer
+y = 0.015·sin(94.2t − 7.85x) m.
+### T7
+--- question
+What conditions on phase and amplitude allow two sinusoidal waves of the same frequency to cancel completely at a point? Explain using superposition.
+--- hint
+y = y₁ + y₂ at every moment.
+--- solution
+By superposition the displacement is y = y₁ + y₂. To have y = 0 at every
+moment, y₂ must always be exactly −y₁. That needs:
+1) a phase difference of π (an odd multiple: Δφ = (2n + 1)π), and
+2) equal amplitudes, A₁ = A₂.
+If the amplitudes differ, the result has amplitude |A₁ − A₂|, not zero.
+--- answer
+Phase difference (2n + 1)π AND equal amplitudes.
+### T8
+--- question
+Why does the beat frequency depend on the difference between two frequencies? What happens to the beat period as the frequencies approach each other?
+--- hint
+How often do the two waves get back in step?
+--- solution
+The two waves drift in and out of step. Every second one of them makes
+|f₁ − f₂| more cycles than the other, so they come back in step (loud) and out
+of step (quiet) |f₁ − f₂| times per second: f_beat = |f₁ − f₂|.
+(Math: cos a + cos b = 2·cos((a − b)/2)·cos((a + b)/2), a slow envelope.)
+
+As f₁ → f₂, the beat frequency → 0, so the beat period 1/|f₁ − f₂| gets
+longer and longer (it goes to infinity when they are equal).
+--- answer
+f_beat = |f₁ − f₂|; as the frequencies get closer, the beat period becomes longer.
+### P25
+--- question
+Two overlapping pulses produce displacements of +3.5 and −2.0 cm at a point. Find the resultant displacement there. Repeat if the second pulse is inverted.
+--- hint
+Just add the displacements with their signs.
+--- solution
+y = 3.5 + (−2.0) = +1.5 cm
+Second pulse inverted (+2.0 cm): y = 3.5 + 2.0 = +5.5 cm
+--- answer
++1.5 cm; with the inverted pulse +5.5 cm.
+### P26
+--- question
+Two in-phase sources create waves of wavelength 0.60 m. A point lies 2.4 m from one source and 3.3 m from the other. Find the phase difference modulo 2π and classify the interference.
+--- hint
+Δφ = 2π·Δr/λ.
+--- solution
+Δr = 3.3 − 2.4 = 0.90 m, Δr/λ = 0.90/0.60 = 1.5
+Δφ = 2π·1.5 = 3π ⇒ modulo 2π: Δφ = π
+A half-integer number of wavelengths ⇒ destructive interference.
+--- answer
+Δφ = π (mod 2π): destructive.
+### P27
+--- question
+Two loudspeakers driven in phase emit 510 Hz sound. At a listener, one path is longer by 0.50 m. Using a sound speed of 340 m/s, find the phase difference modulo 2π. By what smallest amount must the longer path increase to reach a constructive maximum?
+--- hint
+λ = v/f. Constructive needs Δr = nλ.
+--- solution
+λ = 340/510 ≈ 0.667 m
+Δr/λ = 0.50/0.667 = 0.75 ⇒ Δφ = 2π·0.75 = 3π/2 (≈ 4.71 rad)
+Next constructive point: Δr = 1·λ = 0.667 m
+Increase needed: 0.667 − 0.50 ≈ 0.17 m (= λ/4)
+--- answer
+Δφ = 3π/2; increase the longer path by ≈ 0.17 m.
+### P28
+--- question
+At a point, two coherent waves of the same frequency have displacement amplitudes of 5.0 mm and 3.0 mm. The second lags the first by 90°. Find the resultant amplitude and phase lag relative to the first wave.
+--- hint
+A² = A₁² + A₂² + 2A₁A₂·cosΔφ; with 90° the phasors are perpendicular.
+--- solution
+A² = A₁² + A₂² + 2A₁A₂·cos90° = 25 + 9 = 34 ⇒ A ≈ 5.83 mm
+Phasor picture: 5.0 along x, 3.0 perpendicular (lagging).
+Phase lag: tanδ = 3.0/5.0 ⇒ δ ≈ 31°
+--- answer
+A ≈ 5.8 mm, lagging the first wave by ≈ 31°.
+### T9
+--- question
+Why are displacement nodes fixed in a standing wave even though the component waves are traveling? Explain using two equal waves moving in opposite directions.
+--- hint
+Add A·sin(kx − ωt) and A·sin(kx + ωt).
+--- solution
+y = A·sin(kx − ωt) + A·sin(kx + ωt) = 2A·sin(kx)·cos(ωt)
+The amplitude 2A·sin(kx) depends only on position. Where sin(kx) = 0
+(x = 0, λ/2, λ, ...) the two travelling waves are always opposite and cancel at
+every moment, so these points never move. Their positions do not depend on t,
+so the nodes stay in place.
+--- answer
+y = 2A·sin(kx)·cos(ωt): where sin(kx) = 0 the two waves always cancel, so nodes don't move.
+### T10
+--- question
+Compare the displacement boundary conditions at the open and closed ends of an ideal air column. Why does a pipe closed at one end have only odd harmonics of its fundamental?
+--- hint
+Closed end: node. Open end: antinode. How many quarter-wavelengths fit?
+--- solution
+Closed end: the air cannot move ⇒ displacement node.
+Open end: the air moves freely ⇒ displacement antinode.
+
+Pipe closed at one end: from a node to an antinode the length must be an odd
+number of quarter wavelengths: L = nλ/4 with n = 1, 3, 5, ...
+So fₙ = nv/(4L) with only odd n: only odd harmonics of f₁ = v/(4L).
+--- answer
+Closed end = node, open end = antinode; L = nλ/4 with odd n only ⇒ odd harmonics.
+### P33
+--- question
+A 1.2 m string fixed at both ends has wave speed 48 m/s. Find the wavelengths and frequencies of its first three harmonics.
+--- hint
+λₙ = 2L/n, fₙ = nv/(2L).
+--- solution
+λₙ = 2L/n, fₙ = nv/(2L), with 2L = 2.4 m:
+n = 1: λ = 2.4 m, f = 20 Hz
+n = 2: λ = 1.2 m, f = 40 Hz
+n = 3: λ = 0.80 m, f = 60 Hz
+--- answer
+2.4 m / 20 Hz, 1.2 m / 40 Hz, 0.80 m / 60 Hz.
+### P34
+--- question
+A string fixed at both ends is 0.90 m long and vibrates in a mode with four antinodes at 160 Hz. Find its wavelength, wave speed, and the locations of its interior nodes measured from the left end.
+--- hint
+Number of antinodes = n.
+--- solution
+Four antinodes ⇒ n = 4 ⇒ λ = 2L/4 = 0.45 m
+v = fλ = 160·0.45 = 72 m/s
+Nodes every λ/2 = 0.225 m; interior nodes at x = 0.225 m, 0.45 m, 0.675 m.
+--- answer
+λ = 0.45 m, v = 72 m/s, interior nodes at 0.225, 0.45, 0.675 m.
+### P35
+--- question
+A 0.65 m string fixed at both ends has linear density 2.5 g/m. Find the tension required for its fundamental frequency to be 220 Hz.
+--- hint
+f₁ = v/(2L) ⇒ v; then T = μv².
+--- solution
+v = 2Lf₁ = 2·0.65·220 = 286 m/s
+μ = 2.5 g/m = 2.5·10⁻³ kg/m
+T = μv² = 2.5·10⁻³·286² ≈ 204 N
+--- answer
+T ≈ 2.0·10² N.
+### P36
+--- question
+A standing wave on a 1.0 m string is given by y(x, t) = (0.018 m) sin[(4π rad/m)x] cos[(60π rad/s)t], 0 ≤ x ≤ 1.0 m. List the antinode positions and find the maximum transverse speed at an antinode.
+--- hint
+Antinodes where |sin(4πx)| = 1. At an antinode the amplitude is 0.018 m.
+--- solution
+Antinodes: 4πx = π/2 + nπ ⇒ x = 1/8 + n/4:
+x = 0.125 m, 0.375 m, 0.625 m, 0.875 m
+At an antinode y = 0.018·cos(60πt), so
+v_max = Aω = 0.018·60π ≈ 3.39 m/s
+--- answer
+Antinodes at 0.125, 0.375, 0.625, 0.875 m; v_max ≈ 3.4 m/s.

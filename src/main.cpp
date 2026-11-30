@@ -76,8 +76,9 @@ int main() {
              << "4. Topic statistics\n"
              << "5. Admin mode\n"
              << "6. Change subject\n"
+             << "7. Final exam practice\n"
              << "0. Save and exit\n";
-        int choice = readInt("Choose: ", 0, 6);
+        int choice = readInt("Choose: ", 0, 7);
 
         switch (choice) {
             case 1: runLearn(currentModule); break;
@@ -91,6 +92,7 @@ int main() {
                     return 1;
                 }
                 break;
+            case 7: runFinal(currentModule); break;
             case 0:
                 saveModule(currentModule);
                 cout << "Progress saved. Good luck on your exam!\n";
