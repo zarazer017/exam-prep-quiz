@@ -81,6 +81,16 @@ class QuizApp {
 public:
     QuizApp();
     void show(int argc, char** argv) { window->show(argc, argv); }
+    Fl_Window* mainWin() { return window; }
+
+    // The window can be resized and maximized: FLTK stretches every widget
+    // in proportion. place() puts a widget at a position given in the
+    // original 960x640 layout, scaled to the current window size.
+    void place(Fl_Widget* w, int x, int y, int ww, int hh) {
+        double kx = (double)window->w() / WIN_W, ky = (double)window->h() / WIN_H;
+        w->resize((int)(x * kx), (int)(y * ky), (int)(ww * kx), (int)(hh * ky));
+        if (w->parent() != NULL) w->parent()->init_sizes();
+    }
 
 private:
     // --- window and screens ---
@@ -253,6 +263,7 @@ QuizApp::QuizApp() {
     window = new Fl_Double_Window(WIN_W, WIN_H, "Discipline");
     window->color(COLOR_BG);
     window->callback(cbExit, this);    // closing the window saves and exits
+    window->size_range(WIN_W, WIN_H);  // can grow (maximize, F11), not shrink
 
     buildHome();
     buildLearn();
@@ -262,6 +273,7 @@ QuizApp::QuizApp() {
     buildAdmin();
 
     window->end();
+    window->resizable(window);         // maximize button works, widgets stretch
     showScreen(homeScreen);
 }
 
@@ -733,10 +745,10 @@ void QuizApp::showPage() {
     if (pictureImage != NULL) {
         learnPicture->image(pictureImage);
         learnPicture->show();
-        learnText->resize(40, 80, WIN_W - 80 - 330 - 10, 410);
+        place(learnText, 40, 80, WIN_W - 80 - 330 - 10, 410);
     } else {
         learnPicture->hide();
-        learnText->resize(40, 80, WIN_W - 80, 410);
+        place(learnText, 40, 80, WIN_W - 80, 410);
     }
 
     static char label[50];
@@ -1272,18 +1284,18 @@ void QuizApp::showProblem(int setIndex, int problemIndex) {
             finalImage = small;
         }
         int ph = finalImage->h() + 10;
-        finalPicture->resize(40, 112, WIN_W - 80, ph);
+        place(finalPicture, 40, 112, WIN_W - 80, ph);
         finalPicture->image(finalImage);
         finalPicture->show();
-        finalText->resize(40, 112 + ph + 6, WIN_W - 80, 380 - ph - 6);
+        place(finalText, 40, 112 + ph + 6, WIN_W - 80, 380 - ph - 6);
     } else if (finalImage != NULL) {
-        finalPicture->resize(WIN_W - 40 - 330, 112, 330, 380);
+        place(finalPicture, WIN_W - 40 - 330, 112, 330, 380);
         finalPicture->image(finalImage);
         finalPicture->show();
-        finalText->resize(40, 112, WIN_W - 80 - 340, 380);
+        place(finalText, 40, 112, WIN_W - 80 - 340, 380);
     } else {
         finalPicture->hide();
-        finalText->resize(40, 112, WIN_W - 80, 380);
+        place(finalText, 40, 112, WIN_W - 80, 380);
     }
     refreshFinalText();
 }
@@ -1395,6 +1407,17 @@ void QuizApp::cbExit(Fl_Widget*, void* d) {
 // main
 // ======================================================================
 
+// F11 switches the main window between full screen and normal size.
+static Fl_Window* mainWindow = NULL;
+static int fullscreenKey(int event) {
+    if (event == FL_SHORTCUT && Fl::event_key() == FL_F + 11 && mainWindow != NULL) {
+        if (mainWindow->fullscreen_active()) mainWindow->fullscreen_off();
+        else mainWindow->fullscreen();
+        return 1;
+    }
+    return 0;
+}
+
 int main(int argc, char** argv) {
     srand((unsigned)time(0));
 
@@ -1428,5 +1451,7 @@ int main(int argc, char** argv) {
     Fl::foreground(240, 244, 252);
     QuizApp app;
     app.show(argc, argv);
+    mainWindow = app.mainWin();
+    Fl::add_handler(fullscreenKey);    // F11 = full screen on / off
     return Fl::run();
 }
