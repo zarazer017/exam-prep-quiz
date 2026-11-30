@@ -10,6 +10,9 @@
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 #include "models.h"
 #include "input.h"
@@ -50,6 +53,10 @@ static bool openSubject(const string& dataDir) {
 }
 
 int main() {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);   // show formulas (x₀, ½, π) correctly
+    SetConsoleCP(CP_UTF8);
+#endif
     srand((unsigned)time(0));   // different random order every run
 
     printLine();

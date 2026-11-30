@@ -11,3 +11,4 @@ api_key
 
 # Final exam practice progress
 data/*/final/progress.txt
+*.exe

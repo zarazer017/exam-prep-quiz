@@ -1035,7 +1035,7 @@ void QuizApp::refreshAdminQuestions() {
         if (module.questions[i].topicId == module.topics[t].id) {
             string line = "[ID " + to_string(module.questions[i].id) + "] " + module.questions[i].text;
             // The data pointer remembers the question ID of this line.
-            questionBrowser->add(line.c_str(), (void*)(long)module.questions[i].id);
+            questionBrowser->add(line.c_str(), (void*)(fl_intptr_t)module.questions[i].id);
         }
     }
 }
@@ -1111,7 +1111,7 @@ void QuizApp::cbDeleteQuestion(Fl_Widget*, void* d) {
         fl_message("Select a question first.");
         return;
     }
-    int id = (int)(long)app->questionBrowser->data(line);
+    int id = (int)(fl_intptr_t)app->questionBrowser->data(line);
     int index = findQuestionIndex(module, id);
     if (index == -1) {
         return;
@@ -1417,7 +1417,11 @@ int main(int argc, char** argv) {
     Fl::scheme("gleam");
     // Text font with good Unicode coverage for formulas (x₀, ½, √, π ...).
     // If it is not installed, the system picks the closest monospace font.
+#ifdef _WIN32
+    Fl::set_font(FL_COURIER, "Consolas");
+#else
     Fl::set_font(FL_COURIER, "DejaVu Sans Mono");
+#endif
     // Dark colours for everything, including pop-up dialogs.
     Fl::background(10, 18, 44);
     Fl::background2(24, 36, 72);

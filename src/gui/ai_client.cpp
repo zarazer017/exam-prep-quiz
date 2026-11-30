@@ -1,5 +1,6 @@
 // ai_client.cpp
-// Talks to the Claude API over HTTPS with the libcurl library.
+// Talks to the Claude API over HTTPS: with libcurl on Linux/macOS and with
+// WinHTTP (built into Windows) on Windows.
 // Request:  POST https://api.anthropic.com/v1/messages  (JSON)
 // Response: JSON; we take the text blocks of "content" and "stop_reason".
 //
@@ -7,14 +8,21 @@
 
 #include "ai_client.h"
 
+#ifdef _WIN32
+#include <windows.h>
+#include <winhttp.h>
+#else
 #include <curl/curl.h>
+#endif
 #include <cstdlib>
 #include <cstdio>
 #include <fstream>
 
 using namespace std;
 
+#ifndef _WIN32
 static const char* API_URL = "https://api.anthropic.com/v1/messages";
+#endif
 static const char* MODEL = "claude-opus-5-5";
 
 // ---------------------------------------------------------------------
@@ -34,6 +42,9 @@ string findApiKey() {
         return trim(env);
     }
     const char* home = getenv("HOME");
+#ifdef _WIN32
+    if (home == NULL) home = getenv("USERPROFILE");
+#endif
     if (home == NULL) return "";
     ifstream in((string(home) + "/.config/discipline/api_key").c_str());
     string key;
@@ -158,11 +169,91 @@ static void parseResponse(const string& json, string& text,
 // HTTP request
 // ---------------------------------------------------------------------
 
+#ifndef _WIN32
 // libcurl calls this for every piece of the response.
 static size_t collect(char* data, size_t size, size_t count, void* userp) {
     ((string*)userp)->append(data, size * count);
     return size * count;
 }
+#endif
+
+// Sends the JSON body to the API. Returns false on a network error.
+#ifdef _WIN32
+static bool httpPost(const string& apiKey, const string& body,
+                     string& response, long& httpCode, string& error) {
+    HINTERNET session = WinHttpOpen(L"Discipline/1.0",
+        WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME,
+        WINHTTP_NO_PROXY_BYPASS, 0);
+    if (session == NULL)
+        session = WinHttpOpen(L"Discipline/1.0", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+            WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+    if (session == NULL) { error = "could not start WinHTTP"; return false; }
+    WinHttpSetTimeouts(session, 30000, 30000, 180000, 180000);
+    HINTERNET connect = WinHttpConnect(session, L"api.anthropic.com",
+                                       INTERNET_DEFAULT_HTTPS_PORT, 0);
+    HINTERNET request = connect ? WinHttpOpenRequest(connect, L"POST",
+        L"/v1/messages", NULL, WINHTTP_NO_REFERER,
+        WINHTTP_DEFAULT_ACCEPT_TYPES, WINHTTP_FLAG_SECURE) : NULL;
+    bool ok = false;
+    if (request != NULL) {
+        string h = "content-type: application/json\r\n"
+                   "x-api-key: " + apiKey + "\r\n"
+                   "anthropic-version: 2026-10-21\r\n"
+                   "anthropic-beta: server-side-fallback-2026-07-01\r\n";
+        std::wstring wh(h.begin(), h.end());   // headers are plain ASCII
+        if (WinHttpSendRequest(request, wh.c_str(), (DWORD)-1L,
+                               (LPVOID)body.data(), (DWORD)body.size(),
+                               (DWORD)body.size(), 0)
+            && WinHttpReceiveResponse(request, NULL)) {
+            DWORD code = 0, len = sizeof(code);
+            WinHttpQueryHeaders(request,
+                WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
+                WINHTTP_HEADER_NAME_BY_INDEX, &code, &len, WINHTTP_NO_HEADER_INDEX);
+            httpCode = (long)code;
+            DWORD avail = 0;
+            while (WinHttpQueryDataAvailable(request, &avail) && avail > 0) {
+                string chunk(avail, '\0');
+                DWORD got = 0;
+                if (!WinHttpReadData(request, &chunk[0], avail, &got)) break;
+                response.append(chunk, 0, got);
+            }
+            ok = true;
+        } else {
+            error = "WinHTTP error " + to_string((unsigned long)GetLastError());
+        }
+    } else {
+        error = "could not connect to api.anthropic.com";
+    }
+    if (request) WinHttpCloseHandle(request);
+    if (connect) WinHttpCloseHandle(connect);
+    WinHttpCloseHandle(session);
+    return ok;
+}
+#else
+static bool httpPost(const string& apiKey, const string& body,
+                     string& response, long& httpCode, string& error) {
+    CURL* curl = curl_easy_init();
+    if (curl == NULL) { error = "could not start libcurl"; return false; }
+    struct curl_slist* headers = NULL;
+    headers = curl_slist_append(headers, "content-type: application/json");
+    headers = curl_slist_append(headers, ("x-api-key: " + apiKey).c_str());
+    headers = curl_slist_append(headers, "anthropic-version: 2026-10-21");
+    // If the model declines, the server retries on a recommended fallback model.
+    headers = curl_slist_append(headers, "anthropic-beta: server-side-fallback-2026-07-01");
+    curl_easy_setopt(curl, CURLOPT_URL, API_URL);
+    curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
+    curl_easy_setopt(curl, CURLOPT_POSTFIELDS, body.c_str());
+    curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, collect);
+    curl_easy_setopt(curl, CURLOPT_WRITEDATA, &response);
+    curl_easy_setopt(curl, CURLOPT_TIMEOUT, 180L);
+    CURLcode result = curl_easy_perform(curl);
+    curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &httpCode);
+    curl_slist_free_all(headers);
+    curl_easy_cleanup(curl);
+    if (result != CURLE_OK) { error = curl_easy_strerror(result); return false; }
+    return true;
+}
+#endif
 
 bool askClaude(const string& apiKey, const string& topicTitle,
                const string& lectureText, const string& question,
@@ -201,35 +292,10 @@ bool askClaude(const string& apiKey, const string& topicTitle,
         + "\"messages\":[{\"role\":\"user\",\"content\":" + jsonString(userText) + "}]"
         + "}";
 
-    CURL* curl = curl_easy_init();
-    if (curl == NULL) {
-        answer = "Could not start the network library (libcurl).";
-        return false;
-    }
-    string response;
-    struct curl_slist* headers = NULL;
-    headers = curl_slist_append(headers, "content-type: application/json");
-    headers = curl_slist_append(headers, ("x-api-key: " + apiKey).c_str());
-    headers = curl_slist_append(headers, "anthropic-version: 2026-10-21");
-    // If the model declines, the server retries on a recommended fallback model.
-    headers = curl_slist_append(headers, "anthropic-beta: server-side-fallback-2026-07-01");
-
-    curl_easy_setopt(curl, CURLOPT_URL, API_URL);
-    curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
-    curl_easy_setopt(curl, CURLOPT_POSTFIELDS, body.c_str());
-    curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, collect);
-    curl_easy_setopt(curl, CURLOPT_WRITEDATA, &response);
-    curl_easy_setopt(curl, CURLOPT_TIMEOUT, 180L);
-
-    CURLcode result = curl_easy_perform(curl);
+    string response, netError;
     long httpCode = 0;
-    curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &httpCode);
-    curl_slist_free_all(headers);
-    curl_easy_cleanup(curl);
-
-    if (result != CURLE_OK) {
-        answer = string("Network error: ") + curl_easy_strerror(result)
-               + "\nCheck your internet connection.";
+    if (!httpPost(apiKey, body, response, httpCode, netError)) {
+        answer = "Network error: " + netError + "\nCheck your internet connection.";
         return false;
     }
 
