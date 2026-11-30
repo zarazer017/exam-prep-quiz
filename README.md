@@ -51,7 +51,7 @@ text) is rejected with a message, and the program asks again.
 
 ### Windows (no compiler needed)
 
-Download `Discipline-Windows.zip` from the [Releases page](https://github.com/zarazer017/exam-prep-quiz/releases/latest), unzip it, and double-click `Discipline.exe`. Keep the `data` folder next to the `.exe`. The program is not signed, so Windows may say "Windows protected your PC": press "More info", then "Run anyway".
+Download [Discipline-Windows.zip](https://github.com/zarazer017/exam-prep-quiz/raw/main/windows/Discipline-Windows.zip) (folder `windows/`), unzip it, and double-click `Discipline.exe`. Keep the `data` folder next to the `.exe`. The program is not signed, so Windows may say "Windows protected your PC": press "More info", then "Run anyway".
 
 The `.exe` files are cross-compiled on Linux with MinGW-w64 (`make windows`, see the Makefile).
 
