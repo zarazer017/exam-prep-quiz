@@ -1,53 +1,57 @@
+@image t6_resistors.png
 DC CIRCUITS AND RC TRANSIENTS  (source: Week 7 lecture slides)
 
-Current: I = dQ/dt  (ampere, A = C/s). Example: 6 C in 3 s -> 2 A.
+Current: I = dQ/dt  (ampere, A = C/s). Example: 6 C in 3 s → 2 A.
 Voltage: energy per charge between two nodes (V = J/C).
-Ohm's law: V = I*R.   Wire: R = rho*L/A (longer -> more R, thicker -> less R)
-Power: P = V*I = I^2*R = V^2/R
-Example: 12 V across 6 ohm -> I = 2 A, P = 24 W.
+Ohm's law: V = IR.   Wire: R = ρL/A (longer → more R, thicker → less R)
+Power: P = VI = I²·R = V²/R
+Example: 12 V across 6 Ω → I = 2 A, P = 24 W.
 
-Series:   R_eq = R1 + R2,  same current, voltages add.
-          Divider: V2 = V*R2/(R1 + R2)
-Parallel: 1/R_eq = 1/R1 + 1/R2,  same voltage, currents add.
-          Two resistors: R_eq = R1*R2/(R1 + R2)
-Example 2 kOhm and 3 kOhm, 10 V: series I = 2 mA; parallel 1.2 kOhm.
+Series:   R_eq = R₁ + R₂,  same current, voltages add.
+          Divider: V₂ = VR₂/(R₁ + R₂)
+Parallel: 1/R_eq = 1/R₁ + 1/R₂,  same voltage, currents add.
+          Two resistors: R_eq = R₁R₂/(R₁ + R₂)
+Example 2 kΩ and 3 kΩ, 10 V: series I = 2 mA; parallel 1.2 kΩ.
 ---
+@image t6_kvl.png
 KIRCHHOFF'S LAWS
 
 KCL: current entering a node = current leaving (charge conservation).
 KVL: sum of voltage rises and drops around any closed loop = 0
      (energy conservation).
-One-loop example: 12 - 2I - 4I = 0 -> I = 2 A.
+One-loop example: 12 − 2I − 4I = 0 → I = 2 A.
 
 Mesh method for two loops:
- 1. Choose clockwise mesh currents I1, I2.
- 2. A shared resistor R3 carries (I1 - I2).
+ 1. Choose clockwise mesh currents I₁, I₂.
+ 2. A shared resistor R₃ carries (I₁ − I₂).
  3. Write KVL for each loop, solve the linear system.
  4. A negative answer means the real direction is opposite.
 ---
+@image t6_rc.png
 RC CHARGING
 
-Capacitor: Q = C*V_C,  I = C*dV_C/dt. Its voltage cannot jump.
+Capacitor: Q = CV_C,  I = C·dV_C/dt. Its voltage cannot jump.
 In steady DC an ideal capacitor is an OPEN circuit.
 
-KVL: R*C*dV_C/dt + V_C = V_s.   Time constant tau = R*C.
-Charging:     V_C(t) = V_s*(1 - e^(-t/RC)),  I(t) = (V_s/R)*e^(-t/RC)
-Discharging:  V_C(t) = V_0*e^(-t/RC)
+KVL: RC·dV_C/dt + V_C = Vₛ.   Time constant τ = RC.
+Charging:     V_C(t) = Vₛ(1 − e^(−t/RC)),  I(t) = (Vₛ/R)·e^(−t/RC)
+Discharging:  V_C(t) = V₀e^(−t/RC)
 
- t/tau:     1      2      3      5
+ t/τ:     1      2      3      5
  charging: 63.2%  86.5%  95.0%  99.3%
-After about 5*tau the transient is within 1% of its final value.
-Example: R = 10 kOhm, C = 100 uF -> tau = 1 s.
+After about 5τ the transient is within 1% of its final value.
+Example: R = 10 kΩ, C = 100 μF → τ = 1 s.
 ---
+@image t6_threshold.png
 THRESHOLDS AND DIGITAL TIMING
 
-Charging to V_th:   t_th = -R*C*ln(1 - V_th/V_s)
-Discharging to V_th: t_th = R*C*ln(V_0/V_th)
-Half-voltage delay:  t50 = R*C*ln(2) ~ 0.693*R*C
-Example: R = 2 kOhm, C = 10 uF, V_s = 3.3 V, reach 2 V -> 18.6 ms.
+Charging to Vₜₕ:   tₜₕ = −RC·ln(1 − Vₜₕ/Vₛ)
+Discharging to Vₜₕ: tₜₕ = RC·ln(V₀/Vₜₕ)
+Half-voltage delay:  t₅₀ = RC·ln(2) ≈ 0.693RC
+Example: R = 2 kΩ, C = 10 μF, Vₛ = 3.3 V, reach 2 V → 18.6 ms.
 
-General form: V_C(t) = V_inf + (V_0 - V_inf)*e^(-t/tau)
+General form: V_C(t) = V_inf + (V₀ − V_inf)·e^(−t/τ)
 
 Logic gates switch when the input crosses a threshold, so wire and
-input R and C cause delays: t50 ~ 0.69*R_eq*C_load.
-Bigger R or C -> slower response.
+input R and C cause delays: t₅₀ ≈ 0.69R_eq·C_load.
+Bigger R or C → slower response.

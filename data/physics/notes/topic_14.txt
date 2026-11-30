@@ -1,3 +1,4 @@
+@image t14_units.png
 SIMPLE NOTES: UNITS, VECTORS AND KINEMATICS
 
 The big idea: every number in physics has a unit, and a formula is only
@@ -9,24 +10,26 @@ Units in plain words
    metres + seconds is nonsense.
  - Quick check of any formula: look at the units of each term.
    If one term is a speed and the other is a distance, there is a mistake.
-   Example: in x = x0 + v0*t + (1/2)*a*t^2 every term is a distance.
+   Example: in x = x₀ + v₀t + ½at² every term is a distance.
  - The unit check can catch mistakes, but it cannot tell you numbers
-   like 2*pi.
+   like 2π.
 
 Remember: same units on both sides, same units in every added term.
 ---
+@image t14_vectors.png
 VECTORS IN PLAIN WORDS
 
  - A scalar is just "how much": mass, time, energy.
  - A vector is "how much AND which way": displacement, velocity, force.
  - Split a vector into an x part and a y part (its components):
-     x part = A*cos(theta),  y part = A*sin(theta)
+     x part = A·cos(θ),  y part = A·sin(θ)
  - To add vectors, add the x parts together and the y parts together.
    (3, 4) + (-1, 2) = (2, 6).
- - Length of a vector from its parts: sqrt(x^2 + y^2)  (Pythagoras).
+ - Length of a vector from its parts: √(x² + y²)  (Pythagoras).
 
 Remember: add vectors part by part, never just add their lengths.
 ---
+@image t14_kinematics.png
 MOTION IN PLAIN WORDS
 
  - Velocity = how fast the position changes (slope of the x(t) graph).
@@ -36,9 +39,9 @@ MOTION IN PLAIN WORDS
    (a ball at the top of its throw).
 
 With constant acceleration use these three:
-   v = v0 + a*t
-   x = x0 + v0*t + (1/2)*a*t^2
-   v^2 = v0^2 + 2*a*(x - x0)
+   v = v₀ + at
+   x = x₀ + v₀t + ½at²
+   v² = v₀² + 2a(x − x₀)
 Pick the one that has the thing you know and the thing you want.
 
 Computers and errors

@@ -29,6 +29,7 @@
 #include <FL/Fl_Hold_Browser.H>
 #include <FL/Fl_Input.H>
 #include <FL/fl_ask.H>
+#include <FL/Fl_PNG_Image.H>
 
 #include <cstdlib>
 #include <ctime>
@@ -100,6 +101,9 @@ private:
     Fl_Button* learnPrev;
     Fl_Button* learnNext;
     string pages[MAX_PAGES];
+    string pageImage[MAX_PAGES];   // picture file of each page ("" = none)
+    Fl_Box* learnPicture;          // shows the picture next to the text
+    Fl_PNG_Image* pictureImage;    // the picture that is loaded now
     int pageCount;
     int currentPage;
     int learnTopic;                // index in module.topics
@@ -198,6 +202,7 @@ QuizApp::QuizApp() {
     currentPage = 0;
     learnTopic = -1;
     learnMode = 0;
+    pictureImage = NULL;
     poolSize = 0;
     position = 0;
     score = 0;
@@ -362,6 +367,13 @@ void QuizApp::buildLearn() {
     learnBuffer = new Fl_Text_Buffer();
     learnText = makeTextArea(40, 80, WIN_W - 80, 410, learnBuffer);
     learnText->wrap_mode(Fl_Text_Display::WRAP_AT_BOUNDS, 0);  // long lines wrap
+    learnText->textsize(14);
+
+    // Picture panel on the right (330 x 410, the size of the PNG files).
+    learnPicture = new Fl_Box(WIN_W - 40 - 330, 80, 330, 410);
+    learnPicture->box(FL_FLAT_BOX);
+    learnPicture->color(COLOR_CARD);
+    learnPicture->hide();
 
     modeButton = makeButton(40, 502, 200, 44, "Simple notes", cbToggleNotes, COLOR_GREEN_DARK);
     askButton = makeButton(250, 502, 150, 44, "Ask AI", cbAskAI, COLOR_BLUE);
@@ -570,6 +582,9 @@ void QuizApp::loadLearnPages(int mode) {
             pageCount = 1;
         }
     }
+    for (int i = 0; i < pageCount; i++) {
+        pageImage[i] = takeImageTag(pages[i]);
+    }
     currentPage = 0;
     showPage();
 }
@@ -602,6 +617,7 @@ void QuizApp::askAI() {
     int n = loadExplanation(module, module.topics[learnTopic].id, lecture, MAX_PAGES);
     string lectureText;
     for (int i = 0; i < n; i++) {
+        takeImageTag(lecture[i]);
         lectureText += lecture[i] + "\n";
     }
 
@@ -626,6 +642,7 @@ void QuizApp::askAI() {
     modeButton->label("Lecture notes");
     string header = question.empty() ? "AI SUMMARY\n\n" : "YOUR QUESTION: " + question + "\n\n";
     pages[0] = header + answer + "\n";
+    pageImage[0] = "";
     pageCount = 1;
     currentPage = 0;
     showPage();
@@ -633,6 +650,30 @@ void QuizApp::askAI() {
 
 void QuizApp::showPage() {
     learnBuffer->text(pages[currentPage].c_str());
+
+    // Picture: load the PNG of this page. With a picture the text is narrower.
+    if (pictureImage != NULL) {
+        learnPicture->image(NULL);
+        delete pictureImage;
+        pictureImage = NULL;
+    }
+    if (!pageImage[currentPage].empty()) {
+        string path = module.folder + "/figures/" + pageImage[currentPage];
+        pictureImage = new Fl_PNG_Image(path.c_str());
+        if (pictureImage->fail()) {        // file missing: just show the text
+            delete pictureImage;
+            pictureImage = NULL;
+        }
+    }
+    if (pictureImage != NULL) {
+        learnPicture->image(pictureImage);
+        learnPicture->show();
+        learnText->resize(40, 80, WIN_W - 80 - 330 - 10, 410);
+    } else {
+        learnPicture->hide();
+        learnText->resize(40, 80, WIN_W - 80, 410);
+    }
+
     static char label[50];
     snprintf(label, sizeof(label), "Page %d of %d", currentPage + 1, pageCount);
     if (learnMode == 2) snprintf(label, sizeof(label), "AI answer");
@@ -1079,6 +1120,9 @@ int main(int argc, char** argv) {
     }
 
     Fl::scheme("gleam");
+    // Text font with good Unicode coverage for formulas (x₀, ½, √, π ...).
+    // If it is not installed, the system picks the closest monospace font.
+    Fl::set_font(FL_COURIER, "DejaVu Sans Mono");
     // Dark colours for everything, including pop-up dialogs.
     Fl::background(10, 18, 44);
     Fl::background2(24, 36, 72);

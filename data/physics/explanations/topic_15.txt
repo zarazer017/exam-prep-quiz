@@ -1,48 +1,52 @@
+@image t15_impedance.png
 AC CIRCUITS, POWER AND TRANSFORMERS  (source: Week 9 lecture notes)
 
 AC voltage and current:
-  v(t) = V_m*cos(omega*t)
-  i(t) = I_m*cos(omega*t + dphi)
+  v(t) = Vₘ·cos(ωt)
+  i(t) = Iₘ·cos(ωt + Δφ)
 
-Reactances:  X_L = omega*L   (inductor)
-             X_C = 1/(omega*C) (capacitor)
-Impedance of series R, L, C:  Z = sqrt(R^2 + (X_L - X_C)^2)
-Current amplitude:  I_m = V_m / Z
-Phase shift:        dphi = arctan((X_L - X_C)/R)
+Reactances:  X_L = ωL   (inductor)
+             X_C = 1/(ωC) (capacitor)
+Impedance of series R, L, C:  Z = √(R² + (X_L − X_C)²)
+Current amplitude:  Iₘ = Vₘ / Z
+Phase shift:        Δφ = arctan((X_L − X_C)/R)
 (Z, R and X form a right triangle.)
 ---
+@image t15_power.png
 AVERAGE POWER
 
-Instantaneous power p(t) = i(t)*v(t).
-Average of a continuous quantity over time T: (1/T)*integral of x(t) dt.
+Instantaneous power p(t) = i(t)·v(t).
+Average of a continuous quantity over time T: (1/T)·∫ x(t) dt.
 
-Averaging over one period T = 2*pi/omega, the cos(2*omega*t) part
+Averaging over one period T = 2π/ω, the cos(2ωt) part
 gives zero, so:
-  P_avg = (1/2)*I_m*V_m*cos(dphi)
-cos(dphi) is the power coefficient (power factor).
+  P_avg = ½IₘVₘ·cos(Δφ)
+cos(Δφ) is the power coefficient (power factor).
 
-Special case dphi = 0: the average is half of the peak power I_m*V_m.
+Special case Δφ = 0: the average is half of the peak power IₘVₘ.
 ---
+@image t15_rms.png
 EFFECTIVE (RMS) VALUES
 
-  I_eff = I_m / sqrt(2)
-  V_eff = V_m / sqrt(2)
-  With dphi = 0:  P = I_eff * V_eff
+  I_eff = Iₘ / √2
+  V_eff = Vₘ / √2
+  With Δφ = 0:  P = I_eff · V_eff
 So an AC circuit with effective values works like a DC circuit
-with P = I*V.
+with P = IV.
 
-Complex impedance: Z = R + jX, where j = sqrt(-1), and |Z| is the
-magnitude. Euler: e^(j*phi) = cos(phi) + j*sin(phi).
-Phasors: AC voltages with the same omega add like vectors.
+Complex impedance: Z = R + jX, where j = √(-1), and |Z| is the
+magnitude. Euler: e^(jφ) = cos(φ) + j·sin(φ).
+Phasors: AC voltages with the same ω add like vectors.
 ---
+@image t15_transformer.png
 MUTUAL INDUCTANCE AND TRANSFORMERS
 
-Self-induction:  emf = -L*dI/dt,  flux Phi = L*I
-Two coils:  Phi1 = L1*I1 + M21*I2,   Phi2 = L2*I2 + M12*I1
-  emf1 = -L1*dI1/dt - M21*dI2/dt
-  M12 = M21
+Self-induction:  emf = −L·dI/dt,  flux Φ = LI
+Two coils:  Φ₁ = L₁I₁ + M₂₁I₂,   Φ₂ = L₂I₂ + M₁₂I₁
+  emf1 = −L₁·dI₁/dt − M₂₁·dI₂/dt
+  M₁₂ = M₂₁
 
-Transformer (N1 and N2 turns):
-  V2/V1 = N2/N1
-  P1 >= P2 (some energy is lost)
-  Efficiency eta = P2/P1
+Transformer (N₁ and N₂ turns):
+  V₂/V₁ = N₂/N₁
+  P₁ ≥ P₂ (some energy is lost)
+  Efficiency η = P₂/P₁

@@ -37,4 +37,9 @@ int loadExplanation(const Module& m, int topicId, std::string pages[], int maxPa
 // Same for the plain-language "simple notes" (notes/topic_<id>.txt).
 int loadNotes(const Module& m, int topicId, std::string pages[], int maxPages);
 
+// A page may start with a line "@image <file>.png" (picture for the window
+// version). This removes that line from the page and returns the file name,
+// or "" if the page has no picture.
+std::string takeImageTag(std::string& page);
+
 #endif

@@ -1,19 +1,21 @@
+@image t9_wire.png
 SIMPLE NOTES: MATERIALS USED IN ELECTRONICS
 
 The big idea: what a material does with its charges decides its job.
 
 Conductors (copper, aluminum)
  - Electrons move freely, so current flows easily.
- - R = rho*L/A: longer wire -> more R, thicker -> less R.
-   Half the area -> twice the resistance.
- - Current heats the wire: P = I^2*R.
+ - R = ρL/A: longer wire → more R, thicker → less R.
+   Half the area → twice the resistance.
+ - Current heats the wire: P = I²·R.
 
 Insulators / dielectrics (glass, plastic, ceramic)
  - Charges cannot flow, but they shift a little (polarization).
- - Put one in a capacitor: C becomes eps_r times bigger
-   (eps_r = 4 -> 4 times the charge at the same voltage).
+ - Put one in a capacitor: C becomes εᵣ times bigger
+   (εᵣ = 4 → 4 times the charge at the same voltage).
  - Too high a voltage can break it down.
 ---
+@image t9_hysteresis.png
 MAGNETIC MATERIALS IN PLAIN WORDS
 
  - Diamagnetic (copper, water): pushes back very weakly.
@@ -23,6 +25,7 @@ MAGNETIC MATERIALS IN PLAIN WORDS
    again wastes energy as heat.
  - Used in transformer and inductor cores, sensors, data storage.
 ---
+@image t9_bands.png
 SEMICONDUCTORS IN PLAIN WORDS
 
 Silicon is in between: we can control how well it conducts.
@@ -32,7 +35,7 @@ Silicon is in between: we can control how well it conducts.
    (p-type).
  - Drift: carriers pushed by a field. Diffusion: carriers spread from
    crowded to empty places.
- - More carriers -> better conductor (double n -> double sigma).
+ - More carriers → better conductor (double n → double σ).
 
 Devices
  - Diode (p + n together): current goes one way much more easily.

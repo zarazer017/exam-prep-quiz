@@ -34,6 +34,10 @@ There are two versions that share the same data files and logic:
 | 6. Change subject | Switch to another module listed in `data/subjects.txt` |
 | 0. Save and exit | Saves statistics and mistakes to files |
 
+Formulas are written the way they look in a notebook (x₀, ½at², √(L/g), π, Δφ).
+In the window version every Learn page also shows a small picture on the right:
+a graph or a diagram with the key formula of that page.
+
 In the window version, Learn mode also has an **Ask AI** button. It sends the topic's
 lecture explanation to Claude (Anthropic's AI) and shows a plain-language summary,
 or the answer to your own question. It needs an internet connection and an API key
@@ -60,6 +64,9 @@ Without FLTK you can still build the console version: `make console`
 (or `g++ -std=c++11 -o quiz src/*.cpp`).
 
 Run the program **from the project folder** so it can find `data/`.
+
+If some formula symbols show up as empty squares, install the DejaVu fonts:
+`sudo pacman -S ttf-dejavu`.
 
 ### Windows (PowerShell)
 
@@ -122,6 +129,9 @@ data/
   physics/questions.txt         id|topicId|question|A|B|C|D|correct
   physics/explanations/topic_<id>.txt   text for Learn mode, pages split by ---
   physics/notes/topic_<id>.txt          simple notes (plain language), same format
+  physics/figures/*.png                 pictures for Learn pages (a page starts with "@image <file>")
+tools/
+  make_figures.py   draws the pictures (Python + matplotlib), run once if you change them
   physics/stats.txt, mistakes.txt       created by the program
 docs/
   test-cases.md     test table for the report

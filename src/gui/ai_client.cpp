@@ -179,7 +179,9 @@ bool askClaude(const string& apiKey, const string& topicTitle,
         "If the question goes beyond those notes, say so clearly. "
         "If you are not sure about something, say that you are not sure. "
         "Write plain text only, without Markdown symbols such as #, ** or "
-        "tables, because the answer is shown in a simple text box.";
+        "tables, because the answer is shown in a simple text box. "
+        "Write formulas the way they look in a notebook, using Unicode symbols "
+        "such as x₀, v², ½, √, π, Δ, θ, ω, ε₀, μ₀ and ·, not LaTeX and not ^ or *.";
 
     string userText = "Topic: " + topicTitle + "\n\nLecture notes:\n" + lectureText + "\n\n";
     if (question.empty()) {

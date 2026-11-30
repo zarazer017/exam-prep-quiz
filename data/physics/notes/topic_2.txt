@@ -1,3 +1,4 @@
+@image t2_equilibrium.png
 SIMPLE NOTES: EQUILIBRIUM, TENSION AND FRICTION
 
 The big idea: if nothing speeds up or slows down, all the forces cancel.
@@ -13,20 +14,21 @@ Three steps every time
     (use sin and cos of the angle).
  3. Write "left = right" and "up = down", solve.
 ---
+@image t2_wrecking.png
 EXAMPLES IN PLAIN WORDS
 
-Hanging ball on two cables (one horizontal, one at 40 degrees from the
+Hanging ball on two cables (one horizontal, one at 40° from the
 vertical):
  - Only the slanted cable can hold the weight up:
-   T_B*cos(40) = m*g
+   T_B·cos 40° = mg
  - Its sideways part is balanced by the horizontal cable:
-   T_A = T_B*sin(40)
+   T_A = T_B·sin 40°
 
-Box on a ramp of angle alpha
- - The ramp pushes back with N = m*g*cos(alpha).
- - Gravity pulls along the ramp with m*g*sin(alpha).
- - Friction = mu * N, and it points against the sliding.
- - Static friction can be anything up to mu_s*N; it only becomes as big
+Box on a ramp of angle α
+ - The ramp pushes back with N = mg·cos(α).
+ - Gravity pulls along the ramp with mg·sin(α).
+ - Friction = μ · N, and it points against the sliding.
+ - Static friction can be anything up to μₛN; it only becomes as big
    as needed to stop sliding.
 
 Tip: for two boxes, first treat them as one big object to find the pull,

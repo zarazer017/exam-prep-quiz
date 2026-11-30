@@ -1,28 +1,31 @@
+@image t14_units.png
 UNITS, VECTORS AND KINEMATICS  (source: Week 1 lecture slides)
 
 Physical quantity = number + unit, e.g. v = 20 m/s = 72 km/h.
 SI base units: metre, second, kilogram, ampere, kelvin.
 
-Dimensions: [x] = L, [t] = T, [m] = M, [v] = L*T^-1, [a] = L*T^-2,
-[F] = M*L*T^-2.
+Dimensions: [x] = L, [t] = T, [m] = M, [v] = LT⁻¹, [a] = LT⁻²,
+[F] = MLT⁻².
 RULE: you can only add or compare quantities with the same dimensions.
 
-Debugging example: x = x0 + v0*t + (1/2)*a*t is WRONG, because a*t has
-dimension of velocity. Correct term: (1/2)*a*t^2.
-Pendulum: T = 2*pi*sqrt(L/g) has dimension of time.
-Dimensional analysis cannot find constants like 2*pi.
+Debugging example: x = x₀ + v₀t + ½a·t is WRONG, because a·t has
+dimension of velocity. Correct term: ½at².
+Pendulum: T = 2π√(L/g) has dimension of time.
+Dimensional analysis cannot find constants like 2π.
 ---
+@image t14_vectors.png
 VECTORS
 
 Scalar: magnitude only (time, mass, energy).
 Vector: magnitude and direction (displacement, velocity, force).
 
-Components:  A_x = A*cos(theta),  A_y = A*sin(theta)
-Magnitude:   A = sqrt(A_x^2 + A_y^2),  theta = arctan(A_y/A_x)
+Components:  Aₓ = A·cos(θ),  A_y = A·sin(θ)
+Magnitude:   A = √(Aₓ² + A_y²),  θ = arctan(A_y/Aₓ)
 Addition is component by component:
-  A = (3, 4) m, B = (-1, 2) m -> A + B = (2, 6) m, |A + B| ~ 6.32 m.
+  A = (3, 4) m, B = (-1, 2) m → A + B = (2, 6) m, |A + B| ≈ 6.32 m.
 Components depend on the chosen axes; the vector itself does not.
 ---
+@image t14_kinematics.png
 KINEMATICS
 
 Velocity: v = dr/dt (slope of x(t)).  Acceleration: a = dv/dt.
@@ -31,29 +34,31 @@ Negative velocity = motion in the negative direction.
 Zero velocity does NOT mean zero acceleration.
 
 Constant acceleration:
-  v = v0 + a*t
-  x = x0 + v0*t + (1/2)*a*t^2
-  v^2 = v0^2 + 2*a*(x - x0)
-Example: x0 = 2 m, v0 = 3 m/s, a = -1 m/s^2, t = 2 s
-  -> v = 1 m/s, x = 6 m (still moving forward, slowing down).
-Projectile: x = x0 + v0x*t,  y = y0 + v0y*t - (1/2)*g*t^2.
+  v = v₀ + at
+  x = x₀ + v₀t + ½at²
+  v² = v₀² + 2a(x − x₀)
+Example: x₀ = 2 m, v₀ = 3 m/s, a = -1 m/s², t = 2 s
+  → v = 1 m/s, x = 6 m (still moving forward, slowing down).
+Projectile: x = x₀ + v₀ₓt,  y = y₀ + v₀_y·t − ½gt².
 ---
+@image t14_derivative.png
 DERIVATIVES FROM DATA
 
-Time grid: t_n = t0 + n*dt.
-Forward difference:  v_n ~ (x_(n+1) - x_n)/dt        (first order)
-Centred difference:  v_n ~ (x_(n+1) - x_(n-1))/(2*dt) (second order)
-Acceleration:        a_n ~ (x_(n+1) - 2*x_n + x_(n-1))/dt^2
-Example x = t^2 at t = 1: forward estimate = 2 + dt.
+Time grid: tₙ = t₀ + n·dt.
+Forward difference:  vₙ ≈ (xₙ₊₁ − xₙ)/dt        (first order)
+Centred difference:  vₙ ≈ (xₙ₊₁ − xₙ₋₁)/(2·dt) (second order)
+Acceleration:        aₙ ≈ (xₙ₊₁ − 2xₙ + xₙ₋₁)/dt²
+Example x = t² at t = 1: forward estimate = 2 + dt.
 ---
+@image t14_errors.png
 ERRORS
 
 1. Model error: the model ignores something (air resistance).
 2. Discretisation error: finite grid instead of continuous time.
 3. Round-off error: computers store numbers with finite precision.
 
-Absolute error |q~ - q|, relative error |q~ - q|/|q|.
+Absolute error |q~ − q|, relative error |q~ − q|/|q|.
 Smaller dt is not always better: very small dt amplifies round-off
 and noise. Use convergence tests.
-0.1 + 0.2 = 0.30000000000000004 -> never test x == 0.3 for computed
+0.1 + 0.2 = 0.30000000000000004 → never test x == 0.3 for computed
 numbers; compare within a tolerance.

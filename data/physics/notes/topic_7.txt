@@ -1,3 +1,4 @@
+@image t7_lorentz.png
 SIMPLE NOTES: MAGNETIC FIELDS AND INDUCTION
 
 The big idea: moving charges (currents) make magnetic fields, and
@@ -7,31 +8,33 @@ Magnetic force
  - Only MOVING charges feel it. Moving along the field: no force.
  - The force is sideways to the motion, so it bends the path but does
    not speed the charge up. In a uniform field it moves in a circle,
-   r = m*v/(|q|*B).
- - A wire with current in a field also feels a force (F = I*L x B);
+   r = mv/(|q|·B).
+ - A wire with current in a field also feels a force (F = IL × B);
    this is how motors push.
 ---
+@image t7_faraday.png
 WHERE B COMES FROM
 
- - Straight wire: B = mu0*I/(2*pi*r). Further away -> weaker.
- - Coil (solenoid): strong, even field inside, B = mu0*n*I.
- - Flux Phi = B * area * cos(angle): "how much field goes through a loop".
+ - Straight wire: B = μ₀I/(2πr). Further away → weaker.
+ - Coil (solenoid): strong, even field inside, B = μ₀nI.
+ - Flux Φ = B · area · cos(angle): "how much field goes through a loop".
 
 Faraday and Lenz in plain words
- - Change the flux through a coil -> you get a voltage (emf).
- - No change -> no voltage, even in a strong field.
+ - Change the flux through a coil → you get a voltage (emf).
+ - No change → no voltage, even in a strong field.
  - Lenz: the induced current always fights the change.
- - More turns, faster change -> bigger voltage.
+ - More turns, faster change → bigger voltage.
 ---
+@image t7_rl.png
 INDUCTORS IN PLAIN WORDS
 
 An inductor (coil) is like a heavy flywheel for current:
- - current cannot jump instantly; v_L = L*di/dt.
+ - current cannot jump instantly; v_L = L·di/dt.
  - steady DC: no voltage across an ideal inductor.
- - energy stored: (1/2)*L*I^2.
- - RL circuit: current grows with tau = L/R.
- - Twice the turns -> 4 times the inductance.
+ - energy stored: ½LI².
+ - RL circuit: current grows with τ = L/R.
+ - Twice the turns → 4 times the inductance.
 
-Transformer: voltage ratio = turns ratio (V2/V1 = N2/N1).
+Transformer: voltage ratio = turns ratio (V₂/V₁ = N₂/N₁).
 Unwanted loops in a circuit act like small inductors and cause noise and
 crosstalk, so keep signal and return wires close.

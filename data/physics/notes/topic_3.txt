@@ -1,3 +1,4 @@
+@image t3_shm.png
 SIMPLE NOTES: OSCILLATIONS, SAMPLING AND THE DFT
 
 The big idea: a spring always pulls the mass back to the middle, so the
@@ -6,14 +7,15 @@ mass swings back and forth (simple harmonic motion, SHM).
  - Amplitude A = how far it swings from the middle.
  - Period T = time for one full swing. Frequency f = 1/T.
  - The spring and the mass decide the speed of swinging:
-     T = 2*pi*sqrt(m/k)
-   Heavier mass -> slower. Stiffer spring -> faster.
-   4 times the mass -> period 2 times longer.
+     T = 2π√(m/k)
+   Heavier mass → slower. Stiffer spring → faster.
+   4 times the mass → period 2 times longer.
  - How far you pull it does NOT change the period (in the ideal model).
 
 In the middle: force is zero but speed is biggest, so it passes through.
 At the ends: it stops for an instant, pull is biggest.
 ---
+@image t3_damping.png
 DAMPING AND RESONANCE IN PLAIN WORDS
 
  - Damping (like air or oil) slowly takes energy away, so the swings get
@@ -24,11 +26,12 @@ DAMPING AND RESONANCE IN PLAIN WORDS
    pushing frequency.
  - Resonance: push at its natural frequency and the swings become huge
    (like pushing a swing at the right moment).
-   Less damping -> taller, narrower peak.
+   Less damping → taller, narrower peak.
 ---
+@image t3_alias.png
 SAMPLING AND DFT IN PLAIN WORDS
 
-Sampling = measuring a signal at moments, fs times per second.
+Sampling = measuring a signal at moments, fₛ times per second.
  - If you sample too slowly, a fast signal looks like a slow one.
    This trick is called aliasing. (8 Hz sampled at 10/s looks like 2 Hz.)
  - Rule (Nyquist): sample more than twice the highest frequency.
@@ -36,8 +39,8 @@ Sampling = measuring a signal at moments, fs times per second.
  - Filter out high frequencies before sampling.
 
 DFT = a tool that tells you which frequencies are inside your samples.
- - Frequency step between results: fs/N = 1 / (recording time).
-   Longer recording -> finer detail.
+ - Frequency step between results: fₛ/N = 1 / (recording time).
+   Longer recording → finer detail.
  - FFT is just a fast way to compute the DFT.
  - If the wave does not fit a whole number of cycles, its peak smears
    into neighbours (leakage). A window (e.g. Hann) reduces this.

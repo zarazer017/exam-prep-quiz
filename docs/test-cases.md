@@ -31,3 +31,6 @@ Re-run them on your own laptop before the demo and update the "Actual" column if
 | 24 | Ask AI | no API key | Message explaining how to add a key; app keeps working | Same | Yes |
 | 25 | Ask AI | wrong API key | "The AI service returned an error (HTTP 401). The API key is not valid." | Same | Yes |
 | 26 | Ask AI | valid key, empty question | Plain-language summary of the topic | Not tested yet (needs a real key) | - |
+| 27 | Learn (window) | open any covered topic | Formulas like x₀, ½at², √(L/g); picture with key formula on the right | Same | Yes |
+| 28 | Learn (window) | picture file deleted | Page shows text only, full width, no crash | Same | Yes |
+| 29 | Learn (console) | read a page | Formulas shown, no "@image" line printed | Same | Yes |

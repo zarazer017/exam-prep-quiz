@@ -15,7 +15,7 @@ console:
 
 gui:
 	$(CXX) $(CXXFLAGS) -o quiz-gui src/gui/gui_main.cpp src/gui/ai_client.cpp $(CORE) \
-		`fltk-config --cxxflags --ldflags` -lcurl
+		`fltk-config --use-images --cxxflags --ldflags` -lcurl
 
 clean:
 	rm -f quiz quiz-gui

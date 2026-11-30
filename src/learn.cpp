@@ -35,6 +35,7 @@ void runLearn(Module& m) {
         cout << "There is no explanation for this topic yet.\n";
     } else {
         for (int p = 0; p < pageCount; p++) {
+            takeImageTag(pages[p]);    // pictures are shown only in the window version
             printLine();
             cout << topic.title << "   (page " << (p + 1) << " of " << pageCount << ")\n";
             printLine();

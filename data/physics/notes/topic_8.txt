@@ -1,3 +1,4 @@
+@image t8_maxwell.png
 SIMPLE NOTES: MAXWELL'S EQUATIONS AND TRANSMISSION LINES
 
 The big idea: four equations describe all of electricity and magnetism.
@@ -11,25 +12,27 @@ The four laws in plain words
     (Ampere-Maxwell). The "changing E" part is called displacement
     current; it explains the B field in a charging capacitor gap.
 ---
+@image t8_emwave.png
 LIGHT IN PLAIN WORDS
 
  - E and B keep creating each other and move through empty space at
-   c = 1/sqrt(mu0*eps0) ~ 3.00e8 m/s.
+   c = 1/√(μ₀ε₀) ≈ 3.00·10⁸ m/s.
  - Both are sideways to the direction of travel, and B = E/c.
  - The Poynting vector S tells where the energy flows.
 ---
+@image t8_reflect.png
 TRANSMISSION LINES IN PLAIN WORDS
 
 When a wire is long compared with how fast signals change, the signal
 behaves like a wave that takes time to travel (0.30 m takes 1 ns).
- - Speed on the line: u = 1/sqrt(L'*C').
- - Characteristic impedance Z0 = sqrt(L'/C') (for example 50 ohm).
+ - Speed on the line: u = 1/√(L'·C').
+ - Characteristic impedance Z₀ = √(L'/C') (for example 50 Ω).
 
 Reflections (like an echo)
- - Load equal to Z0 (matched): no echo.
- - Open end: echo with the same sign (Gamma = +1).
- - Short: echo upside down (Gamma = -1).
- - TDR finds a fault from the echo time: distance = u*time/2
+ - Load equal to Z₀ (matched): no echo.
+ - Open end: echo with the same sign (Γ = +1).
+ - Short: echo upside down (Γ = -1).
+ - TDR finds a fault from the echo time: distance = u·time/2
    (divide by 2 because the signal goes there and back).
 
-Simulation (FDTD) is stable only if u*dt/dx <= 1.
+Simulation (FDTD) is stable only if u·dt/dx ≤ 1.

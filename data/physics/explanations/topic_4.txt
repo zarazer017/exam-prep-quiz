@@ -1,3 +1,4 @@
+@image t4_wave.png
 WAVES  (source: Week 5 lecture slides)
 
 A wave is a pattern of oscillation whose phase travels through space.
@@ -6,58 +7,62 @@ Energy and information move, the medium does not travel with them.
 Transverse: displacement perpendicular to propagation (string).
 Longitudinal: displacement parallel to propagation (sound).
 
-Sinusoidal wave: y(x,t) = A*sin(k*x - omega*t + phi)
-  k = 2*pi/lambda,  omega = 2*pi*f,  speed v = omega/k = lambda*f
-  f(x - v*t) moves right, f(x + v*t) moves left.
-Example: lambda = 0.80 m, f = 5.0 Hz -> v = 4.0 m/s.
+Sinusoidal wave: y(x,t) = A·sin(kx − ωt + φ)
+  k = 2π/λ,  ω = 2πf,  speed v = ω/k = λf
+  f(x − vt) moves right, f(x + vt) moves left.
+Example: λ = 0.80 m, f = 5.0 Hz → v = 4.0 m/s.
 
 Wave speed (phase) is NOT the particle velocity of the string.
 ---
+@image t4_speed.png
 THE WAVE EQUATION
 
-  d2y/dt2 = v^2 * d2y/dx2
+  ∂²y/∂t² = v² · ∂²y/∂x²
 Curvature of the string creates transverse acceleration.
-For a string with tension F and mass per length mu:
-  v = sqrt(F/mu)
-General solution: y = f(x - v*t) + g(x + v*t).
+For a string with tension F and mass per length μ:
+  v = √(F/μ)
+General solution: y = f(x − vt) + g(x + vt).
 
-SUPERPOSITION: if y1 and y2 are solutions, y1 + y2 is too.
+SUPERPOSITION: if y₁ and y₂ are solutions, y₁ + y₂ is too.
 Pulses pass through each other and keep their shapes.
 ---
+@image t4_standing.png
 INTERFERENCE AND STANDING WAVES
 
-Two equal waves with phase offset dphi: amplitude = 2A*|cos(dphi/2)|
-  dphi = 2*pi*m       -> constructive (2A)
-  dphi = (2m+1)*pi    -> destructive (0)
-Path difference dr:  constructive dr = m*lambda,
-                     destructive  dr = (m + 1/2)*lambda
-Example: lambda = 0.40 m, dr = 1.0 m -> dr/lambda = 2.5 -> destructive.
+Two equal waves with phase offset Δφ: amplitude = 2A·|cos(Δφ/2)|
+  Δφ = 2πm       → constructive (2A)
+  Δφ = (2m+1)·π    → destructive (0)
+Path difference dr:  constructive dr = mλ,
+                     destructive  dr = (m + ½)·λ
+Example: λ = 0.40 m, dr = 1.0 m → dr/λ = 2.5 → destructive.
 
-Standing wave: y = 2A*sin(kx)*cos(omega*t). Nodes never move.
-String fixed at both ends: lambda_n = 2L/n,  f_n = n*v/(2L).
-Example: L = 1.20 m, v = 60 m/s -> f1 = 25 Hz, f3 = 75 Hz.
+Standing wave: y = 2A·sin(kx)·cos(ωt). Nodes never move.
+String fixed at both ends: λₙ = 2L/n,  fₙ = nv/(2L).
+Example: L = 1.20 m, v = 60 m/s → f₁ = 25 Hz, f₃ = 75 Hz.
 ---
+@image t4_reflect.png
 BOUNDARIES: REFLECTION, REFRACTION, DIFFRACTION
 
 Fixed end: reflected pulse is INVERTED. Free end: NOT inverted.
-Change of medium: impedance Z = sqrt(F*mu),
-  r = (Z1 - Z2)/(Z1 + Z2),  t = 1 + r.
+Change of medium: impedance Z = √(Fμ),
+  r = (Z₁ − Z₂)/(Z₁ + Z₂),  t = 1 + r.
 
-Refraction: frequency stays the same, wavelength changes (v = f*lambda).
-Snell: sin(theta1)/v1 = sin(theta2)/v2. Slower -> bends toward normal.
+Refraction: frequency stays the same, wavelength changes (v = fλ).
+Snell: sin(θ₁)/v₁ = sin(θ₂)/v₂. Slower → bends toward normal.
 
 Diffraction: waves spread around obstacles, strong when the opening a
-is comparable to lambda. Single-slit minima: a*sin(theta) = m*lambda.
+is comparable to λ. Single-slit minima: a·sin(θ) = mλ.
 ---
+@image t4_grid.png
 SIMULATING A WAVE
 
 Finite differences on a grid:
-  y_i(new) = 2*y_i - y_i(old) + C^2*(y_(i+1) - 2*y_i + y_(i-1))
-Courant number C = v*dt/dx.  Stability needs C <= 1.
+  yᵢ(new) = 2yᵢ − yᵢ(old) + C²·(yᵢ₊₁ − 2yᵢ + yᵢ₋₁)
+Courant number C = v·dt/dx.  Stability needs C ≤ 1.
 
 Validation checks: pulse speed close to v, inverted reflection at a fixed
-end, mode frequencies f_n = n*v/(2L), convergence when the grid is
+end, mode frequencies fₙ = nv/(2L), convergence when the grid is
 refined, energy approximately conserved.
 
 Link to electronics: voltage on a cable obeys the same wave equation,
-v = 1/sqrt(L'*C').
+v = 1/√(L'·C').

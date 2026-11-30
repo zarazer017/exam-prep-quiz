@@ -303,3 +303,14 @@ int loadExplanation(const Module& m, int topicId, string pages[], int maxPages) 
 int loadNotes(const Module& m, int topicId, string pages[], int maxPages) {
     return loadPages(m, "notes", topicId, pages, maxPages);
 }
+
+std::string takeImageTag(string& page) {
+    const string tag = "@image ";
+    if (page.compare(0, tag.size(), tag) != 0) {
+        return "";
+    }
+    size_t end = page.find('\n');
+    string name = page.substr(tag.size(), end - tag.size());
+    page = (end == string::npos) ? "" : page.substr(end + 1);
+    return name;
+}
