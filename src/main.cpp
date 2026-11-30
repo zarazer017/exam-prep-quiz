@@ -53,7 +53,7 @@ int main() {
     srand((unsigned)time(0));   // different random order every run
 
     printLine();
-    cout << "              EXAM PREP QUIZ\n";
+    cout << "                DISCIPLINE\n";
     cout << "  Learn a topic, test yourself, fix your weak spots\n";
     printLine();
 

@@ -1,4 +1,6 @@
-# Exam Prep Quiz
+# Discipline
+
+*Exam Prep Quiz: course project for Computer Programming (4-CPR-10-386).*
 
 A console C++ program that helps students prepare for exams.
 It **explains a topic**, **tests** the student on it, **remembers wrong answers**

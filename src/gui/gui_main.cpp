@@ -1,5 +1,5 @@
 // gui_main.cpp
-// Window version of Exam Prep Quiz, built with the FLTK library (www.fltk.org).
+// Window version of Discipline (Exam Prep Quiz), built with the FLTK library (www.fltk.org).
 //
 // It uses the SAME data structures and the SAME file loading/saving code as the
 // console version (models.h, file_io.cpp, module_utils.cpp). Only the user
@@ -40,15 +40,28 @@
 using namespace std;
 
 // ---------- sizes and colours ----------
-const int WIN_W = 860;
-const int WIN_H = 600;
+const int WIN_W = 960;
+const int WIN_H = 640;
 const int MAX_PAGES = 30;
 
-const Fl_Color COLOR_BG      = fl_rgb_color(245, 247, 250);
-const Fl_Color COLOR_PRIMARY = fl_rgb_color(37, 99, 235);   // blue buttons
-const Fl_Color COLOR_GOOD    = fl_rgb_color(22, 163, 74);   // green = correct
-const Fl_Color COLOR_BAD     = fl_rgb_color(220, 38, 38);   // red = wrong
-const Fl_Color COLOR_ANSWER  = fl_rgb_color(255, 255, 255);
+// Dark navy theme with coloured accents.
+const Fl_Color COLOR_BG         = fl_rgb_color(10, 18, 44);    // window background
+const Fl_Color COLOR_CARD       = fl_rgb_color(24, 36, 72);    // cards and panels
+const Fl_Color COLOR_CARD_HOVER = fl_rgb_color(36, 52, 100);   // card while pressed
+const Fl_Color COLOR_TEXT       = fl_rgb_color(240, 244, 252); // main text
+const Fl_Color COLOR_MUTED      = fl_rgb_color(150, 162, 190); // grey text
+const Fl_Color COLOR_BLUE       = fl_rgb_color(59, 110, 230);
+const Fl_Color COLOR_SLATE      = fl_rgb_color(70, 84, 120);
+const Fl_Color COLOR_GREEN      = fl_rgb_color(134, 239, 172);  // pill colours
+const Fl_Color COLOR_GREEN_DARK = fl_rgb_color(22, 140, 80);
+const Fl_Color COLOR_CYAN       = fl_rgb_color(103, 232, 249);
+const Fl_Color COLOR_PURPLE     = fl_rgb_color(196, 148, 255);
+const Fl_Color COLOR_PINK       = fl_rgb_color(249, 168, 212);
+const Fl_Color COLOR_YELLOW     = fl_rgb_color(253, 224, 120);
+const Fl_Color COLOR_INDIGO     = fl_rgb_color(165, 180, 252);
+const Fl_Color COLOR_GOOD       = fl_rgb_color(22, 163, 74);    // green = correct
+const Fl_Color COLOR_BAD        = fl_rgb_color(220, 38, 38);    // red = wrong
+const Fl_Color COLOR_ANSWER     = COLOR_CARD;
 
 // The whole subject is kept here (static = not on the small stack).
 static Module module;
@@ -118,7 +131,10 @@ private:
     Fl_Choice* inCorrect;
 
     // --- building the screens ---
-    Fl_Button* makeButton(int x, int y, int w, int h, const char* label, Fl_Callback* cb);
+    Fl_Button* makeButton(int x, int y, int w, int h, const char* label, Fl_Callback* cb,
+                          Fl_Color color);
+    void makeCard(int x, int y, int w, int h, Fl_Color accent, const char* tag,
+                  const char* title, const char* text, Fl_Callback* cb);
     void buildHome();
     void buildLearn();
     void buildQuiz();
@@ -175,7 +191,7 @@ QuizApp::QuizApp() {
     answered = false;
     reviewMode = false;
 
-    window = new Fl_Double_Window(WIN_W, WIN_H, "Exam Prep Quiz");
+    window = new Fl_Double_Window(WIN_W, WIN_H, "Discipline");
     window->color(COLOR_BG);
     window->callback(cbExit, this);    // closing the window saves and exits
 
@@ -189,165 +205,255 @@ QuizApp::QuizApp() {
     showScreen(homeScreen);
 }
 
-Fl_Button* QuizApp::makeButton(int x, int y, int w, int h, const char* label, Fl_Callback* cb) {
+// A rounded button. "color" is its background colour.
+Fl_Button* QuizApp::makeButton(int x, int y, int w, int h, const char* label, Fl_Callback* cb,
+                               Fl_Color color) {
     Fl_Button* b = new Fl_Button(x, y, w, h, label);
-    b->color(COLOR_PRIMARY);
+    b->box(FL_RFLAT_BOX);              // flat box with rounded corners
+    b->down_box(FL_RFLAT_BOX);
+    b->color(color);
+    b->selection_color(fl_darker(color));
     b->labelcolor(FL_WHITE);
     b->labelsize(15);
-    b->box(FL_FLAT_BOX);
+    b->labelfont(FL_HELVETICA_BOLD);
+    b->clear_visible_focus();          // no dotted focus frame
     b->callback(cb, this);
     return b;
 }
 
-// A title bar at the top of every screen.
-static Fl_Box* makeTitle(const char* text) {
-    Fl_Box* t = new Fl_Box(0, 0, WIN_W, 60, text);
-    t->box(FL_FLAT_BOX);
-    t->color(fl_rgb_color(30, 41, 59));
-    t->labelcolor(FL_WHITE);
-    t->labelsize(22);
-    t->labelfont(FL_HELVETICA_BOLD);
+// A big title in a serif font, like a heading on a web page.
+static Fl_Box* makeHeading(int y, const char* text, int size) {
+    Fl_Box* t = new Fl_Box(0, y, WIN_W, size + 16, text);
+    t->labelcolor(COLOR_TEXT);
+    t->labelsize(size);
+    t->labelfont(FL_TIMES_BOLD);
     return t;
+}
+
+// Grey helper text.
+static Fl_Box* makeSubtitle(int x, int y, int w, int h, const char* text) {
+    Fl_Box* s = new Fl_Box(x, y, w, h, text);
+    s->labelcolor(COLOR_MUTED);
+    s->labelsize(14);
+    s->align(FL_ALIGN_CENTER | FL_ALIGN_INSIDE | FL_ALIGN_WRAP);
+    return s;
+}
+
+// One feature card on the home screen: a clickable rounded panel with a
+// coloured "pill" tag, a title and a short description.
+// The card itself is a button; the boxes on top do not take clicks,
+// so a click anywhere on the card reaches the button.
+void QuizApp::makeCard(int x, int y, int w, int h, Fl_Color accent, const char* tag,
+                       const char* title, const char* text, Fl_Callback* cb) {
+    Fl_Button* card = new Fl_Button(x, y, w, h);
+    card->box(FL_RFLAT_BOX);
+    card->down_box(FL_RFLAT_BOX);
+    card->color(COLOR_CARD);
+    card->selection_color(COLOR_CARD_HOVER);
+    card->clear_visible_focus();
+    card->callback(cb, this);
+
+    Fl_Box* pill = new Fl_Box(x + 20, y + 20, 130, 30, tag);
+    pill->box(FL_RFLAT_BOX);
+    pill->color(accent);
+    pill->labelcolor(fl_rgb_color(8, 20, 40));
+    pill->labelfont(FL_HELVETICA_BOLD);
+    pill->labelsize(14);
+
+    Fl_Box* t = new Fl_Box(x, y + 64, w, 34, title);
+    t->labelcolor(COLOR_TEXT);
+    t->labelfont(FL_TIMES_BOLD);
+    t->labelsize(22);
+
+    Fl_Box* d = new Fl_Box(x + 18, y + 100, w - 36, h - 110, text);
+    d->labelcolor(COLOR_MUTED);
+    d->labelsize(13);
+    d->align(FL_ALIGN_TOP | FL_ALIGN_INSIDE | FL_ALIGN_WRAP);
+}
+
+// Dark style for input widgets (choice, spinner, text fields, lists).
+static void darkInput(Fl_Widget* w) {
+    w->box(FL_RFLAT_BOX);
+    w->color(COLOR_CARD);
+    w->labelcolor(COLOR_MUTED);
+    w->labelsize(14);
+    w->selection_color(COLOR_BLUE);
 }
 
 void QuizApp::buildHome() {
     homeScreen = new Fl_Group(0, 0, WIN_W, WIN_H);
-    makeTitle("Exam Prep Quiz");
+    makeHeading(28, "Discipline", 44);
+    makeSubtitle(0, 92, WIN_W, 40,
+                 "Learn a topic, test yourself, fix your weak spots.\n"
+                 "Questions follow what your course has covered so far.");
 
-    Fl_Box* subtitle = new Fl_Box(0, 70, WIN_W, 30, "Learn a topic, test yourself, fix your weak spots");
-    subtitle->labelsize(16);
-
-    topicChoice = new Fl_Choice(250, 120, 480, 32, "Topic:");
-    topicChoice->labelsize(15);
+    topicChoice = new Fl_Choice(250, 150, 420, 34, "Topic");
+    darkInput(topicChoice);
+    topicChoice->textcolor(COLOR_TEXT);
     topicChoice->textsize(14);
 
-    makeButton(250, 170, 230, 50, "Learn this topic", cbLearn);
-    makeButton(500, 170, 230, 50, "Test on this topic", cbQuizTopic);
-
-    countSpinner = new Fl_Spinner(400, 250, 80, 32, "Questions in a quiz:");
+    countSpinner = new Fl_Spinner(790, 150, 70, 34, "Questions");
+    darkInput(countSpinner);
+    countSpinner->textcolor(COLOR_TEXT);
     countSpinner->minimum(1);
     countSpinner->maximum(50);
     countSpinner->value(10);
-    countSpinner->labelsize(15);
     countSpinner->textsize(15);
 
-    makeButton(250, 300, 480, 50, "Quiz on all covered topics", cbQuizAll);
-    makeButton(250, 360, 230, 50, "Mistake review", cbReview);
-    makeButton(500, 360, 230, 50, "Statistics", cbStats);
-    makeButton(250, 420, 230, 50, "Admin mode", cbAdmin);
-    Fl_Button* exitB = makeButton(500, 420, 230, 50, "Save and exit", cbExit);
-    exitB->color(fl_rgb_color(100, 116, 139));
+    const int cw = 280, ch = 180, gap = 24;
+    const int x0 = (WIN_W - 3 * cw - 2 * gap) / 2;
+    const int y1 = 210, y2 = y1 + ch + gap;
+    makeCard(x0, y1, cw, ch, COLOR_GREEN, "Learn", "Learn a Topic",
+             "Read a short explanation of the chosen topic, page by page, then take a test on it.",
+             cbLearn);
+    makeCard(x0 + cw + gap, y1, cw, ch, COLOR_CYAN, "Test", "Topic Test",
+             "Questions only from the chosen topic. Right answers turn green, wrong ones red.",
+             cbQuizTopic);
+    makeCard(x0 + 2 * (cw + gap), y1, cw, ch, COLOR_PURPLE, "Quiz", "Full Quiz",
+             "Random questions from every topic covered so far. Get your score at the end.",
+             cbQuizAll);
+    makeCard(x0, y2, cw, ch, COLOR_PINK, "Review", "Mistake Review",
+             "Wrong answers come back until you answer them right twice in a row.",
+             cbReview);
+    makeCard(x0 + cw + gap, y2, cw, ch, COLOR_YELLOW, "Stats", "Statistics",
+             "Percentage of correct answers per topic, and your weakest topic.",
+             cbStats);
+    makeCard(x0 + 2 * (cw + gap), y2, cw, ch, COLOR_INDIGO, "Admin", "Admin Mode",
+             "Mark topics as covered, add or delete questions as the semester goes on.",
+             cbAdmin);
 
-    homeInfo = new Fl_Box(0, 500, WIN_W, 60, "");
-    homeInfo->labelsize(14);
-    homeInfo->labelcolor(fl_rgb_color(71, 85, 105));
+    homeInfo = new Fl_Box(0, WIN_H - 40, WIN_W, 30, "");
+    homeInfo->labelsize(13);
+    homeInfo->labelcolor(COLOR_MUTED);
 
     homeScreen->end();
 }
 
+// Big text area with dark colours (used by Learn and Statistics).
+static Fl_Text_Display* makeTextArea(int x, int y, int w, int h, Fl_Text_Buffer* buf) {
+    Fl_Text_Display* td = new Fl_Text_Display(x, y, w, h);
+    td->buffer(buf);
+    td->box(FL_RFLAT_BOX);
+    td->color(COLOR_CARD);
+    td->textcolor(COLOR_TEXT);
+    td->textfont(FL_COURIER);          // fixed-width font keeps formulas aligned
+    td->textsize(15);
+    td->scrollbar_width(10);
+    return td;
+}
+
 void QuizApp::buildLearn() {
     learnScreen = new Fl_Group(0, 0, WIN_W, WIN_H);
-    learnTitle = makeTitle("");
+    learnTitle = makeHeading(20, "", 32);
 
     learnBuffer = new Fl_Text_Buffer();
-    learnText = new Fl_Text_Display(30, 80, WIN_W - 60, 420);
-    learnText->buffer(learnBuffer);
-    learnText->textfont(FL_COURIER);   // fixed-width font keeps formulas aligned
-    learnText->textsize(15);
+    learnText = makeTextArea(40, 80, WIN_W - 80, 450, learnBuffer);
     learnText->wrap_mode(Fl_Text_Display::WRAP_AT_BOUNDS, 0);  // long lines wrap
 
-    learnPrev = makeButton(30, 520, 140, 50, "< Back", cbPrev);
-    learnPageLabel = new Fl_Box(180, 520, 200, 50, "");
+    learnPrev = makeButton(40, 560, 130, 48, "< Back", cbPrev, COLOR_CARD);
+    learnPageLabel = new Fl_Box(180, 560, 160, 48, "");
+    learnPageLabel->labelcolor(COLOR_MUTED);
     learnPageLabel->labelsize(15);
-    learnNext = makeButton(390, 520, 140, 50, "Next >", cbNext);
-    makeButton(550, 520, 150, 50, "Take a test", cbLearnTest);
-    Fl_Button* home = makeButton(710, 520, 120, 50, "Menu", cbHome);
-    home->color(fl_rgb_color(100, 116, 139));
+    learnNext = makeButton(350, 560, 130, 48, "Next >", cbNext, COLOR_CARD);
+    makeButton(560, 560, 200, 48, "Take a test", cbLearnTest, COLOR_BLUE);
+    makeButton(780, 560, 140, 48, "Menu", cbHome, COLOR_SLATE);
 
     learnScreen->end();
 }
 
 void QuizApp::buildQuiz() {
     quizScreen = new Fl_Group(0, 0, WIN_W, WIN_H);
-    quizTitle = makeTitle("Quiz");
+    quizTitle = makeHeading(20, "Quiz", 32);
 
-    quizProgress = new Fl_Box(30, 70, WIN_W - 60, 30, "");
-    quizProgress->labelsize(15);
-    quizProgress->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
+    quizProgress = new Fl_Box(40, 78, WIN_W - 80, 26, "");
+    quizProgress->labelsize(14);
+    quizProgress->labelcolor(COLOR_MUTED);
+    quizProgress->align(FL_ALIGN_CENTER | FL_ALIGN_INSIDE);
 
-    questionBox = new Fl_Box(30, 105, WIN_W - 60, 90, "");
-    questionBox->labelsize(18);
+    questionBox = new Fl_Box(40, 110, WIN_W - 80, 90, "");
+    questionBox->box(FL_RFLAT_BOX);
+    questionBox->color(COLOR_CARD);
+    questionBox->labelcolor(COLOR_TEXT);
+    questionBox->labelsize(19);
     questionBox->labelfont(FL_HELVETICA_BOLD);
-    questionBox->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE | FL_ALIGN_WRAP);
+    questionBox->align(FL_ALIGN_CENTER | FL_ALIGN_INSIDE | FL_ALIGN_WRAP);
 
     for (int i = 0; i < NUM_OPTIONS; i++) {
-        Fl_Button* b = new Fl_Button(30, 205 + i * 62, WIN_W - 60, 52, "");
-        b->box(FL_BORDER_BOX);
+        Fl_Button* b = new Fl_Button(40, 218 + i * 66, WIN_W - 80, 56, "");
+        b->box(FL_RFLAT_BOX);
+        b->down_box(FL_RFLAT_BOX);
         b->color(COLOR_ANSWER);
+        b->selection_color(COLOR_CARD_HOVER);
+        b->labelcolor(COLOR_TEXT);
         b->labelsize(16);
         b->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE | FL_ALIGN_WRAP);
+        b->clear_visible_focus();
         b->callback(cbAnswer, this);
         answerButtons[i] = b;
     }
 
-    feedbackBox = new Fl_Box(30, 455, WIN_W - 60, 50, "");
+    feedbackBox = new Fl_Box(40, 480, WIN_W - 80, 50, "");
     feedbackBox->labelsize(16);
     feedbackBox->labelfont(FL_HELVETICA_BOLD);
-    feedbackBox->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE | FL_ALIGN_WRAP);
+    feedbackBox->align(FL_ALIGN_CENTER | FL_ALIGN_INSIDE | FL_ALIGN_WRAP);
 
-    nextButton = makeButton(560, 520, 140, 50, "Next >", cbNextQuestion);
-    Fl_Button* home = makeButton(710, 520, 120, 50, "Menu", cbHome);
-    home->color(fl_rgb_color(100, 116, 139));
+    nextButton = makeButton(600, 560, 160, 48, "Next >", cbNextQuestion, COLOR_BLUE);
+    makeButton(780, 560, 140, 48, "Menu", cbHome, COLOR_SLATE);
 
     quizScreen->end();
 }
 
 void QuizApp::buildStats() {
     statsScreen = new Fl_Group(0, 0, WIN_W, WIN_H);
-    makeTitle("Topic statistics");
+    makeHeading(20, "Your Statistics", 32);
     statsBuffer = new Fl_Text_Buffer();
-    statsText = new Fl_Text_Display(30, 80, WIN_W - 60, 420);
-    statsText->buffer(statsBuffer);
-    statsText->textfont(FL_COURIER);
-    statsText->textsize(15);
-    Fl_Button* home = makeButton(710, 520, 120, 50, "Menu", cbHome);
-    home->color(fl_rgb_color(100, 116, 139));
+    statsText = makeTextArea(40, 80, WIN_W - 80, 450, statsBuffer);
+    makeButton(780, 560, 140, 48, "Menu", cbHome, COLOR_SLATE);
     statsScreen->end();
 }
 
 void QuizApp::buildAdmin() {
     adminScreen = new Fl_Group(0, 0, WIN_W, WIN_H);
-    makeTitle("Admin mode");
+    makeHeading(14, "Admin Mode", 30);
 
-    topicBrowser = new Fl_Hold_Browser(20, 90, 400, 220, "Topics ([x] = covered)");
+    topicBrowser = new Fl_Hold_Browser(30, 90, 440, 230, "Topics   ([x] = covered)");
+    darkInput(topicBrowser);
+    topicBrowser->textcolor(COLOR_TEXT);
     topicBrowser->align(FL_ALIGN_TOP_LEFT);
     topicBrowser->textsize(13);
     topicBrowser->callback(cbAdminTopicSelected, this);
 
-    questionBrowser = new Fl_Hold_Browser(440, 90, 400, 220, "Questions of the selected topic");
+    questionBrowser = new Fl_Hold_Browser(490, 90, 440, 230, "Questions of the selected topic");
+    darkInput(questionBrowser);
+    questionBrowser->textcolor(COLOR_TEXT);
     questionBrowser->align(FL_ALIGN_TOP_LEFT);
     questionBrowser->textsize(13);
 
-    makeButton(20, 318, 200, 36, "Covered on / off", cbToggleCovered);
-    Fl_Button* reset = makeButton(230, 318, 190, 36, "Reset progress", cbResetProgress);
-    reset->color(fl_rgb_color(100, 116, 139));
-    Fl_Button* del = makeButton(440, 318, 200, 36, "Delete question", cbDeleteQuestion);
-    del->color(COLOR_BAD);
+    makeButton(30, 330, 215, 38, "Covered on / off", cbToggleCovered, COLOR_BLUE);
+    makeButton(255, 330, 215, 38, "Reset progress", cbResetProgress, COLOR_SLATE);
+    makeButton(490, 330, 215, 38, "Delete question", cbDeleteQuestion, COLOR_BAD);
 
-    inQuestion = new Fl_Input(130, 370, 710, 30, "New question:");
+    inQuestion = new Fl_Input(140, 390, 790, 32, "New question");
+    darkInput(inQuestion);
+    inQuestion->textcolor(COLOR_TEXT);
+    inQuestion->cursor_color(COLOR_TEXT);
     for (int i = 0; i < NUM_OPTIONS; i++) {
-        static const char* names[NUM_OPTIONS] = {"Option 1:", "Option 2:", "Option 3:", "Option 4:"};
+        static const char* names[NUM_OPTIONS] = {"Option 1", "Option 2", "Option 3", "Option 4"};
         int col = i % 2;
         int row = i / 2;
-        inOption[i] = new Fl_Input(130 + col * 390, 408 + row * 38, 320, 30, names[i]);
+        inOption[i] = new Fl_Input(140 + col * 420, 432 + row * 42, 370, 32, names[i]);
+        darkInput(inOption[i]);
+        inOption[i]->textcolor(COLOR_TEXT);
+        inOption[i]->cursor_color(COLOR_TEXT);
     }
-    inCorrect = new Fl_Choice(130, 488, 80, 30, "Correct:");
+    inCorrect = new Fl_Choice(140, 518, 80, 32, "Correct");
+    darkInput(inCorrect);
+    inCorrect->textcolor(COLOR_TEXT);
     inCorrect->add("1|2|3|4");
     inCorrect->value(0);
-    makeButton(230, 488, 230, 30, "Add question to topic", cbAddQuestion);
+    makeButton(240, 518, 260, 32, "Add question to topic", cbAddQuestion, COLOR_GREEN_DARK);
 
-    Fl_Button* home = makeButton(710, 530, 120, 46, "Menu", cbHome);
-    home->color(fl_rgb_color(100, 116, 139));
+    makeButton(780, 566, 140, 42, "Menu", cbHome, COLOR_SLATE);
     adminScreen->end();
 }
 
@@ -544,7 +650,7 @@ void QuizApp::showQuestion() {
         answerText[i] = "  " + to_string(i + 1) + ")  " + q.options[i];
         answerButtons[i]->label(answerText[i].c_str());
         answerButtons[i]->color(COLOR_ANSWER);
-        answerButtons[i]->labelcolor(FL_BLACK);
+        answerButtons[i]->labelcolor(COLOR_TEXT);
         answerButtons[i]->activate();
     }
     feedbackText = "";
@@ -594,7 +700,7 @@ void QuizApp::answer(int option) {
         feedbackText = "Wrong. The right answer is shown in green. It goes to Mistake review.";
     }
     feedbackBox->label(feedbackText.c_str());
-    feedbackBox->labelcolor(ok ? COLOR_GOOD : COLOR_BAD);
+    feedbackBox->labelcolor(ok ? COLOR_GREEN : fl_rgb_color(252, 129, 129));
 
     nextButton->label(position == poolSize - 1 ? "Finish" : "Next >");
     nextButton->activate();
@@ -871,7 +977,11 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    Fl::scheme("gtk+");
+    Fl::scheme("gleam");
+    // Dark colours for everything, including pop-up dialogs.
+    Fl::background(10, 18, 44);
+    Fl::background2(24, 36, 72);
+    Fl::foreground(240, 244, 252);
     QuizApp app;
     app.show(argc, argv);
     return Fl::run();
