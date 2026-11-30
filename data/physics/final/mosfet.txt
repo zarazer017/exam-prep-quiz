@@ -1,0 +1,615 @@
+# Final exam problem set: MOSFET Logic Gates (source: course problem set PDF)
+# Notation: ' means NOT (the overbar in the PDF), XY means X AND Y, + means OR.
+# Solutions written with help from an AI assistant (Claude); every truth table is generated and checked by a script.
+### P1
+--- question
+Design: draw a static CMOS circuit for F = X' (' = NOT). Label inputs, output, VDD, ground and transistor types. Only X, Y, Z, W (not their complements) are available. Give the truth table and the transistor count.
+--- hint
+This is the inverter (NOT gate).
+Remember: nMOS on for 1 (pull-down to ground), pMOS on for 0 (pull-up to VDD).
+--- solution
+Pull-up: one pMOS, gate X, from VDD to F.
+Pull-down: one nMOS, gate X, from F to ground.
+X = 0: pMOS on, nMOS off ⇒ F = 1. X = 1: pMOS off, nMOS on ⇒ F = 0.
+
+Truth table:
+X | F
+0 | 1
+1 | 0
+
+Transistor count: 2 (inverter).
+--- answer
+F = X': inverter, 2 transistors.
+### P2
+--- question
+Design: draw a static CMOS circuit for F = (XY)' (' = NOT). Label inputs, output, VDD, ground and transistor types. Only X, Y, Z, W (not their complements) are available. Give the truth table and the transistor count.
+--- hint
+G = XY: AND ⇒ series in the pull-down.
+Remember: nMOS on for 1 (pull-down to ground), pMOS on for 0 (pull-up to VDD).
+--- solution
+Pull-down: nMOS X and nMOS Y in SERIES (F → X → Y → ground).
+Pull-up: pMOS X and pMOS Y in PARALLEL (VDD → F).
+F = 0 only when both nMOS are on, i.e. X = Y = 1.
+
+Truth table:
+X Y | F
+0 0 | 1
+0 1 | 1
+1 0 | 1
+1 1 | 0
+
+Transistor count: 4 (2-input NAND).
+--- answer
+F = (XY)': 2-input NAND, 4 transistors.
+### P3
+--- question
+Design: draw a static CMOS circuit for F = (X + Y)' (' = NOT). Label inputs, output, VDD, ground and transistor types. Only X, Y, Z, W (not their complements) are available. Give the truth table and the transistor count.
+--- hint
+G = X + Y: OR ⇒ parallel in the pull-down.
+Remember: nMOS on for 1 (pull-down to ground), pMOS on for 0 (pull-up to VDD).
+--- solution
+Pull-down: nMOS X and nMOS Y in PARALLEL.
+Pull-up: pMOS X and pMOS Y in SERIES (VDD → X → Y → F).
+F = 1 only when both pMOS are on, i.e. X = Y = 0.
+
+Truth table:
+X Y | F
+0 0 | 1
+0 1 | 0
+1 0 | 0
+1 1 | 0
+
+Transistor count: 4 (2-input NOR).
+--- answer
+F = (X + Y)': 2-input NOR, 4 transistors.
+### P4
+--- question
+Design: draw a static CMOS circuit for F = XY (' = NOT). Label inputs, output, VDD, ground and transistor types. Only X, Y, Z, W (not their complements) are available. Give the truth table and the transistor count.
+--- hint
+CMOS gates naturally invert. Build (XY)' and then invert it.
+Remember: nMOS on for 1 (pull-down to ground), pMOS on for 0 (pull-up to VDD).
+--- solution
+Stage 1: NAND (P2): pull-down X, Y in series; pull-up X, Y in parallel ⇒ N = (XY)'.
+Stage 2: inverter with input N ⇒ F = N' = XY.
+
+Truth table:
+X Y | F
+0 0 | 0
+0 1 | 0
+1 0 | 0
+1 1 | 1
+
+Transistor count: 6 (AND = NAND + NOT).
+--- answer
+F = XY: AND = NAND + NOT, 6 transistors.
+### P5
+--- question
+Design: draw a static CMOS circuit for F = X + Y (' = NOT). Label inputs, output, VDD, ground and transistor types. Only X, Y, Z, W (not their complements) are available. Give the truth table and the transistor count.
+--- hint
+Build (X + Y)' and then invert it.
+Remember: nMOS on for 1 (pull-down to ground), pMOS on for 0 (pull-up to VDD).
+--- solution
+Stage 1: NOR (P3): pull-down X, Y in parallel; pull-up X, Y in series ⇒ N = (X + Y)'.
+Stage 2: inverter with input N ⇒ F = X + Y.
+
+Truth table:
+X Y | F
+0 0 | 0
+0 1 | 1
+1 0 | 1
+1 1 | 1
+
+Transistor count: 6 (OR = NOR + NOT).
+--- answer
+F = X + Y: OR = NOR + NOT, 6 transistors.
+### P6
+--- question
+Design: draw a static CMOS circuit for F = (XYZ)' (' = NOT). Label inputs, output, VDD, ground and transistor types. Only X, Y, Z, W (not their complements) are available. Give the truth table and the transistor count.
+--- hint
+G = XYZ: three nMOS in series.
+Remember: nMOS on for 1 (pull-down to ground), pMOS on for 0 (pull-up to VDD).
+--- solution
+Pull-down: nMOS X, Y, Z in SERIES.
+Pull-up: pMOS X, Y, Z in PARALLEL.
+F = 0 only for X = Y = Z = 1.
+
+Truth table:
+X Y Z | F
+0 0 0 | 1
+0 0 1 | 1
+0 1 0 | 1
+0 1 1 | 1
+1 0 0 | 1
+1 0 1 | 1
+1 1 0 | 1
+1 1 1 | 0
+
+Transistor count: 6 (3-input NAND).
+--- answer
+F = (XYZ)': 3-input NAND, 6 transistors.
+### P7
+--- question
+Design: draw a static CMOS circuit for F = (X + Y + Z)' (' = NOT). Label inputs, output, VDD, ground and transistor types. Only X, Y, Z, W (not their complements) are available. Give the truth table and the transistor count.
+--- hint
+G = X + Y + Z: three nMOS in parallel.
+Remember: nMOS on for 1 (pull-down to ground), pMOS on for 0 (pull-up to VDD).
+--- solution
+Pull-down: nMOS X, Y, Z in PARALLEL.
+Pull-up: pMOS X, Y, Z in SERIES.
+F = 1 only for X = Y = Z = 0.
+
+Truth table:
+X Y Z | F
+0 0 0 | 1
+0 0 1 | 0
+0 1 0 | 0
+0 1 1 | 0
+1 0 0 | 0
+1 0 1 | 0
+1 1 0 | 0
+1 1 1 | 0
+
+Transistor count: 6 (3-input NOR).
+--- answer
+F = (X + Y + Z)': 3-input NOR, 6 transistors.
+### P8
+--- question
+Design: draw a static CMOS circuit for F = (XY + Z)' (' = NOT). Label inputs, output, VDD, ground and transistor types. Only X, Y, Z, W (not their complements) are available. Give the truth table and the transistor count.
+--- hint
+G = XY + Z: (X series Y) in parallel with Z.
+Remember: nMOS on for 1 (pull-down to ground), pMOS on for 0 (pull-up to VDD).
+--- solution
+Pull-down: [nMOS X in series with nMOS Y] in PARALLEL with nMOS Z.
+Pull-up (dual): [pMOS X parallel pMOS Y] in SERIES with pMOS Z.
+Check pull-up: (X' + Y')·Z' = (XY + Z)'. ✓
+
+Truth table:
+X Y Z | F
+0 0 0 | 1
+0 0 1 | 0
+0 1 0 | 1
+0 1 1 | 0
+1 0 0 | 1
+1 0 1 | 0
+1 1 0 | 0
+1 1 1 | 0
+
+Transistor count: 6 (AOI21 (AND-OR-INVERT)).
+--- answer
+F = (XY + Z)': AOI21 (AND-OR-INVERT), 6 transistors.
+### P9
+--- question
+Design: draw a static CMOS circuit for F = XY + Z (' = NOT). Label inputs, output, VDD, ground and transistor types. Only X, Y, Z, W (not their complements) are available. Give the truth table and the transistor count.
+--- hint
+No NOT on top: build (XY + Z)' (P8) and add an inverter.
+Remember: nMOS on for 1 (pull-down to ground), pMOS on for 0 (pull-up to VDD).
+--- solution
+Stage 1: AOI21 from P8 ⇒ N = (XY + Z)'. 6 transistors.
+Stage 2: inverter ⇒ F = N' = XY + Z. 2 transistors.
+
+Truth table:
+X Y Z | F
+0 0 0 | 0
+0 0 1 | 1
+0 1 0 | 0
+0 1 1 | 1
+1 0 0 | 0
+1 0 1 | 1
+1 1 0 | 1
+1 1 1 | 1
+
+Transistor count: 8 (AOI21 + NOT).
+--- answer
+F = XY + Z: AOI21 + NOT, 8 transistors.
+### P10
+--- question
+Design: draw a static CMOS circuit for F = ((X + Y)Z)' (' = NOT). Label inputs, output, VDD, ground and transistor types. Only X, Y, Z, W (not their complements) are available. Give the truth table and the transistor count.
+--- hint
+G = (X + Y)Z: (X parallel Y) in series with Z.
+Remember: nMOS on for 1 (pull-down to ground), pMOS on for 0 (pull-up to VDD).
+--- solution
+Pull-down: [nMOS X parallel nMOS Y] in SERIES with nMOS Z.
+Pull-up (dual): [pMOS X series pMOS Y] in PARALLEL with pMOS Z.
+Check pull-up: X'Y' + Z' = ((X + Y)Z)'. ✓
+
+Truth table:
+X Y Z | F
+0 0 0 | 1
+0 0 1 | 1
+0 1 0 | 1
+0 1 1 | 0
+1 0 0 | 1
+1 0 1 | 0
+1 1 0 | 1
+1 1 1 | 0
+
+Transistor count: 6 (OAI21 (OR-AND-INVERT)).
+--- answer
+F = ((X + Y)Z)': OAI21 (OR-AND-INVERT), 6 transistors.
+### P11
+--- question
+Design: draw a static CMOS circuit for F = (X + Y)Z (' = NOT). Label inputs, output, VDD, ground and transistor types. Only X, Y, Z, W (not their complements) are available. Give the truth table and the transistor count.
+--- hint
+No NOT on top: build ((X + Y)Z)' (P10) and add an inverter.
+Remember: nMOS on for 1 (pull-down to ground), pMOS on for 0 (pull-up to VDD).
+--- solution
+Stage 1: OAI21 from P10 ⇒ N = ((X + Y)Z)'. 6 transistors.
+Stage 2: inverter ⇒ F = (X + Y)Z. 2 transistors.
+
+Truth table:
+X Y Z | F
+0 0 0 | 0
+0 0 1 | 0
+0 1 0 | 0
+0 1 1 | 1
+1 0 0 | 0
+1 0 1 | 1
+1 1 0 | 0
+1 1 1 | 1
+
+Transistor count: 8 (OAI21 + NOT).
+--- answer
+F = (X + Y)Z: OAI21 + NOT, 8 transistors.
+### P12
+--- question
+Design: draw a static CMOS circuit for F = (XY + ZW)' (' = NOT). Label inputs, output, VDD, ground and transistor types. Only X, Y, Z, W (not their complements) are available. Give the truth table and the transistor count.
+--- hint
+G = XY + ZW: two series pairs, in parallel.
+Remember: nMOS on for 1 (pull-down to ground), pMOS on for 0 (pull-up to VDD).
+--- solution
+Pull-down: [X series Y] in PARALLEL with [Z series W] (nMOS).
+Pull-up (dual): [X parallel Y] in SERIES with [Z parallel W] (pMOS).
+Check pull-up: (X' + Y')(Z' + W') = (XY)'(ZW)' = (XY + ZW)'. ✓
+
+Truth table:
+X Y Z W | F
+0 0 0 0 | 1
+0 0 0 1 | 1
+0 0 1 0 | 1
+0 0 1 1 | 0
+0 1 0 0 | 1
+0 1 0 1 | 1
+0 1 1 0 | 1
+0 1 1 1 | 0
+1 0 0 0 | 1
+1 0 0 1 | 1
+1 0 1 0 | 1
+1 0 1 1 | 0
+1 1 0 0 | 0
+1 1 0 1 | 0
+1 1 1 0 | 0
+1 1 1 1 | 0
+
+Transistor count: 8 (AOI22).
+--- answer
+F = (XY + ZW)': AOI22, 8 transistors.
+### P13
+--- question
+Design: draw a static CMOS circuit for F = ((X + Y)(Z + W))' (' = NOT). Label inputs, output, VDD, ground and transistor types. Only X, Y, Z, W (not their complements) are available. Give the truth table and the transistor count.
+--- hint
+G = (X + Y)(Z + W): two parallel pairs, in series.
+Remember: nMOS on for 1 (pull-down to ground), pMOS on for 0 (pull-up to VDD).
+--- solution
+Pull-down: [X parallel Y] in SERIES with [Z parallel W] (nMOS).
+Pull-up (dual): [X series Y] in PARALLEL with [Z series W] (pMOS).
+Check pull-up: X'Y' + Z'W' = ((X + Y)(Z + W))'. ✓
+
+Truth table:
+X Y Z W | F
+0 0 0 0 | 1
+0 0 0 1 | 1
+0 0 1 0 | 1
+0 0 1 1 | 1
+0 1 0 0 | 1
+0 1 0 1 | 0
+0 1 1 0 | 0
+0 1 1 1 | 0
+1 0 0 0 | 1
+1 0 0 1 | 0
+1 0 1 0 | 0
+1 0 1 1 | 0
+1 1 0 0 | 1
+1 1 0 1 | 0
+1 1 1 0 | 0
+1 1 1 1 | 0
+
+Transistor count: 8 (OAI22).
+--- answer
+F = ((X + Y)(Z + W))': OAI22, 8 transistors.
+### P14
+--- question
+Analyze: derive F for the circuit in the picture and write its complete truth table (' = NOT).
+@image mos_p14.png
+--- hint
+Read the nMOS pull-down network: series = AND, parallel = OR. That gives G, and F = G'. The pMOS network should be the dual (check it).
+--- solution
+Pull-up: one pMOS X. Pull-down: one nMOS X.
+So F = X' (inverter (NOT)).
+
+Truth table:
+X | F
+0 | 1
+1 | 0
+--- answer
+F = X' (inverter (NOT)).
+### P15
+--- question
+Analyze: derive F for the circuit in the picture and write its complete truth table (' = NOT).
+@image mos_p15.png
+--- hint
+Read the nMOS pull-down network: series = AND, parallel = OR. That gives G, and F = G'. The pMOS network should be the dual (check it).
+--- solution
+Pull-up: pMOS X || pMOS Y (parallel). Pull-down: nMOS X and Y in series.
+So F = (XY)' (2-input NAND).
+
+Truth table:
+X Y | F
+0 0 | 1
+0 1 | 1
+1 0 | 1
+1 1 | 0
+--- answer
+F = (XY)' (2-input NAND).
+### P16
+--- question
+Analyze: derive F for the circuit in the picture and write its complete truth table (' = NOT).
+@image mos_p16.png
+--- hint
+Read the nMOS pull-down network: series = AND, parallel = OR. That gives G, and F = G'. The pMOS network should be the dual (check it).
+--- solution
+Pull-up: pMOS X and Y in series. Pull-down: nMOS X || Y.
+So F = (X + Y)' (2-input NOR).
+
+Truth table:
+X Y | F
+0 0 | 1
+0 1 | 0
+1 0 | 0
+1 1 | 0
+--- answer
+F = (X + Y)' (2-input NOR).
+### P17
+--- question
+Analyze: derive F for the circuit in the picture and write its complete truth table (' = NOT).
+@image mos_p17.png
+--- hint
+Read the nMOS pull-down network: series = AND, parallel = OR. That gives G, and F = G'. The pMOS network should be the dual (check it).
+--- solution
+Pull-up: pMOS X || Y || Z. Pull-down: nMOS X, Y, Z in series.
+So F = (XYZ)' (3-input NAND).
+
+Truth table:
+X Y Z | F
+0 0 0 | 1
+0 0 1 | 1
+0 1 0 | 1
+0 1 1 | 1
+1 0 0 | 1
+1 0 1 | 1
+1 1 0 | 1
+1 1 1 | 0
+--- answer
+F = (XYZ)' (3-input NAND).
+### P18
+--- question
+Analyze: derive F for the circuit in the picture and write its complete truth table (' = NOT).
+@image mos_p18.png
+--- hint
+Read the nMOS pull-down network: series = AND, parallel = OR. That gives G, and F = G'. The pMOS network should be the dual (check it).
+--- solution
+Pull-up: pMOS X, Y, Z in series. Pull-down: nMOS X || Y || Z.
+So F = (X + Y + Z)' (3-input NOR).
+
+Truth table:
+X Y Z | F
+0 0 0 | 1
+0 0 1 | 0
+0 1 0 | 0
+0 1 1 | 0
+1 0 0 | 0
+1 0 1 | 0
+1 1 0 | 0
+1 1 1 | 0
+--- answer
+F = (X + Y + Z)' (3-input NOR).
+### P19
+--- question
+Analyze: derive F for the circuit in the picture and write its complete truth table (' = NOT).
+@image mos_p19.png
+--- hint
+Read the nMOS pull-down network: series = AND, parallel = OR. That gives G, and F = G'. The pMOS network should be the dual (check it).
+--- solution
+Pull-down: (X series Y) || Z ⇒ G = XY + Z.
+Pull-up: (X || Y) series Z ⇒ (X' + Y')Z' = (XY + Z)' (dual ✓).
+So F = (XY + Z)' (AOI21).
+
+Truth table:
+X Y Z | F
+0 0 0 | 1
+0 0 1 | 0
+0 1 0 | 1
+0 1 1 | 0
+1 0 0 | 1
+1 0 1 | 0
+1 1 0 | 0
+1 1 1 | 0
+--- answer
+F = (XY + Z)' (AOI21).
+### P20
+--- question
+Analyze: derive F for the circuit in the picture and write its complete truth table (' = NOT).
+@image mos_p20.png
+--- hint
+Read the nMOS pull-down network: series = AND, parallel = OR. That gives G, and F = G'. The pMOS network should be the dual (check it).
+--- solution
+Pull-down: (X || Y) series Z ⇒ G = (X + Y)Z.
+Pull-up: (X series Y) || Z ⇒ X'Y' + Z' (dual ✓).
+So F = ((X + Y)Z)' (OAI21).
+
+Truth table:
+X Y Z | F
+0 0 0 | 1
+0 0 1 | 1
+0 1 0 | 1
+0 1 1 | 0
+1 0 0 | 1
+1 0 1 | 0
+1 1 0 | 1
+1 1 1 | 0
+--- answer
+F = ((X + Y)Z)' (OAI21).
+### P21
+--- question
+Analyze: derive F for the circuit in the picture and write its complete truth table (' = NOT).
+@image mos_p21.png
+--- hint
+Read the nMOS pull-down network: series = AND, parallel = OR. That gives G, and F = G'. The pMOS network should be the dual (check it).
+--- solution
+Pull-down: (X series Y) || (Z series W) ⇒ G = XY + ZW.
+Pull-up: (X || Y) series (Z || W), there is a middle node ⇒ (X' + Y')(Z' + W') (dual ✓).
+So F = (XY + ZW)' (AOI22).
+
+Truth table:
+X Y Z W | F
+0 0 0 0 | 1
+0 0 0 1 | 1
+0 0 1 0 | 1
+0 0 1 1 | 0
+0 1 0 0 | 1
+0 1 0 1 | 1
+0 1 1 0 | 1
+0 1 1 1 | 0
+1 0 0 0 | 1
+1 0 0 1 | 1
+1 0 1 0 | 1
+1 0 1 1 | 0
+1 1 0 0 | 0
+1 1 0 1 | 0
+1 1 1 0 | 0
+1 1 1 1 | 0
+--- answer
+F = (XY + ZW)' (AOI22).
+### P22
+--- question
+Analyze: derive F for the circuit in the picture and write its complete truth table (' = NOT).
+@image mos_p22.png
+--- hint
+Read the nMOS pull-down network: series = AND, parallel = OR. That gives G, and F = G'. The pMOS network should be the dual (check it).
+--- solution
+Pull-down: (X || Y) series (Z || W), there is a middle node ⇒ G = (X + Y)(Z + W).
+Pull-up: (X series Y) || (Z series W) ⇒ X'Y' + Z'W' (dual ✓).
+So F = ((X + Y)(Z + W))' (OAI22).
+
+Truth table:
+X Y Z W | F
+0 0 0 0 | 1
+0 0 0 1 | 1
+0 0 1 0 | 1
+0 0 1 1 | 1
+0 1 0 0 | 1
+0 1 0 1 | 0
+0 1 1 0 | 0
+0 1 1 1 | 0
+1 0 0 0 | 1
+1 0 0 1 | 0
+1 0 1 0 | 0
+1 0 1 1 | 0
+1 1 0 0 | 1
+1 1 0 1 | 0
+1 1 1 0 | 0
+1 1 1 1 | 0
+--- answer
+F = ((X + Y)(Z + W))' (OAI22).
+### P23
+--- question
+Analyze: derive F for the circuit in the picture and write its complete truth table (' = NOT).
+@image mos_p23.png
+--- hint
+Read the nMOS pull-down network: series = AND, parallel = OR. That gives G, and F = G'. The pMOS network should be the dual (check it).
+--- solution
+Pull-down: X in series with (Y || Z); that branch in parallel with W ⇒ G = X(Y + Z) + W.
+Pull-up: X || (Y series Z), then in series with W ⇒ (X' + Y'Z')·W' (dual ✓).
+So F = (X(Y + Z) + W)' (complex gate).
+
+Truth table:
+X Y Z W | F
+0 0 0 0 | 1
+0 0 0 1 | 0
+0 0 1 0 | 1
+0 0 1 1 | 0
+0 1 0 0 | 1
+0 1 0 1 | 0
+0 1 1 0 | 1
+0 1 1 1 | 0
+1 0 0 0 | 1
+1 0 0 1 | 0
+1 0 1 0 | 0
+1 0 1 1 | 0
+1 1 0 0 | 0
+1 1 0 1 | 0
+1 1 1 0 | 0
+1 1 1 1 | 0
+--- answer
+F = (X(Y + Z) + W)' (complex gate).
+### P24
+--- question
+Analyze: derive F for the circuit in the picture and write its complete truth table (' = NOT).
+@image mos_p24.png
+--- hint
+Read the nMOS pull-down network: series = AND, parallel = OR. That gives G, and F = G'. The pMOS network should be the dual (check it).
+--- solution
+Pull-down: X || (Y series Z), then in series with W ⇒ G = (X + YZ)W.
+Pull-up: X series (Y || Z), that branch in parallel with W ⇒ X'(Y' + Z') + W' (dual ✓).
+So F = ((X + YZ)W)' (complex gate).
+
+Truth table:
+X Y Z W | F
+0 0 0 0 | 1
+0 0 0 1 | 1
+0 0 1 0 | 1
+0 0 1 1 | 1
+0 1 0 0 | 1
+0 1 0 1 | 1
+0 1 1 0 | 1
+0 1 1 1 | 0
+1 0 0 0 | 1
+1 0 0 1 | 0
+1 0 1 0 | 1
+1 0 1 1 | 0
+1 1 0 0 | 1
+1 1 0 1 | 0
+1 1 1 0 | 1
+1 1 1 1 | 0
+--- answer
+F = ((X + YZ)W)' (complex gate).
+### P25
+--- question
+Analyze: derive F for the circuit in the picture and write its complete truth table (' = NOT).
+@image mos_p25.png
+--- hint
+Read the nMOS pull-down network: series = AND, parallel = OR. That gives G, and F = G'. The pMOS network should be the dual (check it).
+--- solution
+Pull-down: (X series Y series Z) || W ⇒ G = XYZ + W.
+Pull-up: (X || Y || Z) in series with W ⇒ (X' + Y' + Z')W' (dual ✓).
+So F = (XYZ + W)' (complex gate).
+
+Truth table:
+X Y Z W | F
+0 0 0 0 | 1
+0 0 0 1 | 0
+0 0 1 0 | 1
+0 0 1 1 | 0
+0 1 0 0 | 1
+0 1 0 1 | 0
+0 1 1 0 | 1
+0 1 1 1 | 0
+1 0 0 0 | 1
+1 0 0 1 | 0
+1 0 1 0 | 1
+1 0 1 1 | 0
+1 1 0 0 | 1
+1 1 0 1 | 0
+1 1 1 0 | 0
+1 1 1 1 | 0
+--- answer
+F = (XYZ + W)' (complex gate).

@@ -32,7 +32,7 @@ There are two versions that share the same data files and logic:
 | 4. Topic statistics | Percentage of correct answers per topic and the weakest topic |
 | 5. Admin mode | Password `admin123`. Mark topics as covered, add topics, add, edit or delete questions, reset progress |
 | 6. Change subject | Switch to another module listed in `data/subjects.txt` |
-| 7. Final exam practice | Problem sets from the final exam: question, hint, step-by-step solution and answer. Random mode, "Got it" / "Not yet" marks, formula sheet |
+| 7. Final exam practice | Five problem sets from the final exam (Forces/Energy, SHM and Waves, DC and AC Circuits, Data Analysis, MOSFET Logic Gates): question with a graph or circuit picture, hint, step-by-step solution and answer. Random mode, "Got it" / "Not yet" marks, formula sheet |
 | 0. Save and exit | Saves statistics and mistakes to files |
 
 Formulas are written the way they look in a notebook (x₀, ½at², √(L/g), π, Δφ).

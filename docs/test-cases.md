@@ -37,3 +37,4 @@ Re-run them on your own laptop before the demo and update the "Actual" column if
 | 30 | Final exam (console) | menu `7`, set `1`, problem `17`, then 1/2/3/4 | Shows question, hint, solution, answer; "Marked as solved", counter becomes 1 of 30 | Same | Yes |
 | 31 | Final exam (window) | press "Final Exam" banner, then Hint / Solution / Answer | Parts appear under the question; Got it / Not yet saves and opens the next random problem | Same | Yes |
 | 32 | Final exam (window) | press "Formulas" | Separate window with the 2-page formula sheet, scrollable | Same | Yes |
+| 33 | Final exam (window) | set "Physics Data Analysis", problem P1; set "MOSFET Logic Gates", problem P23 | Wide graph is shown full width above the text; tall circuit is shown on the right | Same | Yes |
