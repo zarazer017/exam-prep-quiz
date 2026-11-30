@@ -1,0 +1,33 @@
+SIMPLE NOTES: EQUILIBRIUM, TENSION AND FRICTION
+
+The big idea: if nothing speeds up or slows down, all the forces cancel.
+
+ - Equilibrium = net force is zero.
+ - This is true at rest AND when moving at constant velocity.
+ - So: forces to the right = forces to the left,
+       forces up = forces down.
+
+Three steps every time
+ 1. Draw the object and all its forces.
+ 2. Split slanted forces into horizontal and vertical parts
+    (use sin and cos of the angle).
+ 3. Write "left = right" and "up = down", solve.
+---
+EXAMPLES IN PLAIN WORDS
+
+Hanging ball on two cables (one horizontal, one at 40 degrees from the
+vertical):
+ - Only the slanted cable can hold the weight up:
+   T_B*cos(40) = m*g
+ - Its sideways part is balanced by the horizontal cable:
+   T_A = T_B*sin(40)
+
+Box on a ramp of angle alpha
+ - The ramp pushes back with N = m*g*cos(alpha).
+ - Gravity pulls along the ramp with m*g*sin(alpha).
+ - Friction = mu * N, and it points against the sliding.
+ - Static friction can be anything up to mu_s*N; it only becomes as big
+   as needed to stop sliding.
+
+Tip: for two boxes, first treat them as one big object to find the pull,
+then look at one box alone to find the force between them.

@@ -1,0 +1,35 @@
+SIMPLE NOTES: MAXWELL'S EQUATIONS AND TRANSMISSION LINES
+
+The big idea: four equations describe all of electricity and magnetism.
+Together they predict light: waves of E and B that travel at speed c.
+
+The four laws in plain words
+ 1. Charges make electric fields (Gauss for E).
+ 2. There are no magnetic "charges": field lines always close (Gauss for B).
+ 3. A changing magnetic field makes an electric field (Faraday).
+ 4. Currents AND changing electric fields make magnetic fields
+    (Ampere-Maxwell). The "changing E" part is called displacement
+    current; it explains the B field in a charging capacitor gap.
+---
+LIGHT IN PLAIN WORDS
+
+ - E and B keep creating each other and move through empty space at
+   c = 1/sqrt(mu0*eps0) ~ 3.00e8 m/s.
+ - Both are sideways to the direction of travel, and B = E/c.
+ - The Poynting vector S tells where the energy flows.
+---
+TRANSMISSION LINES IN PLAIN WORDS
+
+When a wire is long compared with how fast signals change, the signal
+behaves like a wave that takes time to travel (0.30 m takes 1 ns).
+ - Speed on the line: u = 1/sqrt(L'*C').
+ - Characteristic impedance Z0 = sqrt(L'/C') (for example 50 ohm).
+
+Reflections (like an echo)
+ - Load equal to Z0 (matched): no echo.
+ - Open end: echo with the same sign (Gamma = +1).
+ - Short: echo upside down (Gamma = -1).
+ - TDR finds a fault from the echo time: distance = u*time/2
+   (divide by 2 because the signal goes there and back).
+
+Simulation (FDTD) is stable only if u*dt/dx <= 1.

@@ -1,0 +1,37 @@
+SIMPLE NOTES: MAGNETIC FIELDS AND INDUCTION
+
+The big idea: moving charges (currents) make magnetic fields, and
+changing magnetic fields make voltages.
+
+Magnetic force
+ - Only MOVING charges feel it. Moving along the field: no force.
+ - The force is sideways to the motion, so it bends the path but does
+   not speed the charge up. In a uniform field it moves in a circle,
+   r = m*v/(|q|*B).
+ - A wire with current in a field also feels a force (F = I*L x B);
+   this is how motors push.
+---
+WHERE B COMES FROM
+
+ - Straight wire: B = mu0*I/(2*pi*r). Further away -> weaker.
+ - Coil (solenoid): strong, even field inside, B = mu0*n*I.
+ - Flux Phi = B * area * cos(angle): "how much field goes through a loop".
+
+Faraday and Lenz in plain words
+ - Change the flux through a coil -> you get a voltage (emf).
+ - No change -> no voltage, even in a strong field.
+ - Lenz: the induced current always fights the change.
+ - More turns, faster change -> bigger voltage.
+---
+INDUCTORS IN PLAIN WORDS
+
+An inductor (coil) is like a heavy flywheel for current:
+ - current cannot jump instantly; v_L = L*di/dt.
+ - steady DC: no voltage across an ideal inductor.
+ - energy stored: (1/2)*L*I^2.
+ - RL circuit: current grows with tau = L/R.
+ - Twice the turns -> 4 times the inductance.
+
+Transformer: voltage ratio = turns ratio (V2/V1 = N2/N1).
+Unwanted loops in a circuit act like small inductors and cause noise and
+crosstalk, so keep signal and return wires close.

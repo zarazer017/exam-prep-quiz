@@ -1,0 +1,57 @@
+SIMPLE NOTES: FORCES, ENERGY AND MOMENTUM
+
+The big idea: forces change motion. Energy and momentum are two
+"accounts" that help you solve problems without all the details.
+
+Newton's laws in plain words
+ 1) No net force -> the object keeps doing what it was doing
+    (rest stays rest, moving keeps moving at the same velocity).
+ 2) Net force = mass * acceleration (F = m*a).
+    Bigger force -> bigger acceleration. Heavier -> smaller acceleration.
+ 3) If A pushes B, B pushes A back just as hard.
+    These two forces act on DIFFERENT objects, so they do not cancel.
+
+Momentum p = m*v: "how hard it is to stop something".
+---
+HOW TO SOLVE A FORCE PROBLEM
+
+ 1. Decide which object you study.
+ 2. Draw it alone with every force on it (free-body diagram).
+ 3. Choose axes and which direction is plus.
+ 4. Write sum of forces = m*a for each axis.
+ 5. Solve.
+
+Most mistakes are in steps 1 to 3, not in the algebra.
+
+Block sliding down a slope with friction:
+   a = g*(sin(theta) - mu_k*cos(theta))
+Gravity pulls it down the slope, friction holds it back.
+---
+ENERGY AND MOMENTUM IN PLAIN WORDS
+
+ - Kinetic energy K = (1/2)*m*v^2: energy of motion.
+ - Work = force times distance moved along the force.
+   Work done on an object changes its kinetic energy.
+ - Potential energy is "stored" energy: height (m*g*y), a stretched
+   spring ((1/2)*k*x^2).
+ - With no friction, K + U stays the same: energy just changes form.
+
+Collisions
+ - Momentum is conserved in a collision (no outside push).
+ - Elastic: kinetic energy is also kept.
+ - Inelastic: some kinetic energy is lost (heat, sound, dents).
+ - Objects stick together: v_f = (m1*u1 + m2*u2)/(m1 + m2).
+---
+COMPUTER SIMULATION IN PLAIN WORDS
+
+A computer moves an object in small time steps dt.
+ - Euler method: simple, but for a spring it slowly ADDS energy, so the
+   motion grows when it should not.
+ - Velocity-Verlet: a bit more work, much better at keeping energy.
+
+How to trust a simulation:
+ - units are right,
+ - simple special cases give the known answer,
+ - energy/momentum stay about the same,
+ - halving dt barely changes the result,
+ - it matches an exact solution when one exists.

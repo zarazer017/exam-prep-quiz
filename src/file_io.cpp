@@ -268,8 +268,10 @@ bool saveModule(const Module& m) {
 
 // ---------- explanations for Learn mode ----------
 
-int loadExplanation(const Module& m, int topicId, string pages[], int maxPages) {
-    string path = m.folder + "/explanations/topic_" + to_string(topicId) + ".txt";
+// Reads <module folder>/<subFolder>/topic_<id>.txt, split into pages by "---".
+static int loadPages(const Module& m, const string& subFolder, int topicId,
+                     string pages[], int maxPages) {
+    string path = m.folder + "/" + subFolder + "/topic_" + to_string(topicId) + ".txt";
     ifstream in(path.c_str());
     if (!in) {
         return 0;
@@ -292,4 +294,12 @@ int loadExplanation(const Module& m, int topicId, string pages[], int maxPages) 
         pages[count++] = current;
     }
     return count;
+}
+
+int loadExplanation(const Module& m, int topicId, string pages[], int maxPages) {
+    return loadPages(m, "explanations", topicId, pages, maxPages);
+}
+
+int loadNotes(const Module& m, int topicId, string pages[], int maxPages) {
+    return loadPages(m, "notes", topicId, pages, maxPages);
 }

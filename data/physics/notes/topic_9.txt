@@ -1,0 +1,40 @@
+SIMPLE NOTES: MATERIALS USED IN ELECTRONICS
+
+The big idea: what a material does with its charges decides its job.
+
+Conductors (copper, aluminum)
+ - Electrons move freely, so current flows easily.
+ - R = rho*L/A: longer wire -> more R, thicker -> less R.
+   Half the area -> twice the resistance.
+ - Current heats the wire: P = I^2*R.
+
+Insulators / dielectrics (glass, plastic, ceramic)
+ - Charges cannot flow, but they shift a little (polarization).
+ - Put one in a capacitor: C becomes eps_r times bigger
+   (eps_r = 4 -> 4 times the charge at the same voltage).
+ - Too high a voltage can break it down.
+---
+MAGNETIC MATERIALS IN PLAIN WORDS
+
+ - Diamagnetic (copper, water): pushes back very weakly.
+ - Paramagnetic (aluminum): weakly follows the field.
+ - Ferromagnetic (iron, nickel): strongly magnetized, can stay a magnet.
+ - Hysteresis: iron "remembers" its past field; magnetizing it again and
+   again wastes energy as heat.
+ - Used in transformer and inductor cores, sensors, data storage.
+---
+SEMICONDUCTORS IN PLAIN WORDS
+
+Silicon is in between: we can control how well it conducts.
+ - Band gap: the energy "step" an electron must jump to move freely.
+ - When an electron leaves, it leaves a hole that acts like a + charge.
+ - Doping: add atoms to get extra electrons (n-type) or extra holes
+   (p-type).
+ - Drift: carriers pushed by a field. Diffusion: carriers spread from
+   crowded to empty places.
+ - More carriers -> better conductor (double n -> double sigma).
+
+Devices
+ - Diode (p + n together): current goes one way much more easily.
+ - Transistor: a gate voltage switches a current path on or off.
+   This is how digital chips work.

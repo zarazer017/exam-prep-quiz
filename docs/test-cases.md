@@ -26,3 +26,8 @@ Re-run them on your own laptop before the demo and update the "Actual" column if
 | 19 | Corrupted data | broken line in `questions.txt` | "Warning: questions.txt line N is not valid, skipped." Program continues | Same | Yes |
 | 20 | Missing data | run from another folder | "Error: data folder not found..." and exit | Same | Yes |
 | 21 | End of input | Ctrl+D / Ctrl+Z | "Input closed. Exiting." (no endless loop) | Same | Yes |
+| 22 | Learn (console) | choose `2` Simple notes | Plain-language notes, "page 1 of 3" | Same | Yes |
+| 23 | Learn (window) | press "Simple notes" | Notes shown, button changes to "Lecture notes" | Same | Yes |
+| 24 | Ask AI | no API key | Message explaining how to add a key; app keeps working | Same | Yes |
+| 25 | Ask AI | wrong API key | "The AI service returned an error (HTTP 401). The API key is not valid." | Same | Yes |
+| 26 | Ask AI | valid key, empty question | Plain-language summary of the topic | Not tested yet (needs a real key) | - |

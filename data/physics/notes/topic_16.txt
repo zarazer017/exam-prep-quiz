@@ -1,0 +1,27 @@
+SIMPLE NOTES: SHM AND WAVES PROBLEM PRACTICE
+
+The formulas you need, in plain words:
+ - Position: x = A*cos(omega*t + phi).
+ - omega = 2*pi*f = 2*pi/T.
+ - Spring: omega = sqrt(k/m). Pendulum (small swing): T = 2*pi*sqrt(L/g).
+ - Fastest speed (in the middle): v_max = A*omega.
+ - Biggest acceleration (at the ends): a_max = A*omega^2.
+ - Total energy: (1/2)*k*A^2.
+
+Tricks
+ - The middle of the motion is the equilibrium. Amplitude is HALF the
+   full range: from -2 cm to 8 cm -> middle 3 cm, A = 5 cm.
+ - A bigger swing does not change the period (ideal SHM).
+---
+WAVE PROBLEMS IN PLAIN WORDS
+
+ - v = lambda*f.
+ - From y = A*cos(k*x - omega*t): lambda = 2*pi/k, v = omega/k.
+   Minus sign -> moves right. Plus sign -> moves left.
+ - At a boundary the frequency stays, the wavelength changes.
+
+Beats: two close tones make a "wah-wah" at |f1 - f2|. 440 and 446 -> 6 Hz.
+
+Harmonics
+ - String or pipe open at both ends: f_n = n*v/(2L), all n.
+ - Pipe closed at one end: only odd n, f_n = n*v/(4L).

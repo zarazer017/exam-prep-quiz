@@ -4,3 +4,7 @@ quiz.exe
 data/*/stats.txt
 data/*/mistakes.txt
 quiz-gui
+
+# never commit an API key
+api_key
+.env

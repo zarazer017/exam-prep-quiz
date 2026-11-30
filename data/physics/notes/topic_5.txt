@@ -1,0 +1,34 @@
+SIMPLE NOTES: ELECTROSTATICS AND CAPACITANCE
+
+The big idea: charges push or pull each other, even through empty space.
+The "electric field" is the push a small + charge would feel at a point.
+
+ - Like charges repel, opposite charges attract.
+ - Coulomb: force gets 4 times weaker when distance doubles (1/r^2).
+ - Field E of a + charge points away from it; of a - charge, toward it.
+ - Several charges: add their fields as vectors.
+---
+POTENTIAL IN PLAIN WORDS
+
+ - Potential V is like "electric height". Voltage = difference in height.
+   1 volt = 1 joule per coulomb.
+ - The field points "downhill", toward lower V, where V drops fastest.
+   In 1-D: E = -dV/dx.
+ - V is a plain number (no direction), so potentials of charges just add.
+ - V = 0 at a point does not mean E = 0 there
+   (middle of a + and - charge pair).
+---
+CAPACITORS IN PLAIN WORDS
+
+A capacitor = two plates that store charge (and energy).
+ - C = Q/V: how much charge per volt it holds.
+ - Plates: C = eps0*A/d.
+   Bigger plates -> more C. Plates further apart -> less C.
+ - Stored energy: U = (1/2)*C*V^2.
+
+Doubling the gap:
+ - still connected to a battery (V fixed): C, Q and U all halve.
+ - disconnected (Q fixed): C halves, V and U double.
+
+Empty space with no charge still can have a field: Laplace's equation.
+On a grid, each point's V is the average of its neighbours.

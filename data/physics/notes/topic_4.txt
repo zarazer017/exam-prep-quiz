@@ -1,0 +1,37 @@
+SIMPLE NOTES: WAVES
+
+The big idea: a wave carries energy and information, but the material
+itself stays roughly in place (think of a stadium wave).
+
+ - Transverse wave: material moves sideways to the wave (a string).
+ - Longitudinal wave: material moves along the wave (sound).
+ - Wavelength lambda = distance between two crests.
+ - Speed v = lambda * f.   Example: 0.80 m * 5 Hz = 4 m/s.
+ - On a string: v = sqrt(tension / mass per length).
+   Tighter string -> faster wave.
+ - The wave speed is not the speed of the string bits going up and down.
+---
+WAVES MEETING EACH OTHER
+
+ - Superposition: when two waves meet, their heights simply add.
+   Afterwards they pass through each other unchanged.
+ - In step (crest on crest) -> bigger wave (constructive).
+   Out of step (crest on trough) -> they cancel (destructive).
+ - Path difference a whole number of wavelengths -> constructive.
+   Half-number (0.5, 1.5, 2.5 ...) -> destructive.
+
+Standing waves on a string fixed at both ends
+ - Some points never move (nodes).
+ - Allowed frequencies: f_n = n*v/(2L), so f2 = 2*f1, f3 = 3*f1 ...
+---
+BOUNDARIES IN PLAIN WORDS
+
+ - Fixed end: the pulse comes back upside down.
+ - Free end: it comes back the same way up.
+ - New material: frequency stays the same, wavelength changes.
+   Slower material -> wave bends toward the normal.
+ - Diffraction: waves bend around obstacles, most when the opening is
+   about the size of the wavelength.
+
+Simulation: the grid update is stable only if C = v*dt/dx <= 1.
+Same wave equation also describes voltage on a cable.

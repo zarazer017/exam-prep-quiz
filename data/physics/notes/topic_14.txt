@@ -1,0 +1,49 @@
+SIMPLE NOTES: UNITS, VECTORS AND KINEMATICS
+
+The big idea: every number in physics has a unit, and a formula is only
+right if its units make sense.
+
+Units in plain words
+ - "20" means nothing. "20 m/s" is a speed.
+ - You can only add things of the same kind: metres + metres is fine,
+   metres + seconds is nonsense.
+ - Quick check of any formula: look at the units of each term.
+   If one term is a speed and the other is a distance, there is a mistake.
+   Example: in x = x0 + v0*t + (1/2)*a*t^2 every term is a distance.
+ - The unit check can catch mistakes, but it cannot tell you numbers
+   like 2*pi.
+
+Remember: same units on both sides, same units in every added term.
+---
+VECTORS IN PLAIN WORDS
+
+ - A scalar is just "how much": mass, time, energy.
+ - A vector is "how much AND which way": displacement, velocity, force.
+ - Split a vector into an x part and a y part (its components):
+     x part = A*cos(theta),  y part = A*sin(theta)
+ - To add vectors, add the x parts together and the y parts together.
+   (3, 4) + (-1, 2) = (2, 6).
+ - Length of a vector from its parts: sqrt(x^2 + y^2)  (Pythagoras).
+
+Remember: add vectors part by part, never just add their lengths.
+---
+MOTION IN PLAIN WORDS
+
+ - Velocity = how fast the position changes (slope of the x(t) graph).
+ - Acceleration = how fast the velocity changes.
+ - Negative velocity only means "moving the other way".
+ - Velocity can be zero while acceleration is not
+   (a ball at the top of its throw).
+
+With constant acceleration use these three:
+   v = v0 + a*t
+   x = x0 + v0*t + (1/2)*a*t^2
+   v^2 = v0^2 + 2*a*(x - x0)
+Pick the one that has the thing you know and the thing you want.
+
+Computers and errors
+ - A computer finds speed from data by "difference / time step".
+ - Results are never perfect: the model can miss something, the time
+   step is finite, and numbers are stored with limited precision.
+ - 0.1 + 0.2 is not exactly 0.3 in a computer, so compare with a small
+   tolerance, not with ==.

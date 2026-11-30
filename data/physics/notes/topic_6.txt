@@ -1,0 +1,34 @@
+SIMPLE NOTES: DC CIRCUITS AND RC TRANSIENTS
+
+The big idea: voltage pushes, current flows, resistance resists.
+(Water picture: voltage = pressure, current = flow, resistor = narrow pipe.)
+
+ - Current I = charge per second (amperes).
+ - Ohm's law: V = I*R.
+ - Power: P = V*I. Example: 12 V, 2 A -> 24 W.
+ - Longer wire -> more resistance. Thicker wire -> less.
+
+Series (one after another): resistances add, same current through all.
+Parallel (side by side): same voltage on all, total R is SMALLER than
+the smallest one. Two resistors: R1*R2/(R1 + R2).
+---
+KIRCHHOFF IN PLAIN WORDS
+
+ - KCL: what flows into a junction flows out. Charge does not vanish.
+ - KVL: go around any loop, the voltage ups and downs add to zero.
+   Example: 12 - 2I - 4I = 0 -> I = 2 A.
+ - Mesh method: give each loop its own current, write KVL per loop,
+   solve. A negative answer just means the current flows the other way.
+---
+RC CIRCUITS IN PLAIN WORDS
+
+A capacitor fills up like a bucket: fast at first, then slower.
+ - Its voltage cannot jump instantly.
+ - Time constant tau = R*C sets the speed.
+   After 1 tau: 63%. After 5 tau: practically full (99%).
+ - Fully charged in DC: no current flows through it (acts like a gap).
+ - Discharging: the voltage falls the same way, V0*e^(-t/RC).
+
+Why it matters for computers: logic gates wait until the voltage crosses
+a threshold, so bigger R or C -> slower chips.
+Half-way time: t50 = 0.69*R*C.

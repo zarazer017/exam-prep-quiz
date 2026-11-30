@@ -26,13 +26,18 @@ There are two versions that share the same data files and logic:
 
 | Menu item | What it does |
 |---|---|
-| 1. Learn a topic | Shows a short explanation of a chosen topic page by page, then offers a test on that topic |
+| 1. Learn a topic | Shows a short explanation of a chosen topic page by page, then offers a test on that topic. You can switch to **Simple notes** (the same topic in plain language) |
 | 2. Take a quiz | Random questions from all covered topics, 4 options each, score at the end |
 | 3. Mistake review | Wrong answers come back until you answer them right **2 times in a row** |
 | 4. Topic statistics | Percentage of correct answers per topic and the weakest topic |
 | 5. Admin mode | Password `admin123`. Mark topics as covered, add topics, add, edit or delete questions, reset progress |
 | 6. Change subject | Switch to another module listed in `data/subjects.txt` |
 | 0. Save and exit | Saves statistics and mistakes to files |
+
+In the window version, Learn mode also has an **Ask AI** button. It sends the topic's
+lecture explanation to Claude (Anthropic's AI) and shows a plain-language summary,
+or the answer to your own question. It needs an internet connection and an API key
+(see below). Without a key everything else, including Simple notes, works offline.
 
 Invalid input (letters, empty lines, numbers out of range, the `|` symbol in admin
 text) is rejected with a message, and the program asks again.
@@ -42,7 +47,7 @@ text) is rejected with a message, and the program asks again.
 ### Linux (Arch)
 
 ```bash
-sudo pacman -S gcc make fltk git      # once
+sudo pacman -S gcc make fltk curl git # once
 git clone https://github.com/zarazer017/exam-prep-quiz
 cd exam-prep-quiz
 make                                  # builds ./quiz-gui and ./quiz
@@ -50,7 +55,7 @@ make                                  # builds ./quiz-gui and ./quiz
 ./quiz                                # console version
 ```
 
-Ubuntu/Debian: `sudo apt install g++ make libfltk1.3-dev`.
+Ubuntu/Debian: `sudo apt install g++ make libfltk1.3-dev libcurl4-openssl-dev`.
 Without FLTK you can still build the console version: `make console`
 (or `g++ -std=c++11 -o quiz src/*.cpp`).
 
@@ -76,6 +81,23 @@ No git? Download the ZIP from the green **Code** button on GitHub and unzip it i
 In Code::Blocks or Visual Studio, add all files from `src/` to one project and set
 the working directory to the project folder.
 
+### Setting up Ask AI (optional)
+
+1. Create an API key at https://console.anthropic.com (requests are paid by usage).
+2. Save it on your computer, **never in this repository**:
+
+```bash
+mkdir -p ~/.config/discipline
+echo 'YOUR_KEY_HERE' > ~/.config/discipline/api_key
+chmod 600 ~/.config/discipline/api_key
+```
+
+   Or set the environment variable `ANTHROPIC_API_KEY` instead.
+3. Open Learn, press **Ask AI**, type a question or leave it empty for a summary.
+
+The request uses the model `claude-opus-5-5`. AI answers can contain mistakes,
+so check them against the lecture explanation.
+
 ## Project structure
 
 ```
@@ -92,12 +114,14 @@ src/
   stats.cpp         Topic statistics
   admin.cpp         Admin mode
   gui/gui_main.cpp  window version (FLTK): class QuizApp with all screens
+  gui/ai_client.*   Ask AI: sends a request to the Claude API with libcurl
 Makefile            make / make console / make gui
 data/
   subjects.txt                  list of subjects (modules)
   physics/topics.txt            id|week|title|covered
   physics/questions.txt         id|topicId|question|A|B|C|D|correct
   physics/explanations/topic_<id>.txt   text for Learn mode, pages split by ---
+  physics/notes/topic_<id>.txt          simple notes (plain language), same format
   physics/stats.txt, mistakes.txt       created by the program
 docs/
   test-cases.md     test table for the report
@@ -106,7 +130,7 @@ docs/
 ## Adding a new subject
 
 1. Create `data/<folder>/topics.txt` and `data/<folder>/questions.txt` in the formats above.
-2. Optionally add `data/<folder>/explanations/topic_<id>.txt`.
+2. Optionally add `data/<folder>/explanations/topic_<id>.txt` and `data/<folder>/notes/topic_<id>.txt`.
 3. Add a line `Subject Name|<folder>` to `data/subjects.txt`.
 
 ## Sample session
@@ -138,11 +162,14 @@ Your answer (1-4): 2
 | ![Learn](docs/screenshots/learn.png) | ![Quiz](docs/screenshots/quiz.png) |
 | **Statistics** | **Admin mode** |
 | ![Statistics](docs/screenshots/stats.png) | ![Admin](docs/screenshots/admin.png) |
+| **Simple notes** | |
+| ![Simple notes](docs/screenshots/notes.png) | |
 
 ## Acknowledgement
 
-Parts of this code and the question bank were written with help from an AI
+Parts of this code, the question bank and the simple notes were written with help from an AI
 assistant (Claude, by Anthropic), as allowed by the course rules if acknowledged.
-The window version uses the FLTK library (https://www.fltk.org, LGPL).
+The window version uses the FLTK library (https://www.fltk.org, LGPL) and libcurl
+(https://curl.se). The Ask AI feature calls the Claude API by Anthropic.
 Physics content is based on the Engineering Physics lecture slides by
 Dr. Pulat Tadjimuratov (Central Asian University, Fall 2026).

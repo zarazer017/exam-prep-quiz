@@ -7,7 +7,9 @@
 //
 // Screens (each one is an Fl_Group; we show one group and hide the others):
 //   Home       - choose a topic, start Learn / Quiz / Review / Statistics / Admin
-//   Learn      - explanation pages with Back / Next, then "Take a test"
+//   Learn      - explanation pages with Back / Next, then "Take a test".
+//                "Simple notes" switches to plain-language notes, and
+//                "Ask AI" asks Claude (needs an API key, see ai_client.h)
 //   Quiz       - one question, 4 answer buttons, green/red feedback, score
 //   Statistics - percentage per topic and the weakest topic
 //   Admin      - mark topics as covered, add or delete questions, reset progress
@@ -36,6 +38,7 @@
 #include "../models.h"
 #include "../file_io.h"
 #include "../module_utils.h"
+#include "ai_client.h"
 
 using namespace std;
 
@@ -100,6 +103,11 @@ private:
     int pageCount;
     int currentPage;
     int learnTopic;                // index in module.topics
+    int learnMode;                 // 0 = lecture, 1 = simple notes, 2 = AI answer
+    Fl_Button* modeButton;         // "Simple notes" / "Lecture notes"
+    Fl_Button* askButton;          // "Ask AI"
+    Fl_Box* learnStatus;           // small grey text next to the buttons
+    string statusText;
 
     // --- quiz screen widgets and state ---
     Fl_Box* quizTitle;
@@ -146,6 +154,8 @@ private:
     void refreshHome();
     void startLearn();
     void showPage();
+    void loadLearnPages(int mode);
+    void askAI();
     void startQuiz(int topicIndex, bool review);
     void showQuestion();
     void answer(int option);
@@ -168,6 +178,8 @@ private:
     static void cbPrev(Fl_Widget*, void* d);
     static void cbNext(Fl_Widget*, void* d);
     static void cbLearnTest(Fl_Widget*, void* d);
+    static void cbToggleNotes(Fl_Widget*, void* d);
+    static void cbAskAI(Fl_Widget*, void* d)        { ((QuizApp*)d)->askAI(); }
     static void cbAnswer(Fl_Widget* w, void* d);
     static void cbNextQuestion(Fl_Widget*, void* d) { ((QuizApp*)d)->nextQuestion(); }
     static void cbAdminTopicSelected(Fl_Widget*, void* d) { ((QuizApp*)d)->refreshAdminQuestions(); }
@@ -185,6 +197,7 @@ QuizApp::QuizApp() {
     pageCount = 0;
     currentPage = 0;
     learnTopic = -1;
+    learnMode = 0;
     poolSize = 0;
     position = 0;
     score = 0;
@@ -304,7 +317,7 @@ void QuizApp::buildHome() {
     const int x0 = (WIN_W - 3 * cw - 2 * gap) / 2;
     const int y1 = 210, y2 = y1 + ch + gap;
     makeCard(x0, y1, cw, ch, COLOR_GREEN, "Learn", "Learn a Topic",
-             "Read a short explanation of the chosen topic, page by page, then take a test on it.",
+             "Lecture notes or simple notes, page by page. Ask AI for a summary, then take a test.",
              cbLearn);
     makeCard(x0 + cw + gap, y1, cw, ch, COLOR_CYAN, "Test", "Topic Test",
              "Questions only from the chosen topic. Right answers turn green, wrong ones red.",
@@ -347,8 +360,15 @@ void QuizApp::buildLearn() {
     learnTitle = makeHeading(20, "", 32);
 
     learnBuffer = new Fl_Text_Buffer();
-    learnText = makeTextArea(40, 80, WIN_W - 80, 450, learnBuffer);
+    learnText = makeTextArea(40, 80, WIN_W - 80, 410, learnBuffer);
     learnText->wrap_mode(Fl_Text_Display::WRAP_AT_BOUNDS, 0);  // long lines wrap
+
+    modeButton = makeButton(40, 502, 200, 44, "Simple notes", cbToggleNotes, COLOR_GREEN_DARK);
+    askButton = makeButton(250, 502, 150, 44, "Ask AI", cbAskAI, COLOR_BLUE);
+    learnStatus = new Fl_Box(410, 502, WIN_W - 450, 44, "");
+    learnStatus->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
+    learnStatus->labelcolor(COLOR_MUTED);
+    learnStatus->labelsize(14);
 
     learnPrev = makeButton(40, 560, 130, 48, "< Back", cbPrev, COLOR_CARD);
     learnPageLabel = new Fl_Box(180, 560, 160, 48, "");
@@ -520,21 +540,102 @@ void QuizApp::startLearn() {
         return;
     }
     learnTopic = choiceToTopic[topicChoice->value()];
-    pageCount = loadExplanation(module, module.topics[learnTopic].id, pages, MAX_PAGES);
-    if (pageCount == 0) {
-        pages[0] = "There is no explanation for this topic yet.\n";
-        pageCount = 1;
-    }
     learnTitle->copy_label(module.topics[learnTopic].title.c_str());
+    if (findApiKey().empty()) {
+        statusText = "Ask AI needs an API key (see README).";
+    } else {
+        statusText = "Ask AI: get a summary or ask your own question.";
+    }
+    learnStatus->label(statusText.c_str());
+    loadLearnPages(0);
+    showScreen(learnScreen);
+}
+
+// mode 0 = lecture explanation, mode 1 = simple notes.
+void QuizApp::loadLearnPages(int mode) {
+    int id = module.topics[learnTopic].id;
+    learnMode = mode;
+    if (mode == 0) {
+        pageCount = loadExplanation(module, id, pages, MAX_PAGES);
+        modeButton->label("Simple notes");
+        if (pageCount == 0) {
+            pages[0] = "There is no explanation for this topic yet.\n";
+            pageCount = 1;
+        }
+    } else {
+        pageCount = loadNotes(module, id, pages, MAX_PAGES);
+        modeButton->label("Lecture notes");
+        if (pageCount == 0) {
+            pages[0] = "There are no simple notes for this topic yet.\n";
+            pageCount = 1;
+        }
+    }
     currentPage = 0;
     showPage();
-    showScreen(learnScreen);
+}
+
+void QuizApp::cbToggleNotes(Fl_Widget*, void* d) {
+    QuizApp* app = (QuizApp*)d;
+    // From the lecture go to the notes; from the notes or an AI answer go back.
+    app->loadLearnPages(app->learnMode == 0 ? 1 : 0);
+}
+
+// Sends the lecture explanation and the student's question to Claude.
+void QuizApp::askAI() {
+    string key = findApiKey();
+    if (key.empty()) {
+        fl_message("Ask AI needs an Anthropic API key.\n\n"
+                   "Save it in the file ~/.config/discipline/api_key\n"
+                   "or set the variable ANTHROPIC_API_KEY, then open Learn again.\n\n"
+                   "Without a key you can still use Simple notes (works offline).");
+        return;
+    }
+    const char* q = fl_input("Ask a question about this topic.\n"
+                             "Leave it empty to get a simple summary (conspectus).", "");
+    if (q == NULL) {
+        return;                        // Cancel pressed
+    }
+    string question = q;
+
+    // The lecture explanation is the source material for the AI.
+    string lecture[MAX_PAGES];
+    int n = loadExplanation(module, module.topics[learnTopic].id, lecture, MAX_PAGES);
+    string lectureText;
+    for (int i = 0; i < n; i++) {
+        lectureText += lecture[i] + "\n";
+    }
+
+    // Show that we are waiting. The window does not react until the answer comes.
+    learnBuffer->text("Thinking... (this can take up to a minute)");
+    statusText = "Waiting for the AI...";
+    learnStatus->label(statusText.c_str());
+    askButton->deactivate();
+    window->cursor(FL_CURSOR_WAIT);
+    Fl::flush();
+
+    string answer;
+    bool ok = askClaude(key, module.topics[learnTopic].title, lectureText, question, answer);
+
+    window->cursor(FL_CURSOR_DEFAULT);
+    askButton->activate();
+    statusText = ok ? "AI answer. AI can make mistakes: check with the lecture."
+                    : "The AI request did not work.";
+    learnStatus->label(statusText.c_str());
+
+    learnMode = 2;
+    modeButton->label("Lecture notes");
+    string header = question.empty() ? "AI SUMMARY\n\n" : "YOUR QUESTION: " + question + "\n\n";
+    pages[0] = header + answer + "\n";
+    pageCount = 1;
+    currentPage = 0;
+    showPage();
 }
 
 void QuizApp::showPage() {
     learnBuffer->text(pages[currentPage].c_str());
     static char label[50];
     snprintf(label, sizeof(label), "Page %d of %d", currentPage + 1, pageCount);
+    if (learnMode == 2) snprintf(label, sizeof(label), "AI answer");
     learnPageLabel->label(label);
     if (currentPage == 0) learnPrev->deactivate(); else learnPrev->activate();
     if (currentPage == pageCount - 1) learnNext->deactivate(); else learnNext->activate();

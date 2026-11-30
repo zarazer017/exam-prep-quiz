@@ -23,8 +23,14 @@ void runLearn(Module& m) {
     }
     const Topic& topic = m.topics[t];
 
+    cout << "What do you want to read?\n"
+         << "  1. Lecture explanation\n"
+         << "  2. Simple notes (plain language)\n";
+    int kind = readInt("Choose: ", 1, 2);
+
     string pages[MAX_PAGES];
-    int pageCount = loadExplanation(m, topic.id, pages, MAX_PAGES);
+    int pageCount = (kind == 1) ? loadExplanation(m, topic.id, pages, MAX_PAGES)
+                                : loadNotes(m, topic.id, pages, MAX_PAGES);
     if (pageCount == 0) {
         cout << "There is no explanation for this topic yet.\n";
     } else {

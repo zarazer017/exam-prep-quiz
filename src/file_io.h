@@ -34,4 +34,7 @@ bool saveModule(const Module& m);
 // Returns the number of pages (0 if there is no explanation file yet).
 int loadExplanation(const Module& m, int topicId, std::string pages[], int maxPages);
 
+// Same for the plain-language "simple notes" (notes/topic_<id>.txt).
+int loadNotes(const Module& m, int topicId, std::string pages[], int maxPages);
+
 #endif

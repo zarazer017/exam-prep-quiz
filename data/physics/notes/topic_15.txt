@@ -1,0 +1,29 @@
+SIMPLE NOTES: AC CIRCUITS, POWER AND TRANSFORMERS
+
+The big idea: in AC the voltage goes up and down like a cosine.
+Capacitors and inductors then act like "resistors that depend on
+frequency".
+
+ - Inductor: X_L = omega*L. Higher frequency -> blocks more.
+ - Capacitor: X_C = 1/(omega*C). Higher frequency -> blocks less.
+ - Total "resistance" in series: Z = sqrt(R^2 + (X_L - X_C)^2).
+ - Current amplitude: I_m = V_m / Z.
+ - Current and voltage can be out of step by an angle dphi:
+   tan(dphi) = (X_L - X_C)/R.
+---
+POWER AND RMS IN PLAIN WORDS
+
+ - Average power: P = (1/2)*I_m*V_m*cos(dphi).
+   cos(dphi) is the power factor: 1 when in step.
+ - RMS ("effective") value = peak / sqrt(2).
+   With RMS values AC power works like DC: P = I*V (when in step).
+ - Phasors: AC signals of the same frequency add like vectors.
+---
+TRANSFORMERS IN PLAIN WORDS
+
+ - Two coils share magnetic flux. Changing current in one makes a
+   voltage in the other (mutual inductance, M12 = M21).
+ - Voltage ratio = turns ratio: V2/V1 = N2/N1.
+   Fewer turns on the output -> lower voltage.
+ - Real transformers lose some energy: P2 <= P1,
+   efficiency = P2/P1.
