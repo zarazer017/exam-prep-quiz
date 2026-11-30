@@ -1,0 +1,359 @@
+# Final exam problem set: Physics Data Analysis (source: course problem set PDF)
+# Graph values are read from the plots. Solutions written with help from an AI assistant (Claude); numbers checked by a script.
+### P1
+--- question
+Position and velocity. The graph shows a cart on a straight track. Find its velocity on each segment, total distance traveled, and average velocity over the full interval.
+@image da_p1.png
+--- hint
+Velocity = slope of x(t) on each straight segment. Distance adds |Δx| of every segment.
+--- solution
+Points read from the graph: (0 s, 0 m), (2 s, 4 m), (5 s, 4 m), (7 s, −2 m).
+0–2 s: v = (4 − 0)/2 = +2 m/s
+2–5 s: v = (4 − 4)/3 = 0 (at rest)
+5–7 s: v = (−2 − 4)/2 = −3 m/s
+Distance = 4 + 0 + 6 = 10 m
+Displacement = −2 − 0 = −2 m ⇒ v_avg = −2/7 ≈ −0.29 m/s
+--- answer
++2, 0, −3 m/s; distance 10 m; v_avg ≈ −0.29 m/s.
+### P2
+--- question
+Area under a velocity graph. Find the displacement and distance traveled from 0 to 8 s. At what time does the object reverse direction? Treat each segment as linear.
+@image da_p2.png
+--- hint
+Displacement = signed area under v(t). The object reverses where v changes sign.
+--- solution
+Points: (0, 0), (2, 4), (4, 4), (6, 0), (8, −4).
+0–2 s: triangle ½·2·4 = 4 m
+2–4 s: rectangle 2·4 = 8 m
+4–6 s: triangle ½·2·4 = 4 m
+6–8 s: triangle ½·2·(−4) = −4 m
+Displacement = 4 + 8 + 4 − 4 = 12 m
+Distance = 4 + 8 + 4 + 4 = 20 m
+v changes from + to − at t = 6 s: that is where it reverses.
+--- answer
+Δx = 12 m, distance = 20 m, reverses at t = 6 s.
+### P3
+--- question
+Acceleration from measurements. A cart moves along a straight track. Estimate its acceleration from the data and predict its velocity at 5.0 s if the trend continues.
+t (s):   0    1    2    3    4
+v (m/s): 1   2.5   4   5.5   7
+--- hint
+a = slope of v(t).
+--- solution
+v grows by 1.5 m/s every second ⇒ a = 1.5 m/s² (straight line, constant a).
+v = 1 + 1.5t ⇒ v(5.0) = 1 + 7.5 = 8.5 m/s
+--- answer
+a = 1.5 m/s², v(5 s) = 8.5 m/s.
+### P4
+--- question
+Force and acceleration. A constant horizontal applied force accelerates a cart against a constant opposing friction force. Use F = ma + f to determine the cart mass and friction magnitude from the table.
+a (m/s²): 0  1  2   3   4
+F (N):    2  5  8  11  14
+--- hint
+F = ma + f is a straight line in a: slope = m, intercept = f.
+--- solution
+Slope = ΔF/Δa = (14 − 2)/(4 − 0) = 3.0 N/(m/s²) ⇒ m = 3.0 kg
+Intercept (a = 0): F = 2.0 N ⇒ f = 2.0 N
+--- answer
+m = 3.0 kg, f = 2.0 N.
+### P5
+--- question
+Static and kinetic friction. A horizontal pull on a 5.0 kg block is increased slowly. Use the observations to estimate the coefficients of static and kinetic friction. Explain why the force required drops after motion begins.
+At rest, just below slipping: 18 N
+Threshold of slipping:        20 N
+Sliding at constant speed:    15 N
+--- hint
+μₛ = (pull at the threshold)/N, μₖ = (pull at constant speed)/N, N = mg.
+--- solution
+N = mg = 5.0·9.81 = 49.05 N
+μₛ = 20/49.05 ≈ 0.41 (at the threshold fₛ = μₛN)
+μₖ = 15/49.05 ≈ 0.31 (constant speed ⇒ pull = fₖ)
+(18 N is below the maximum, so it only tells us fₛ = 18 N at that moment.)
+Why it drops: at rest the surfaces have time to settle into each other and form
+stronger contacts, so starting the motion needs more force; once sliding,
+the contacts don't fully form, so μₖ < μₛ.
+--- answer
+μₛ ≈ 0.41, μₖ ≈ 0.31; μₖ < μₛ because sliding surfaces have weaker contact than resting ones.
+### P6
+--- question
+Work from a force graph. The force shown acts along the motion of a 2.0 kg cart, initially moving at 1.0 m/s at x = 0. Find the work from 0 to 6 m and the speed at 6 m. This is the only force doing work.
+@image da_p6.png
+--- hint
+W = area under Fx(x). Then W = ΔK.
+--- solution
+Points: (0, 0), (2, 6), (4, 6), (6, 0).
+Area = ½·2·6 + 2·6 + ½·2·6 = 6 + 12 + 6 = 24 J
+K₀ = ½·2.0·1.0² = 1.0 J ⇒ K = 1.0 + 24 = 25 J
+½·2.0·v² = 25 ⇒ v = 5.0 m/s
+--- answer
+W = 24 J, v = 5.0 m/s.
+### P7
+--- question
+Mechanical energy loss. A 1.0 kg block slides from rest down a track. Heights are measured from its bottom. Calculate K + U at each position and the total mechanical energy lost. Identify the interval with the greatest energy loss.
+Position: A     B     C     D
+h (m):    2    1.5   0.8    0
+v (m/s):  0     3     4     5
+--- hint
+E = mgh + ½mv² at each point.
+--- solution
+E = mgh + ½mv² (m = 1.0 kg):
+A: 19.62 + 0   = 19.62 J
+B: 14.72 + 4.5 = 19.22 J
+C: 7.85 + 8.0  = 15.85 J
+D: 0 + 12.5    = 12.50 J
+Total loss: 19.62 − 12.50 ≈ 7.1 J
+Losses: A→B 0.41 J, B→C 3.37 J, C→D 3.35 J
+Greatest loss: B→C (only a little more than C→D).
+--- answer
+E = 19.6, 19.2, 15.8, 12.5 J; total loss ≈ 7.1 J; greatest in B→C (3.37 J, C→D is 3.35 J).
+### P8
+--- question
+Power during lifting. A motor lifts a 20 kg load vertically at steady speed in each trial. Find useful mechanical power in each trial. Is useful power proportional to speed? Explain using the data.
+Trial:      1  2  3
+Height (m): 3  3  3
+Time (s):   6  4  3
+--- hint
+P = mgh/t, and v = h/t, so P = mgv.
+--- solution
+W = mgh = 20·9.81·3 = 588.6 J in every trial
+P₁ = 588.6/6 ≈ 98 W, P₂ = 588.6/4 ≈ 147 W, P₃ = 588.6/3 ≈ 196 W
+Speeds: v = 0.50, 0.75, 1.0 m/s
+P/v = 196 N = mg in every trial ⇒ yes, P is proportional to speed (P = mg·v).
+--- answer
+≈ 98 W, 147 W, 196 W; yes, P = mgv, so P/v is constant (196 N).
+### P9
+--- question
+Circular motion. The table gives the radial force needed to move an object in a circle of fixed radius 0.50 m. Test whether force is proportional to v² and determine the object mass.
+v (m/s): 1    2    3    4
+Fr (N): 0.8  3.2  7.2  12.8
+--- hint
+Compute Fr/v² for each row. Fr = mv²/r.
+--- solution
+Fr/v² = 0.8/1 = 3.2/4 = 7.2/9 = 12.8/16 = 0.80 kg/m (constant) ⇒ Fr ∝ v² ✓
+Fr = (m/r)·v² ⇒ m/r = 0.80 ⇒ m = 0.80·0.50 = 0.40 kg
+--- answer
+Yes, Fr/v² = 0.80 is constant; m = 0.40 kg.
+### P10
+--- question
+Reading an oscillation. The curve is a sinusoidal displacement record. Determine amplitude, period, angular frequency, and maximum speed. Give a displacement function consistent with it.
+@image da_p10.png
+--- hint
+Read A from the peaks and T from peak to peak. At t = 0 the curve is at its maximum.
+--- solution
+A = 4 cm (peaks at ±4 cm)
+Maxima at t = 0, 2, 4 s ⇒ T = 2.0 s
+ω = 2π/T = π ≈ 3.14 rad/s
+v_max = Aω = 4π ≈ 12.6 cm/s
+Starts at the maximum ⇒ x(t) = (4 cm)·cos(πt)
+--- answer
+A = 4 cm, T = 2 s, ω = π rad/s, v_max ≈ 12.6 cm/s, x = 4·cos(πt) cm.
+### P11
+--- question
+Spring constant from periods. An ideal horizontal spring carries different masses. Use the relation between T² and m to determine its spring constant. State one feature of the data supporting the ideal spring model.
+m (kg):   0.1   0.2   0.3   0.4
+T² (s²): 0.04  0.08  0.12  0.16
+--- hint
+T² = (4π²/k)·m: slope = 4π²/k.
+--- solution
+Slope = T²/m = 0.04/0.1 = 0.40 s²/kg (the same for all rows)
+k = 4π²/slope = 39.48/0.40 ≈ 98.7 N/m
+Support for the model: T² is exactly proportional to m, a straight line
+through the origin, as T = 2π√(m/k) predicts.
+--- answer
+k ≈ 99 N/m; T² ∝ m (straight line through the origin).
+### P12
+--- question
+Pendulum measurements. The table lists small-angle pendulum measurements. Use the slope of T² versus L to estimate g. Predict the period for L = 0.75 m.
+L (m):   0.25   0.5   0.75    1
+T² (s²): 1.01  2.01   3.02  4.02
+--- hint
+T² = (4π²/g)·L.
+--- solution
+Slope = (4.02 − 1.01)/(1 − 0.25) ≈ 4.01 s²/m
+g = 4π²/slope = 39.48/4.01 ≈ 9.84 m/s²
+L = 0.75 m: T² = 3.02 s² ⇒ T = √3.02 ≈ 1.74 s
+--- answer
+g ≈ 9.8 m/s², T(0.75 m) ≈ 1.74 s.
+### P13
+--- question
+Damping envelope. The entries are successive positive displacement peaks, one every 2.0 s. Find the damped period, the ratio between successive amplitudes, and the decay constant in A = A₀e^(−γt). Estimate when the envelope falls to 1.0 cm.
+t (s):  0  2  4  6
+A (cm): 8  4  2  1
+--- hint
+The ratio of successive peaks is e^(−γT).
+--- solution
+Peaks every 2.0 s ⇒ damped period T_d = 2.0 s
+Ratio: 4/8 = 2/4 = 1/2 = 0.5
+e^(−2γ) = 0.5 ⇒ γ = ln2/2 ≈ 0.35 s⁻¹
+A = 1.0 cm: 8e^(−γt) = 1 ⇒ t = ln8/γ = 3·ln2/(ln2/2) = 6.0 s
+--- answer
+T_d = 2.0 s, ratio 0.5, γ ≈ 0.35 s⁻¹, A = 1 cm at t = 6.0 s.
+### P14
+--- question
+Resonance curve. The same sinusoidal driving-force amplitude is used at every frequency. Estimate the resonance frequency and the maximum observed displacement amplitude. Explain why measurements at more closely spaced frequencies near the peak would improve the estimate.
+@image da_p14.png
+--- hint
+Find the highest point of the curve.
+--- solution
+The highest point is at f ≈ 5 Hz with A ≈ 5 cm.
+So f₀ ≈ 5 Hz and A_max ≈ 5 cm (observed).
+The data are 1 Hz apart. The real peak can be anywhere between about 4.5
+and 5.5 Hz and can be higher than 5 cm, because straight segments between
+points cut off the top of the peak. More points close to 5 Hz would show
+where the maximum really is and how high it is.
+--- answer
+f₀ ≈ 5 Hz, A_max ≈ 5 cm; 1 Hz spacing is too coarse to locate the true peak.
+### P15
+--- question
+Wavelength from a spatial record. This is a snapshot of a sinusoidal wave at a fixed time. Find amplitude and wavelength. If the frequency is 8.0 Hz, find propagation speed. Can this snapshot alone establish the propagation direction? Explain.
+@image da_p15.png
+--- hint
+λ = distance between two crests.
+--- solution
+A = 2 cm
+Crests at x = 0.1, 0.5, 0.9 m ⇒ λ = 0.40 m
+v = fλ = 8.0·0.40 = 3.2 m/s
+Direction: no. One snapshot at one moment looks the same for a wave going
+left or right. You need a second snapshot a little later (or y(t) at one
+point) to see which way the crests moved.
+--- answer
+A = 2 cm, λ = 0.40 m, v = 3.2 m/s; one snapshot cannot tell the direction.
+### P16
+--- question
+Pulse travel time. A pulse travels along a uniform string. Determine its speed from the arrival data. If the string has linear density 0.010 kg/m, calculate the tension.
+Distance (m):       0   1   2   3    4
+Arrival time (ms):  0  25  50  75  100
+--- hint
+v = Δx/Δt, then T = μv².
+--- solution
+v = 4 m / 0.100 s = 40 m/s (every metre takes 25 ms)
+T = μv² = 0.010·40² = 16 N
+--- answer
+v = 40 m/s, T = 16 N.
+### P17
+--- question
+Standing-wave modes. A string fixed at both ends is 0.80 m long. Use the resonance data to identify the fundamental frequency and wave speed. Predict the next resonance and its number of antinodes.
+Antinodes: 1   2    3    4
+f (Hz):   50  100  150  200
+--- hint
+fₙ = n·f₁, f₁ = v/(2L).
+--- solution
+fₙ = n·50 Hz ⇒ f₁ = 50 Hz
+v = 2L·f₁ = 2·0.80·50 = 80 m/s
+Next resonance: n = 5 ⇒ f₅ = 250 Hz with 5 antinodes.
+--- answer
+f₁ = 50 Hz, v = 80 m/s; next: 250 Hz with 5 antinodes.
+### P18
+--- question
+Ohmic resistance. Find the resistance from the slope of the voltage-current graph. Find the power at 0.30 A. Does the graph support treating the component as ohmic over the measured range?
+@image da_p18.png
+--- hint
+R = slope of V(I).
+--- solution
+Points: (0, 0), (0.1, 2), (0.2, 4), (0.3, 6), (0.4, 8)
+R = ΔV/ΔI = 8/0.4 = 20 Ω
+At 0.30 A: V = 6 V ⇒ P = VI = 1.8 W (= I²R = 0.09·20)
+Yes: the points lie on a straight line through the origin, so R is constant
+(ohmic) in this range.
+--- answer
+R = 20 Ω, P = 1.8 W; yes, straight line through 0 ⇒ ohmic.
+### P19
+--- question
+A non-ohmic component. Calculate V/I at each nonzero data point. Explain whether a single constant resistance describes the component. Find the electrical power at 8.0 V.
+V (V): 0   2     4     6     8
+I (A): 0  0.2  0.32  0.40  0.46
+--- hint
+Compute V/I for each row and compare.
+--- solution
+V/I = 2/0.2 = 10 Ω, 4/0.32 = 12.5 Ω, 6/0.40 = 15 Ω, 8/0.46 ≈ 17.4 Ω
+V/I grows with voltage, so no single constant resistance describes it
+(it is non-ohmic; for example a lamp filament heating up).
+P = VI = 8.0·0.46 ≈ 3.7 W
+--- answer
+10, 12.5, 15, 17.4 Ω (increasing) ⇒ not ohmic; P ≈ 3.7 W at 8 V.
+### P20
+--- question
+Battery internal resistance. A battery is connected to different loads. Using V = E − Ir, determine its emf and internal resistance. Estimate the terminal voltage at 2.5 A.
+I (A): 0    1     2    3
+V (V): 12  11.5  11  10.5
+--- hint
+Intercept = E, slope = −r.
+--- solution
+At I = 0: V = E = 12 V
+Slope = −0.5 V/A ⇒ r = 0.50 Ω
+V(2.5 A) = 12 − 2.5·0.50 = 10.75 V
+--- answer
+E = 12 V, r = 0.50 Ω, V ≈ 10.75 V at 2.5 A.
+### P21
+--- question
+Parallel branches. Three resistors are connected in parallel across an ideal source. The measured currents are shown. Find each resistance and the total source current. Check whether the total equivalent resistance is smaller than every branch resistance.
+Branch A: 12 V, 60 mA
+Branch B: 12 V, 40 mA
+Branch C: 12 V, 30 mA
+--- hint
+R = V/I for each branch; currents add.
+--- solution
+R_A = 12/0.060 = 200 Ω
+R_B = 12/0.040 = 300 Ω
+R_C = 12/0.030 = 400 Ω
+I = 60 + 40 + 30 = 130 mA
+R_eq = 12/0.130 ≈ 92 Ω, smaller than 200 Ω ✓ (always true for parallel).
+--- answer
+200, 300, 400 Ω; I = 130 mA; R_eq ≈ 92 Ω < every branch.
+### P22
+--- question
+Capacitor discharge. A capacitor discharges through a 10 kilohm resistor. Estimate the time constant and capacitance from the table. Find the current magnitude at 2.0 s.
+t (s):   0    1     2     3     4
+VC (V): 10  6.07  3.68  2.23  1.35
+--- hint
+At t = τ the voltage is 1/e ≈ 36.8% of the start.
+--- solution
+10/e = 3.68 V is reached at t = 2.0 s ⇒ τ = 2.0 s
+(check: every second the ratio is 0.607 = e^(−0.5) ✓)
+C = τ/R = 2.0/10000 = 2.0·10⁻⁴ F = 200 µF
+I(2.0 s) = V/R = 3.68/10000 ≈ 0.37 mA
+--- answer
+τ = 2.0 s, C = 200 µF, I ≈ 0.37 mA.
+### P23
+--- question
+AC waveform. The graph is a sinusoidal source voltage. Determine peak voltage, period, frequency, and RMS voltage. Find the average power delivered to a 30 ohm resistor.
+@image da_p23.png
+--- hint
+V_rms = V₀/√2, P = V_rms²/R.
+--- solution
+V₀ = 12 V
+Peaks at 5 ms and 25 ms ⇒ T = 20 ms ⇒ f = 50 Hz
+V_rms = 12/√2 ≈ 8.5 V
+P = V_rms²/R = 72/30 = 2.4 W
+--- answer
+V₀ = 12 V, T = 20 ms, f = 50 Hz, V_rms ≈ 8.5 V, P = 2.4 W.
+### P24
+--- question
+Capacitive reactance. An ideal capacitor is driven at 10 V RMS. Calculate reactance at each frequency, identify its frequency dependence, and estimate the capacitance.
+f (Hz):      50    100    200    400
+Irms (mA):  31.4  62.8  125.7  251.3
+--- hint
+X_C = V_rms/I_rms = 1/(2πfC).
+--- solution
+X_C = 10/I:
+50 Hz: 318 Ω, 100 Hz: 159 Ω, 200 Hz: 79.6 Ω, 400 Hz: 39.8 Ω
+Doubling f halves X_C ⇒ X_C ∝ 1/f.
+C = 1/(2πf·X_C) = 1/(2π·50·318) ≈ 1.0·10⁻⁵ F = 10 µF (same for every row)
+--- answer
+318, 159, 79.6, 39.8 Ω; X_C ∝ 1/f; C ≈ 10 µF.
+### P25
+--- question
+Series RLC resonance. A series RLC circuit is driven at a fixed 10 V RMS. Estimate resonance frequency and series resistance from the current peak. If L = 0.10 H, estimate C. Explain why the current decreases on either side of resonance.
+@image da_p25.png
+--- hint
+At resonance Z = R, so I_max = V/R. f₀ = 1/(2π√(LC)).
+--- solution
+Peak at f₀ ≈ 300 Hz with I ≈ 1.0 A.
+At resonance Z = R ⇒ R = 10/1.0 = 10 Ω
+C = 1/((2πf₀)²·L) = 1/((2π·300)²·0.10) ≈ 2.8·10⁻⁶ F = 2.8 µF
+Away from resonance X_L − X_C ≠ 0: below f₀ the capacitor's X_C is big, above
+f₀ the inductor's X_L is big. So |Z| = √(R² + (X_L − X_C)²) > R and the
+current V/|Z| is smaller.
+(The points are 50 Hz apart, so f₀ and C are estimates.)
+--- answer
+f₀ ≈ 300 Hz, R ≈ 10 Ω, C ≈ 2.8 µF; off resonance |Z| > R so I falls.

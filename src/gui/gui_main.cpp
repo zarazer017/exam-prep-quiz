@@ -142,7 +142,7 @@ private:
     Fl_Text_Display* finalText;
     Fl_Text_Buffer* finalBuffer;
     Fl_Box* finalPicture;
-    Fl_PNG_Image* finalImage;
+    Fl_Image* finalImage;
     Fl_Box* finalStatus;
     string finalStatusText;
     int finalSet, finalProblem;    // what is shown now
@@ -1251,13 +1251,33 @@ void QuizApp::showProblem(int setIndex, int problemIndex) {
     }
     if (!p.image.empty()) {
         string path = exam.folder + "/images/" + p.image;
-        finalImage = new Fl_PNG_Image(path.c_str());
-        if (finalImage->fail()) {
-            delete finalImage;
-            finalImage = NULL;
+        Fl_PNG_Image* png = new Fl_PNG_Image(path.c_str());
+        if (png->fail()) {
+            delete png;
+        } else {
+            finalImage = png;
         }
     }
-    if (finalImage != NULL) {
+    if (finalImage != NULL && finalImage->w() > finalImage->h()) {
+        // Wide picture (a graph or a table): show it on top, full width,
+        // and put the text below it.
+        int maxW = WIN_W - 80, maxH = 170;
+        double k = 1.0;
+        if (finalImage->w() > maxW) k = (double)maxW / finalImage->w();
+        if (finalImage->h() * k > maxH) k = (double)maxH / finalImage->h();
+        if (k < 1.0) {
+            Fl_Image* small = finalImage->copy((int)(finalImage->w() * k),
+                                               (int)(finalImage->h() * k));
+            delete finalImage;
+            finalImage = small;
+        }
+        int ph = finalImage->h() + 10;
+        finalPicture->resize(40, 112, WIN_W - 80, ph);
+        finalPicture->image(finalImage);
+        finalPicture->show();
+        finalText->resize(40, 112 + ph + 6, WIN_W - 80, 380 - ph - 6);
+    } else if (finalImage != NULL) {
+        finalPicture->resize(WIN_W - 40 - 330, 112, 330, 380);
         finalPicture->image(finalImage);
         finalPicture->show();
         finalText->resize(40, 112, WIN_W - 80 - 340, 380);
